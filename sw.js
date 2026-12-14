@@ -1,5 +1,5 @@
-// Reclaim Offline-First Service Worker (v11)
-const CACHE_NAME = 'reclaim-pwa-v11';
+// Reclaim Offline-First Service Worker (v12)
+const CACHE_NAME = 'reclaim-pwa-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
