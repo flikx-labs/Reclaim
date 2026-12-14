@@ -1,5 +1,5 @@
-// Reclaim Offline-First Service Worker (v2 Optimized)
-const CACHE_NAME = 'reclaim-pwa-v9';
+// Reclaim Offline-First Service Worker (v11)
+const CACHE_NAME = 'reclaim-pwa-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,10 +8,9 @@ const CORE_ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
+  'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
 ];
 
-// Install: Pre-cache core app shell, icons, and typography stylesheet
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -20,7 +19,6 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Activate: Prune outdated caches and claim clients immediately
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -29,12 +27,10 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch: Stale-While-Revalidate for assets & font binaries, offline fallback for navigation
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
 
-  // Navigation requests fall back to cached index.html when offline
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)

@@ -1,14 +1,13 @@
 {
   "id": "./",
-  "name": "Reclaim — Mindful Habit Freedom & Urge Surfing",
+  "name": "Reclaim \u2014 Science-Based Habit Freedom & Urge Surfing",
   "short_name": "Reclaim",
-  "description": "Clinical-grade habit recovery, dynamic dawn sky orb, and urge-surfing SOS suite.",
+  "description": "Offline-first habit recovery tracker, evidence-based urge surfing SOS, and plain-language body & brain recovery timelines.",
   "lang": "en-US",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#F5F2EB",
   "theme_color": "#F5F2EB",
   "prefer_related_applications": false,
@@ -53,7 +52,7 @@
     {
       "name": "Craving SOS Rescue",
       "short_name": "SOS",
-      "description": "Launch 5-minute clinical urge surfing & breathing immediately",
+      "description": "Launch 5-minute paced breathing and urge surfing immediately",
       "url": "./#sos",
       "icons": [
         {
@@ -64,9 +63,9 @@
       ]
     },
     {
-      "name": "Neuro-Lab Simulator",
-      "short_name": "Neuro-Lab",
-      "description": "Explore 365-day brain receptor recovery & relapse shield",
+      "name": "Brain Recovery Lab",
+      "short_name": "Brain Lab",
+      "description": "Explore illustrative recovery trends and daily readiness",
       "url": "./#lab",
       "icons": [
         {
@@ -77,9 +76,9 @@
       ]
     },
     {
-      "name": "Clinical Insights",
+      "name": "Recovery Insights",
       "short_name": "Insights",
-      "description": "View 30-day consistency heatmap and organ recovery timelines",
+      "description": "View 30-day consistency heatmap and body & brain timelines",
       "url": "./#prog",
       "icons": [
         {
