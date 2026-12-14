@@ -1,5 +1,5 @@
 // Reclaim Offline-First Service Worker (v2 Optimized)
-const CACHE_NAME = 'reclaim-pwa-v2';
+const CACHE_NAME = 'reclaim-pwa-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,7 @@ const CORE_ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=Manrope:wght@400..700&display=swap'
+  'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
 ];
 
 // Install: Pre-cache core app shell, icons, and typography stylesheet

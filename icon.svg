@@ -1,24 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#161329"/>
-      <stop offset="55%" stop-color="#2A1D3D"/>
-      <stop offset="100%" stop-color="#090B16"/>
+      <stop offset="0%" stop-color="#FCFBF7"/>
+      <stop offset="100%" stop-color="#EFECE4"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="50%" r="44%">
-      <stop offset="0%" stop-color="#FFA84C" stop-opacity="0.52"/>
-      <stop offset="55%" stop-color="#EA5E36" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#EA5E36" stop-opacity="0"/>
+    <radialGradient id="glow" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#CE4D28" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#CE4D28" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFA84C"/>
-      <stop offset="100%" stop-color="#EA5E36"/>
-    </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="256" cy="256" r="224" fill="url(#glow)"/>
-  <circle cx="256" cy="256" r="168" fill="none" stroke="#F6EFE8" stroke-opacity="0.16" stroke-width="24"/>
-  <path d="M 256 88 A 168 168 0 1 1 112 342" fill="none" stroke="url(#arc)" stroke-width="26" stroke-linecap="round"/>
-  <circle cx="112" cy="342" r="12" fill="#FFFFFF" stroke="#EA5E36" stroke-width="6"/>
-  <text x="256" y="274" text-anchor="middle" dominant-baseline="middle" fill="#F6EFE8" font-family="Georgia, serif" font-size="176">R</text>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <g transform="translate(56, 56) scale(6.25)" style="color:#CE4D28">
+    
+  <!-- Left brain hemisphere outer silhouette + central stem -->
+  <path d="M 32 14
+           C 32 9.5, 25 8.5, 22.5 13
+           C 17 13, 14 18, 16 23
+           C 11.5 26, 11.5 34.5, 16 38
+           C 14.5 43.5, 18.5 49, 24 48.5
+           C 26.5 52, 32 51, 32 46.5
+           L 32 14 Z"
+        fill="none" stroke="#CE4D28" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left hemisphere interior sulci (upper curl, middle Y-branch, lower curl) -->
+  <path d="M 22.5 13 C 22 17, 25 18.5, 26.5 17.5"
+        fill="none" stroke="#CE4D28" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 32 30.5 L 24 30.5 M 26.5 30.5 C 24 30.5, 22 28.5, 21.5 26.5 M 26.5 30.5 C 24 30.5, 22.5 33, 23 35.5"
+        fill="none" stroke="#CE4D28" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 24 48.5 C 23 45, 25.5 43, 27 43.5"
+        fill="none" stroke="#CE4D28" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Upper-right brain lobe arcing over the flask -->
+  <path d="M 32 14
+           C 32 9.5, 39.5 8.5, 42 13.5
+           C 47.5 14, 50.5 19.5, 48.5 25"
+        fill="none" stroke="#CE4D28" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 42 13.5 C 42 17, 39.5 18.5, 38 17.5"
+        fill="none" stroke="#CE4D28" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Erlenmeyer lab flask on lower right -->
+  <!-- Solid liquid fill in bottom half of flask -->
+  <path d="M 40.2 42 L 50.8 42 L 53.5 47.2 C 54.4 49, 53.1 51, 51.1 51 L 39.9 51 C 37.9 51, 36.6 49, 37.5 47.2 Z"
+        fill="#CE4D28"/>
+  <!-- Flask outline -->
+  <path d="M 42 30.5 L 42 38.5 L 37.5 47.2 C 36.6 49, 37.9 51, 39.9 51 L 51.1 51 C 53.1 51, 54.4 49, 53.5 47.2 L 49 38.5 L 49 30.5"
+        fill="none" stroke="#CE4D28" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flask rim -->
+  <line x1="39.8" y1="30.5" x2="51.2" y2="30.5" stroke="#CE4D28" stroke-width="3.4" stroke-linecap="round"/>
+
+  </g>
 </svg>
