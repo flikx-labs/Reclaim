@@ -1,8 +1,24 @@
-# Reclaim v20 — Science-Based Habit Freedom & Urge Surfing
+# Reclaim v24 — Science-Based Habit Freedom & Urge Surfing
 
 **Reclaim** is a zero-cloud, offline-first Progressive Web App (PWA) for habit cessation, evidence-based urge surfing, and plain-language body and brain recovery tracking.
 
-## What's Improved in v20
+## What's Improved in v24
+- **Native-App UI Polish:** Added 4 interactive tap-mode indicator dots inside the central orb, subtle top drag-handle pills and GPU-composited slide-up animations on mobile bottom-sheet modals (pop-in on desktop), a right-edge scroll fade on the Body & Brain Recovery carousel, single-row horizontal scrolling for Headspace mood pills, dynamic weekday headers + a Today ring on the 30-day heatmap, and a lighter 3-icon mobile topbar (with Install remaining in Settings).
+- **All-Device Responsive Scaling:** Added viewport-height-aware (`min(vw, dvh)`) sizing for the orb and SOS breathing circle (fixing landscape phones), fluid `clamp()` body typography and PIN keypad sizing for 320px–379px screens, safe-area horizontal insets, a `768px` tablet breakpoint for the 4-column KPI strip, and a `520px` max-width cap on the 30-day heatmap so calendar cells stay crisp on tablets and desktops (`reclaim-pwa-v24`).
+
+## Previous Improvements (v23)
+- **UI & Dark Mode Fixes:** Raised `#toast` above `#lockScreen` (`z-index: 220`) so incorrect PIN feedback is visible; added `color-scheme: light` / `dark` for native dropdowns, date pickers, and scrollbars; improved Dark Mode contrast on the 15-minute cooling pause button.
+- **Modal & Mobile Layout Polish:** Added right clearance so the sticky modal close button (`×`) never overlaps titles or SOS controls; hid Taper fields in Edit Tracker unless Step-Down Taper is selected; locked background body scroll with `overscroll-behavior: contain` and `env(safe-area-inset-bottom)` padding on modals; made the PIN lock screen scrollable (`overflow-y: auto; justify-content: safe center`) on short/landscape viewports; removed double-wrapped `.ui-ico` spans on onboarding cards (`reclaim-pwa-v23`).
+
+## Previous Improvements (v22)
+- **2 New Science-Based Habit Categories (10 Habits, 219 Stages Total):** Added **Caffeine / Energy Drinks** (18 stages covering the 5–6h half-life, 24–48h headache peak, 7–9 day adenosine receptor reset, and deep-sleep gains) and **Nail Biting / Skin Picking** (16 dermatological and behavioral stages covering 24–72h inflammation drop, 1–2 week skin barrier repair, and 4–6 month full nail plate regrowth).
+- **Targeted Biological Gaps Filled (+6 Stages):** Added **4 hours** (nicotine ~2h half-life) and **4 days** (>90% cotinine clearance) to Cigarettes and Vaping, **2 hours** (post-meal glucose/insulin baseline) to Sugar, and **15 years** (long-term upper aerodigestive cancer risk curve) to Alcohol.
+
+## Previous Improvements (v21)
+- **Expanded & Science-Verified Body & Brain Timelines (179 Stages Across 8 Habits):** Added 27 clinically grounded stages across all 8 habits (21–26 stages per habit), including platelet/HDL recovery for smoking, active clearance and 4-day/9-month stages for alcohol, 2025 mobile-detox RCT outcomes for screens, and 4-hour/4-day/11-week stages for cannabis and sugar.
+- **Tighter Scientific Honesty:** Removed speculative brain-region labels from behavioral timelines (Porn, Doomscrolling, Custom Habit) and added explicit transparency notes on long-term vaping milestones where multi-year exclusive vaping data is still emerging.
+
+## Previous Improvements (v20)
 - **Security & Lock Hardening:** Blocked `keydown` and URL-hash shortcuts while PIN-locked, auto-closed open modals on background re-lock, and resumed pending hash shortcuts after unlock.
 - **Data & UI Bug Fixes:** Prevented deleted trackers from stranding the Journal habit filter (and tightened habit-specific filtering), reset `seenMs` on Full Timer Reset and Taper → Full Stop so milestone banners re-trigger, fixed the 30-Day Clean tile readout for zero-cost habits, and synced onboarding habit icon badges on toggle.
 - **Audio, Calendar & Offline Polish:** Fixed the 3-second noise loop crossfade seam, stabilized the daily `.ics` reminder `UID` to prevent duplicate events, and chained the Service Worker's offline navigation fallback (`reclaim-pwa-v20`).
@@ -40,7 +56,7 @@
 ## Package Contents
 - `index.html` — Complete single-file application (zero external JS dependencies, backward-compatible with `reclaim:v1` local storage).
 - `manifest.json` — Web App Manifest for Android, iOS, and Desktop installation.
-- `sw.js` — Offline-first Service Worker (`reclaim-pwa-v20`).
+- `sw.js` — Offline-first Service Worker (`reclaim-pwa-v24`).
 - `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-192.png`, `icon-maskable-512.png`, `apple-touch-icon.png` — Vector and raster app icons.
 
 ## Privacy Architecture

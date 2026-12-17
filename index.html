@@ -19,10 +19,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   RECLAIM v20 — UNIFIED, RESPONSIVE, JITTER-FREE DESIGN SYSTEM
+   RECLAIM v24 — UNIFIED, RESPONSIVE, JITTER-FREE DESIGN SYSTEM
    Single stylesheet · Light mode default · Deep slate dark mode
    ========================================================================== */
 :root {
+  color-scheme: light;
   --bg: #F5F2EB;
   --surface: #FCFBF7;
   --surface-subtle: #EDE8DE;
@@ -47,6 +48,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0D1118;
   --surface: #151B26;
   --surface-subtle: #1D2533;
@@ -80,7 +82,7 @@ body {
   min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
-  font: 400 15px/1.55 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font: 400 clamp(14.5px, 0.3vw + 13.6px, 16px)/1.55 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   overflow-x: clip;
   position: relative;
 }
@@ -142,6 +144,7 @@ h1, h2, h3 {
   margin: 0;
   color: var(--ink);
 }
+.modal-h1 { padding-right: 42px; }
 h1, .modal-h1 {
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 500;
@@ -271,7 +274,7 @@ button, [role="button"], [role="checkbox"] {
   width: min(100%, 1140px);
   margin: 0 auto;
   min-height: var(--topbar-h);
-  padding: 8px 14px;
+  padding: 8px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -402,7 +405,7 @@ main#m {
   z-index: 1;
   width: min(100%, 1140px);
   margin: 0 auto;
-  padding: 16px 14px calc(92px + env(safe-area-inset-bottom));
+  padding: 16px max(14px, env(safe-area-inset-right)) calc(92px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
 }
 .view-fade { animation: viewFade 150ms var(--ease); }
 @keyframes viewFade { from { opacity: 0; } to { opacity: 1; } }
@@ -819,7 +822,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 .pro-sticky, .pro-main-col { min-width: 0; }
 .orb {
   position: relative;
-  width: clamp(246px, 70vw, 304px);
+  width: clamp(210px, min(68vw, 48dvh), 304px);
   aspect-ratio: 1;
   margin: 10px auto 12px;
   user-select: none;
@@ -899,7 +902,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 .orb .ct small { font-size: 12.5px; font-weight: 700; color: var(--a); letter-spacing: 0.02em; }
 .orb .ct b {
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(42px, 11vw, 58px);
+  font-size: clamp(34px, min(10vw, 7.5dvh), 56px);
   font-weight: 500;
   line-height: 1.04;
   color: var(--ink);
@@ -908,6 +911,9 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 }
 .orb .ct span { font-size: 14px; color: var(--mute); font-weight: 600; }
 .orb .ct em { margin-top: 5px; font-style: normal; font-size: 13px; font-weight: 600; color: var(--mute); font-variant-numeric: tabular-nums; }
+.orb-dots { display: flex; align-items: center; gap: 5px; margin-top: 8px; }
+.orb-dots i { width: 5px; height: 5px; border-radius: 99px; background: var(--ln-strong); transition: width 200ms var(--ease), background-color 200ms ease; }
+.orb-dots i.on { width: 14px; background: var(--a); }
 @keyframes orbBreathe {
   0%, 100% { transform: scale(0.94); opacity: 0.58; }
   50%      { transform: scale(1.06); opacity: 0.96; }
@@ -993,7 +999,19 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 .phase-card.open .phase-chev { transform: rotate(180deg); }
 
 /* TAB 3: RECOVERY */
-.heatmap { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 14px; }
+.hm-dow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 12px 14px 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.heatmap { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 520px; margin: 0 auto; padding: 8px 14px 14px; }
 .hm-cell {
   position: relative;
   aspect-ratio: 1;
@@ -1015,6 +1033,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 .hm-cell.surfed { background: color-mix(in srgb, var(--ok) 26%, var(--surface)); color: var(--ink); }
 .hm-cell.pledged { background: color-mix(in srgb, var(--a) 18%, var(--surface)); color: var(--ink); }
 .hm-cell.lapsed { background: color-mix(in srgb, var(--warn) 22%, var(--surface)); color: var(--ink); }
+.hm-cell.today { box-shadow: inset 0 0 0 1.5px var(--a); }
 .hm-cell.sel { border-color: var(--ink); font-weight: 800; }
 .hm-glyph { font-style: normal; font-size: 9px; line-height: 1; margin-top: 1px; }
 .hm-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 0 14px 12px; font-size: 11.5px; color: var(--mute); }
@@ -1039,10 +1058,14 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   display: flex;
   gap: 12px;
   overflow-x: auto;
-  padding: 4px 2px 12px;
+  padding: 4px 28px 12px 2px;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
 }
+.rec-carousel::-webkit-scrollbar { display: none; }
 .rec-card {
   flex: 0 0 min(84vw, 310px);
   scroll-snap-align: start;
@@ -1086,7 +1109,8 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 12px;
+  padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+  animation: ovFade 160ms var(--ease);
 }
 .ov[hidden] { display: none; }
 .ov > [role="dialog"] {
@@ -1094,13 +1118,27 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   width: min(100%, 540px);
   max-height: 90dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--surface);
   border: 1px solid var(--ln-strong);
   border-radius: 22px;
-  padding: 22px 18px 20px;
+  padding: 16px 18px 20px;
   box-shadow: var(--shadow-md);
   outline: none;
+  animation: sheetUp 190ms var(--ease);
 }
+.ov > [role="dialog"]::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--ln-strong);
+  margin: 0 auto 12px;
+}
+@keyframes ovFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetUp { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes dlgPop { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
 .ov .x {
   position: sticky;
   top: 0;
@@ -1154,8 +1192,8 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 
 .breath-wrap {
   position: relative;
-  width: 196px;
-  height: 196px;
+  width: clamp(156px, min(48vw, 34dvh), 196px);
+  height: clamp(156px, min(48vw, 34dvh), 196px);
   margin: 10px auto 12px;
   display: flex;
   align-items: center;
@@ -1169,8 +1207,8 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   will-change: transform, opacity;
 }
 .breath {
-  width: 144px;
-  height: 144px;
+  width: 74%;
+  height: 74%;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--b), var(--a));
   color: #FFF;
@@ -1186,7 +1224,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   will-change: transform;
 }
 
-.wm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 264px; margin: 8px auto 10px; }
+.wm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: min(264px, 76vw); margin: 8px auto 10px; }
 .wm-tile {
   aspect-ratio: 1;
   border-radius: 12px;
@@ -1211,7 +1249,8 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
+  overflow-y: auto;
   padding: 24px;
   text-align: center;
 }
@@ -1219,8 +1258,8 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 .pin-dots { display: flex; gap: 14px; margin: 20px 0 24px; }
 .pin-dots span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ln-strong); }
 .pin-dots span.filled { background: var(--a); border-color: var(--a); }
-.pin-pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px; }
-.pin-key { height: 62px; border-radius: 16px; border: 1px solid var(--ln-strong); background: var(--surface); font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 500; }
+.pin-pad { display: grid; grid-template-columns: repeat(3, min(72px, 24vw)); gap: clamp(8px, 2.5vw, 12px); }
+.pin-key { height: clamp(50px, 14vw, 62px); border-radius: 16px; border: 1px solid var(--ln-strong); background: var(--surface); font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 500; }
 .pin-key:active { background: var(--surface-subtle); }
 
 #toast {
@@ -1228,7 +1267,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   left: 50%;
   bottom: calc(86px + env(safe-area-inset-bottom));
   transform: translateX(-50%) translateY(12px);
-  z-index: 180;
+  z-index: 220;
   max-width: min(92vw, 380px);
   padding: 10px 16px;
   border-radius: 99px;
@@ -1248,6 +1287,14 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 .grid-2-1 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; }
 
 @media (max-width: 379px) {
+  .topbar-inner { padding: 8px 10px; gap: 6px; }
+  .brand { font-size: 18px; }
+  .icon-btn { min-width: 34px; height: 34px; padding: 0 7px; }
+  .bottom-nav { left: 8px; right: 8px; gap: 6px; }
+  .bottom-nav .sos { width: 52px; height: 52px; font-size: 12.5px; }
+  .hm-dow { gap: 4px; padding: 10px 10px 0; }
+  .heatmap { gap: 4px; padding: 6px 10px 10px; }
+  .hm-cell { min-height: 32px; font-size: 11px; }
   .bdnf-grid, .grid-2, .grid-3, .grid-2-1 { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -1257,7 +1304,13 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   .btn-label { display: inline; }
   .hero-cta-row, .feature-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ov { align-items: center; padding: 24px; }
-  .ov > [role="dialog"] { padding: 26px 24px; }
+  .ov > [role="dialog"] { padding: 26px 24px; animation: dlgPop 170ms var(--ease); }
+  .ov > [role="dialog"]::before { display: none; }
+}
+
+@media (min-width: 768px) {
+  .sheet.kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rec-card { flex: 0 0 300px; }
 }
 
 @media (min-width: 1024px) {
@@ -1268,7 +1321,6 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   .hero-bento { grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.9fr); }
   .pro-split { grid-template-columns: minmax(310px, 390px) minmax(0, 1fr); gap: 24px; }
   .pro-sticky { position: sticky; top: calc(var(--topbar-h) + 20px); }
-  .sheet.kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .jour-split { grid-template-columns: minmax(320px, 410px) minmax(0, 1fr); gap: 22px; align-items: start; }
   .jour-composer { position: sticky; top: calc(var(--topbar-h) + 20px); }
 }
@@ -1323,7 +1375,6 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
         <svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
         <span>Craving SOS</span>
       </button>
-      <button class="icon-btn" id="pwaBtn" onclick="openInstallModal()" title="Install App" aria-label="Install App"></button>
       <button class="icon-btn" id="ambBtn" onclick="openSoundscapeModal()" title="Background Sound" aria-label="Background Sound"></button>
       <button class="icon-btn" id="thmBtn" onclick="cycleTheme()" title="Switch theme" aria-label="Switch theme"></button>
       <button class="icon-btn" id="settingsBtn" onclick="openSettings()" title="Settings & Privacy" aria-label="Settings and Privacy">
@@ -1385,6 +1436,7 @@ const UI_SVG = {
   sug: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
   weed: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
   scr: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  caf: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>',
   oth: '<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>',
   headphones: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
   waves: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
@@ -1435,6 +1487,8 @@ const TY = {
   sug:  ['Sugar / Ultra-Processed', 'snacks', 3, 12, 1, uiIco('sug')],
   weed: ['Cannabis / Weed', 'sessions', 2, 30, 1, uiIco('weed')],
   scr:  ['Doomscrolling / Screens', 'binges', 4, 25, 0, uiIco('scr')],
+  caf:  ['Caffeine / Energy Drinks', 'drinks', 3, 10, 1, uiIco('caf')],
+  nail: ['Nail Biting / Skin Picking', 'episodes', 8, 3, 0, uiIco('hand')],
   oth:  ['Custom Habit', 'times', 2, 15, 1, uiIco('oth')]
 };
 const getTyMeta = (ty) => TY[ty] || (ty === 'doom' ? TY.scr : TY.oth);
@@ -1447,6 +1501,7 @@ function recSysIcon(label) {
   if (s.includes('sleep') || s.includes('rem') || s.includes('clock') || s.includes('circadian') || s.includes('dream')) return uiIco('porn');
   if (s.includes('stress') || s.includes('gut') || s.includes('immune') || s.includes('calm') || s.includes('shield') || s.includes('resilience') || s.includes('defense')) return uiIco('shield');
   if (s.includes('eye')) return uiIco('eye');
+  if (s.includes('nail') || s.includes('cuticle') || s.includes('skin') || s.includes('finger') || s.includes('barrier')) return uiIco('hand');
   if (s.includes('focus') || s.includes('memory') || s.includes('brain') || s.includes('reward') || s.includes('receptor') || s.includes('craving') || s.includes('habit') || s.includes('control') || s.includes('drive') || s.includes('cognitive') || s.includes('mental') || s.includes('attention') || s.includes('cue') || s.includes('cb₁') || s.includes('dmn')) return uiIco('brain');
   if (s.includes('energy') || s.includes('fat') || s.includes('metab')) return uiIco('flame');
   if (s.includes('long-term') || s.includes('cancer') || s.includes('cell') || s.includes('mastery') || s.includes('freedom')) return uiIco('star');
@@ -1457,22 +1512,28 @@ const REC = {
   cig: [
     [0.014, '20 min', 'Heart rate and blood pressure begin dropping toward normal as nicotine-driven blood vessel tightening (vasoconstriction) eases.', 'delivery', 'Heart & Blood Pressure'],
     [0.083, '2 hours', 'Blood flow to fingers and toes begins warming up as acute nicotine stimulation fades and peripheral blood vessels relax.', 'delivery', 'Circulation'],
+    [0.17, '4 hours', 'Nicotine has roughly a 2-hour half-life, so about 75% of circulating nicotine has dropped from your bloodstream.', 'delivery', 'Nicotine Drop'],
     [0.33, '8 hours', 'Blood carbon monoxide falls by roughly half and blood oxygen levels rebound toward normal baseline.', 'delivery', 'Blood Oxygen'],
     [0.5, '12 hours', 'Carbon monoxide clears to typical non-smoker levels (carboxyhemoglobin clearance), letting red blood cells carry oxygen efficiently again.', 'delivery', 'Oxygen Exchange'],
     [1, '24 hours', 'Short-term heart attack strain begins trending downward as arterial irritation eases and blood nicotine drops near zero.', 'delivery', 'Heart Risk'],
     [2, '48 hours', 'Nicotine clears from the bloodstream; smell and taste nerve endings begin recovering sensitivity.', 'receptor', 'Smell & Taste'],
     [3, '72 hours', 'Breathing tubes (bronchial airways) relax and open slightly, making breathing feel easier as physical withdrawal typically crests.', 'receptor', 'Airways & Lungs'],
+    [4, '4 days', 'Over 90% of cotinine (the main nicotine breakdown product, ~16–20h half-life) has cleared, helping acute physical withdrawal begin easing.', 'receptor', 'Metabolite Clearance'],
     [5, '5 days', 'Daily craving frequency usually starts tapering as your body adjusts to functioning without circulating nicotine.', 'receptor', 'Craving Relief'],
     [7, '1 week', 'Blood flow to gums, skin, and small capillaries improves; early withdrawal sleep disruption begins settling.', 'delivery', 'Circulation & Sleep'],
-    [14, '2 weeks', 'Blood circulation and walking or stair-climbing stamina improve noticeably as lung airflow begins trending upward.', 'delivery', 'Stamina & Lungs'],
-    [21, '3 weeks', 'Automatic hand-to-mouth habit loops (dorsal striatum) weaken noticeably; brief phlegm clearing can occur as lungs start sweeping mucus.', 'receptor', 'Habit Loop Reset'],
+    [10, '10 days', 'Blood clot stickiness (platelet aggregability) begins normalizing and protective HDL cholesterol starts rising rapidly after quitting.', 'delivery', 'Blood & Cholesterol'],
+    [14, '2 weeks', 'Clinical studies show measurable improvements in platelet function, circulation, and walking or stair-climbing stamina as lung airflow trends upward.', 'delivery', 'Stamina & Lungs'],
+    [21, '3 weeks', 'Automatic hand-to-mouth habit loops weaken noticeably; brief phlegm clearing can occur as lungs start sweeping mucus.', 'receptor', 'Habit Loop Reset'],
     [30, '1 month', 'Tiny airway-cleaning hairs (respiratory cilia) regrow, sweeping out trapped mucus and lowering chest infection risk.', 'delivery', 'Lung Cleaning'],
     [45, '6 weeks', 'Brain-imaging (SPECT) research shows elevated nicotine receptors (β2*-nAChR) begin normalizing toward non-smoker levels between weeks 6 and 12.', 'receptor', 'Nicotine Receptors'],
+    [60, '2 months', 'Vascular inflammation markers decline and everyday energy steadies as circulation and oxygen delivery improve.', 'delivery', 'Vascular Calm'],
     [90, '3 months', 'Lung airflow (FEV₁), natural reward balance (striatal dopamine), and nicotine receptor density (β2*-nAChR) show meaningful recovery for most quitters.', 'receptor', 'Brain & Lung Reset'],
-    [180, '6 months', 'Coughing, sinus congestion, and shortness of breath decrease markedly; baseline stress hormones (cortisol) typically settle lower.', 'receptor', 'Stress & Breathing'],
+    [120, '4 months', 'Mucus clearance and exercise breathing feel steadier, helping airways recover faster from seasonal colds.', 'delivery', 'Airway Stamina'],
+    [180, '6 months', 'Coughing, sinus congestion, and shortness of breath decrease markedly; baseline stress reactivity typically settles lower.', 'receptor', 'Stress & Breathing'],
     [270, '9 months', 'Airway cilia and mucus-clearing defenses are well restored, reducing bronchitis and seasonal chest infections.', 'delivery', 'Airway Defense'],
     [365, '1 year', 'Added risk of coronary heart disease drops to roughly half that of a continuing smoker.', 'receptor', 'Heart Protection'],
     [730, '2 years', 'Heart attack risk drops substantially further as blood vessel lining function (endothelium) heals over years 1–2.', 'delivery', 'Blood Vessels'],
+    [1095, '3 years', 'Added coronary heart disease risk continues declining sharply across years 3–6 without tobacco exposure.', 'delivery', 'Heart Recovery'],
     [1825, '5 years', 'Stroke risk begins falling toward non-smoker levels (over 5–15 years); risks for mouth, throat, voice-box (larynx), and esophageal cancers drop roughly in half.', 'receptor', 'Long-Term Health'],
     [3650, '10 years', 'Lung cancer death risk drops to roughly half that of a continuing smoker; risks for bladder, kidney, and pancreatic cancers also decline.', 'receptor', 'Cellular Renewal'],
     [5475, '15 years', 'Risk of coronary heart disease approaches that of someone who has never smoked.', 'receptor', 'Heart Baseline'],
@@ -1481,30 +1542,37 @@ const REC = {
   vape: [
     [0.014, '20 min', 'Heart rate and blood pressure start settling as acute nicotine stimulation (sympathetic vasoconstriction) fades.', 'delivery', 'Heart & Blood Pressure'],
     [0.083, '2 hours', 'Rapid puff-by-puff adrenaline surges stop and hand/foot blood flow begins warming back up.', 'delivery', 'Circulation'],
+    [0.17, '4 hours', 'With nicotine’s ~2-hour half-life, roughly 75% of circulating nicotine has cleared since your last puff.', 'delivery', 'Nicotine Drop'],
     [0.33, '8 hours', 'Blood nicotine drops sharply, ending the constant spike-and-crash loop of high-frequency vaping.', 'delivery', 'Nicotine Clearance'],
     [0.5, '12 hours', 'Aerosol airway drying (propylene glycol / glycerin) and heated-coil oxidative stress stop hitting lung lining.', 'delivery', 'Airway Lining'],
     [1, '24 hours', 'Nicotine breakdown products (cotinine) drop steadily and overnight nervous-system recovery (heart rate variability / HRV) begins improving.', 'delivery', 'Nervous System Calm'],
     [2, '48 hours', 'Taste and smell sensitivity rebound from heavy aerosol flavorings; mouth and throat dryness ease.', 'receptor', 'Smell & Taste'],
     [3, '72 hours', 'Free nicotine clears from the bloodstream; acute physical cravings and irritability typically peak around day 3 before easing.', 'receptor', 'Peak Withdrawal'],
+    [4, '4 days', 'Over 90% of cotinine (nicotine’s primary breakdown product, ~16–20h half-life) has cleared as acute physical withdrawal starts tapering.', 'receptor', 'Metabolite Clearance'],
     [5, '5 days', 'Early brain fog and restlessness begin lifting for many people as the nervous system adjusts to nicotine-free mornings.', 'receptor', 'Mental Clarity'],
     [7, '1 week', 'Airway-clearing mucus flow (mucociliary clearance) speeds up, helping clear inhaled aerosol droplets and irritants.', 'delivery', 'Lung Cleaning'],
+    [10, '10 days', 'Resting heart rate and blood vessel responsiveness begin stabilizing as repeated daily nicotine spikes stop.', 'delivery', 'Heart & Vessels'],
     [14, '2 weeks', 'Blood circulation improves and climbing stairs or exercising often feels easier with less chest tightness.', 'delivery', 'Stamina & Lungs'],
     [21, '3 weeks', 'Blood vessel lining relaxation (endothelial function) improves as nicotine-linked arterial stiffness eases.', 'delivery', 'Blood Vessels'],
-    [30, '1 month', 'Lung inflammation subsides noticeably and automatic hand-to-mouth habit loops (dorsal striatum) weaken; steady focus improves.', 'receptor', 'Habit Loop Reset'],
+    [30, '1 month', 'Lung irritation subsides noticeably and automatic hand-to-mouth habit loops weaken; steady focus improves.', 'receptor', 'Habit Loop Reset'],
     [42, '6 weeks', 'Small clinical studies show measurable lung-function gains around 6 weeks off vaping; elevated nicotine receptors (β2*-nAChR) enter their 6–12 week normalization window.', 'receptor', 'Nicotine Receptors'],
+    [60, '2 months', 'Nicotine receptor normalization progresses further, making unassisted morning alertness and focus feel steadier.', 'receptor', 'Steady Focus'],
     [90, '3 months', 'Everyday reward sensitivity (dopamine signaling), nicotine receptor density, and small-airway comfort typically stabilize near baseline.', 'receptor', 'Brain & Lung Reset'],
-    [180, '6 months', 'Baseline stress reactivity (HPA-axis cortisol) and gum blood flow settle into healthier, steadier patterns.', 'receptor', 'Stress Balance'],
+    [120, '4 months', 'Lingering throat dryness and aerosol-driven airway irritation continue settling, supporting steadier exercise breathing.', 'delivery', 'Airway Comfort'],
+    [180, '6 months', 'Baseline stress reactivity and gum blood flow settle into healthier, steadier patterns.', 'receptor', 'Stress Balance'],
     [270, '9 months', 'Airway-cleaning hairs (cilia) recover stronger rhythm, reducing lingering throat clearing and cough.', 'delivery', 'Airway Defense'],
     [365, '1 year', 'Cardiovascular strain and nicotine-driven blood vessel stiffness are substantially lower than during active vaping.', 'receptor', 'Heart Protection'],
-    [730, '2 years', 'Long-term airway comfort and metabolic resilience consolidate without recurring aerosol exposure.', 'delivery', 'Long-Term Lungs'],
-    [1825, '5 years', 'Long-term small-airway irritation and oxidative stress markers trend toward non-user baselines.', 'receptor', 'Long-Term Health']
+    [730, '2 years', 'While long-term exclusive vaping data is still emerging, two aerosol-free years allow sustained airway comfort and cardiovascular stability.', 'delivery', 'Long-Term Lungs'],
+    [1825, '5 years', 'Continued freedom from heated aerosols and nicotine supports long-term airway and vascular resilience (long-term vaping studies remain ongoing).', 'receptor', 'Long-Term Health']
   ],
   alc: [
-    [0.25, '6 hours', 'Liver enzymes (alcohol dehydrogenase) clear circulating alcohol and toxic breakdown products (acetaldehyde) taper off.', 'delivery', 'Liver Detox'],
-    [0.5, '12 hours', 'Blood alcohol reaches zero and liver blood-sugar release stabilizes, reducing sudden shakiness.', 'delivery', 'Blood Sugar'],
+    [0.17, '4 hours', 'Liver enzymes (alcohol dehydrogenase) actively metabolize roughly one standard drink per hour as acute blood-alcohol load eases.', 'delivery', 'Active Clearance'],
+    [0.25, '6 hours', 'Circulating alcohol and toxic breakdown products (acetaldehyde) continue tapering off.', 'delivery', 'Liver Detox'],
+    [0.5, '12 hours', 'Blood alcohol reaches zero for most drinking sessions and liver blood-sugar release stabilizes, reducing sudden shakiness.', 'delivery', 'Blood Sugar'],
     [1, '24 hours', 'Fluid-regulating hormones (vasopressin) rebound, restoring cellular hydration and electrolytes.', 'delivery', 'Hydration'],
     [2, '48 hours', 'Brain calming and firing signals (GABA / glutamate) reach peak sensitivity—stay hydrated and seek medical help if withdrawal is severe.', 'receptor', 'Brain Signals'],
     [3, '72 hours', 'For mild-to-moderate drinkers, acute restlessness, sweating, and elevated resting heart rate typically begin subsiding.', 'receptor', 'Nervous System Calm'],
+    [4, '4 days', 'Early withdrawal discomfort and fragmented sleep usually ease for light-to-moderate drinkers (heavy drinkers should still monitor with a doctor through day 5).', 'receptor', 'Settling Sleep'],
     [5, '5 days', 'Resting heart rate trends lower, facial puffiness eases, and daytime hydration stabilizes.', 'delivery', 'Heart & Hydration'],
     [7, '1 week', 'Deep slow-wave sleep and dream sleep (REM architecture) start rebounding, lifting morning fatigue.', 'receptor', 'Sleep Quality'],
     [10, '10 days', 'Early mental fog lifts for many people as digestion settles and evening routines adjust.', 'receptor', 'Mental Clarity'],
@@ -1515,27 +1583,33 @@ const REC = {
     [45, '6 weeks', 'Skin hydration, blood pressure, and steady morning energy noticeably stabilize as deep sleep becomes consistent.', 'delivery', 'Skin & Energy'],
     [60, '2 months', 'Memory and word recall often sharpen as sleep quality and brain memory regions (hippocampus) continue recovering.', 'receptor', 'Memory & Focus'],
     [90, '3 months', 'Brain MRI studies show early structural recovery in self-control areas (prefrontal grey & white matter) with sustained abstinence.', 'receptor', 'Self-Control Center'],
+    [120, '4 months', 'Steadier blood pressure, consistent sleep depth, and ongoing liver enzyme recovery reinforce daytime energy.', 'delivery', 'Metabolic Stability'],
     [180, '6 months', 'Immune resilience rebounds (fewer infections) and mild alcohol-related fatty liver often reverses substantially.', 'delivery', 'Immune & Liver'],
-    [220, '7 months', 'Neuroimaging (Durazzo et al., 2023) found significant brain-surface recovery (cortical thickness) across 25 of 34 regions by ~7 months abstinent.', 'receptor', 'Brain Structure'],
+    [220, '7 months', 'Neuroimaging (Durazzo et al., 2023) found significant brain-surface recovery (cortical thickness) across 25 of 34 regions by ~7.3 months abstinent.', 'receptor', 'Brain Structure'],
+    [270, '9 months', 'Extended cognitive recovery, lower resting heart rate, and steadier emotional regulation consolidate.', 'receptor', 'Cognitive Resilience'],
     [365, '1 year', 'Alcohol-related blood pressure elevation, heart-muscle strain, and metabolic risk markers drop markedly.', 'receptor', 'Heart & Metabolism'],
     [730, '2 years', 'Sustained improvements in mood stability, memory, sleep architecture, and cardiovascular protection consolidate.', 'receptor', 'Long-Term Balance'],
     [1825, '5 years', 'Elevated risks for mouth, throat, esophageal, liver, breast, and colorectal cancers decline meaningfully with continued abstinence.', 'receptor', 'Long-Term Health'],
-    [3650, '10 years', 'Long-term cardiovascular and cancer risk curves continue approaching non-drinker baselines.', 'receptor', 'Long-Term Freedom']
+    [3650, '10 years', 'Long-term cardiovascular and metabolic risk curves continue approaching non-drinker baselines.', 'receptor', 'Cardiovascular Baseline'],
+    [5475, '15 years', 'Long-term elevated risks for mouth, throat, and esophageal cancers continue approaching non-drinker baselines across years 10–20.', 'receptor', 'Long-Term Freedom']
   ],
   porn: [
-    [0.25, '6 hours', 'Post-binge autonomic tension and stress-hormone swings settle once overstimulation stops.', 'receptor', 'Nervous System'],
-    [1, '24 hours', 'First full day-night cycle completed without high-novelty screen surges flooding reward pathways (mesolimbic VTA).', 'receptor', 'Daily Reset'],
-    [2, '48 hours', 'Habit expectations flare (dopamine prediction error) as your brain scans for familiar evening, boredom, or isolation cues.', 'receptor', 'Habit Signals'],
-    [3, '72 hours', 'Early restlessness and irritability often crest; each urge ridden out practices top-down self-control (prefrontal brake).', 'receptor', 'Self-Control Brake'],
+    [0.25, '6 hours', 'Post-binge physical tension and stress-hormone swings settle once overstimulation stops.', 'receptor', 'Nervous System'],
+    [0.5, '12 hours', 'First evening or morning trigger window navigated consciously instead of on autopilot.', 'receptor', 'Conscious Pause'],
+    [1, '24 hours', 'First full day-night cycle completed without high-novelty screen overstimulation.', 'receptor', 'Daily Reset'],
+    [2, '48 hours', 'Habit expectations flare as your brain scans for familiar evening, boredom, or isolation cues.', 'receptor', 'Habit Signals'],
+    [3, '72 hours', 'Early restlessness and irritability often crest; each urge ridden out strengthens deliberate self-control.', 'receptor', 'Self-Control Brake'],
+    [4, '4 days', 'Early boredom and stress cues become more predictable, making it easier to use your If–Then swap before scrolling starts.', 'receptor', 'Cue Recognition'],
     [5, '5 days', 'Sleep timing and bedtime calm often improve once late-night compulsive screen sessions stop.', 'delivery', 'Sleep Rhythm'],
     [7, '1 week', 'Working memory and sustained visual focus feel clearer as intrusive mental imagery drops.', 'receptor', 'Focus & Attention'],
     [10, '10 days', 'Emotional triggers—stress, loneliness, boredom, fatigue—become easier to spot before autopilot takes over.', 'receptor', 'Trigger Awareness'],
-    [14, '2 weeks', 'Early withdrawal restlessness eases; conditioned cue memory can still stay active, so riding out urges without acting builds real cue extinction.', 'receptor', 'Cue Extinction'],
+    [14, '2 weeks', 'Early restlessness eases; conditioned cues can still flare, so riding out urges without acting builds real cue extinction.', 'receptor', 'Cue Extinction'],
     [21, '3 weeks', 'Delayed craving waves (incubation of craving) can briefly flare around old contexts; staying steady weakens conditioned reactivity.', 'receptor', 'Craving Wave Reset'],
-    [30, '1 month', 'Everyday activities—exercise, work, conversation—start feeling more naturally engaging as reward sensitivity steadies.', 'receptor', 'Reward Sensitivity'],
-    [45, '45 days', 'Impulse monitoring and goal alignment (anterior cingulate cortex & dlPFC control) feel steadier during high-stress days.', 'receptor', 'Self-Control Center'],
+    [30, '1 month', 'Everyday activities—exercise, work, conversation—start feeling more naturally engaging as sensitivity steadies.', 'receptor', 'Reward Sensitivity'],
+    [45, '45 days', 'Impulse awareness and staying aligned with your personal goals feel steadier during high-stress days.', 'receptor', 'Self-Control Center'],
     [60, '2 months', 'Healthy replacement routines approach the ~66-day habit-research average; emotional presence and eye contact deepen.', 'receptor', 'Habit & Connection'],
-    [90, '90 days', 'Conditioned screen-cue reactivity is substantially weaker; arousal and motivation align more closely with real-world intimacy and goals.', 'receptor', 'Arousal & Balance'],
+    [75, '11 weeks', 'Replacement habits feel noticeably more automatic, reducing daily decision fatigue.', 'receptor', 'Habit Automaticity'],
+    [90, '90 days', 'Conditioned screen-cue reactivity is substantially weaker; motivation and arousal align more closely with real-world connection and goals.', 'receptor', 'Arousal & Balance'],
     [120, '4 months', 'Secrecy and shame loops fade as consistent self-trust and healthier stress coping take hold.', 'receptor', 'Emotional Calm'],
     [180, '6 months', 'Stress-triggered relapse pull drops markedly as active emotion regulation replaces escapist numbing.', 'receptor', 'Stress Resilience'],
     [270, '9 months', 'Steady baseline mood, focus, and energy hold even through busy or lonely weeks.', 'receptor', 'Mood Balance'],
@@ -1543,31 +1617,37 @@ const REC = {
     [730, '2 years', 'Long-term habit stability and emotional resilience are deeply consolidated.', 'receptor', 'Sustained Mastery']
   ],
   sug: [
+    [0.083, '2 hours', 'Post-meal blood glucose and insulin spikes settle back toward baseline instead of being re-triggered by another sweet hit.', 'delivery', 'Glucose Baseline'],
     [0.17, '4 hours', 'Sharp blood-sugar spikes and reactive energy crashes (postprandial hypoglycemia) begin leveling off.', 'delivery', 'Blood Sugar'],
     [0.5, '12 hours', 'Liver conversion of excess refined sugar into stored triglycerides (de novo lipogenesis) slows down.', 'delivery', 'Liver Metabolism'],
     [1, '24 hours', 'Fasting insulin drops, making it easier for your body to tap steady stored energy between meals.', 'delivery', 'Energy Switch'],
-    [2, '48 hours', 'Reward pathways (opioid / dopamine signaling) protest the absence of ultra-processed sweet hits.', 'receptor', 'Craving Wave'],
+    [2, '48 hours', 'Reward pathways protest the absence of ultra-processed sweet hits as habit cravings flare.', 'receptor', 'Craving Wave'],
     [3, '72 hours', 'Acute sugar cravings and habit-triggered snacking impulses typically crest around day 3 and start easing.', 'receptor', 'Peak Craving'],
     [5, '5 days', 'Hunger and fullness signals (ghrelin & GLP-1 / PYY) stabilize, reducing constant grazing urges.', 'receptor', 'Appetite Signals'],
-    [9, '9 days', 'Clinical trial data (Schwarz & Lustig) show 9 days of cutting added fructose measurably lowers liver fat creation (DNL) and liver fat—even without weight loss.', 'delivery', 'Liver Fat Drop'],
+    [7, '1 week', 'Post-meal energy steadies as sharp glucose-insulin swings settle and late-night sweet cravings soften.', 'delivery', 'Steady Energy'],
+    [9, '9 days', 'Clinical trial data (Schwarz & Lustig, 2017) show 9 days of cutting added fructose measurably lowers liver fat creation (DNL), liver fat, and visceral fat—even without weight loss.', 'delivery', 'Liver Fat Drop'],
     [10, '10 days', 'Taste-bud cells turn over roughly every 10 days; whole fruit and everyday foods start tasting noticeably sweeter.', 'receptor', 'Taste Buds'],
     [14, '2 weeks', 'Gut bacteria shift toward fiber-loving species; bloating, brain fog, and afternoon energy slumps often ease.', 'delivery', 'Gut Microbiome'],
     [21, '3 weeks', 'Insulin sensitivity improves measurably, supporting steadier focus and mood after meals.', 'delivery', 'Cellular Energy'],
-    [30, '1 month', 'Liver fat drops further, artery-wall inflammation eases, white-blood-cell immunity strengthens, and sugar-driven skin aging (glycation / AGEs) slows.', 'delivery', 'Liver, Skin & Immune'],
-    [45, '6 weeks', 'Steady all-day energy without mid-afternoon crashes becomes normal; intense sweet cravings occur far less often.', 'receptor', 'Steady Energy'],
-    [60, '2 months', 'Brain fullness signaling (leptin sensitivity) improves and sweet-taste thresholds recalibrate so heavily sugared foods taste overly sweet.', 'receptor', 'Fullness & Palate'],
+    [30, '1 month', 'Liver fat drops further, vascular inflammation eases, immune function strengthens, and sugar-driven skin aging (glycation / AGEs) slows.', 'delivery', 'Liver, Skin & Immune'],
+    [45, '6 weeks', 'Steady all-day energy without mid-afternoon crashes becomes normal; intense sweet cravings occur far less often.', 'receptor', 'All-Day Energy'],
+    [60, '2 months', 'Fullness signaling (leptin sensitivity) improves and sweet-taste thresholds recalibrate so heavily sugared foods taste overly sweet.', 'receptor', 'Fullness & Palate'],
+    [75, '11 weeks', 'Whole-food meals and portion satisfaction feel natural without relying on sugary snacks.', 'receptor', 'Natural Habits'],
     [90, '3 months', '3-month average blood sugar (HbA1c) and fasting triglycerides show clear, measurable lab improvement.', 'receptor', 'Blood Sugar Reset'],
     [120, '4 months', 'Oral plaque-acid exposure drops (helping dental health) and skin clarity benefits from lower glycemic spikes.', 'delivery', 'Dental & Skin'],
     [180, '6 months', 'Visceral abdominal fat and fasting insulin trajectories trend steadily lower.', 'delivery', 'Metabolic Health'],
-    [270, '9 months', 'Whole-food eating feels natural and requires very little willpower around desserts or snacks.', 'receptor', 'Natural Palate'],
+    [270, '9 months', 'Whole-food eating feels effortless and requires very little willpower around desserts or snacks.', 'receptor', 'Natural Palate'],
     [365, '1 year', 'Fatty-liver (MASLD/NAFLD) and long-term cardiometabolic disease trajectories drop substantially.', 'receptor', 'Long-Term Health'],
-    [730, '2 years', 'Sustained blood-sugar stability, vascular health, and effortless appetite regulation.', 'receptor', 'Long-Term Freedom']
+    [730, '2 years', 'Sustained blood-sugar stability, vascular health, and effortless appetite regulation.', 'receptor', 'Long-Term Freedom'],
+    [1825, '5 years', 'Multi-year metabolic, cardiovascular, and dental health benefits compound from sustained low added-sugar intake.', 'receptor', 'Sustained Health']
   ],
   weed: [
-    [0.5, '12 hours', 'Smoke irritants clear (if smoked) and active THC levels in the bloodstream drop rapidly.', 'delivery', 'Airways & Blood'],
+    [0.17, '4 hours', 'Acute psychoactive intoxication fades as active THC redistributes out of the bloodstream.', 'delivery', 'Active Clearance'],
+    [0.5, '12 hours', 'Smoke irritants clear (if smoked) and circulating THC levels drop rapidly.', 'delivery', 'Airways & Blood'],
     [1, '24 hours', 'Internalized cannabis receptors (CB₁) begin the earliest steps of resurfacing in brain cortex regions.', 'receptor', 'Cannabis Receptors'],
     [2, '48 hours', 'PET brain-imaging studies (D’Souza et al.) show CB₁ receptor availability already starting to rise within 2 days of stopping.', 'receptor', 'Early CB₁ Rebound'],
-    [3, '72 hours', 'Irritability, restlessness, night sweats, reduced appetite, or sleep trouble typically peak during days 2–4.', 'receptor', 'Peak Withdrawal'],
+    [3, '72 hours', 'Meta-analyses detect early cognitive gains starting around 72 hours, even as irritability, sweats, or sleep trouble peak during days 2–4.', 'receptor', 'Peak Withdrawal'],
+    [4, '4 days', 'Acute physical withdrawal discomfort typically begins cresting and gradually easing after day 4.', 'receptor', 'Turning the Corner'],
     [5, '5 days', 'Dream sleep rebounds strongly (REM rebound), often bringing unusually vivid dreams as suppressed dream cycles return.', 'receptor', 'Sleep & Dreams'],
     [7, '1 week', 'Short-term working memory and verbal fluency start feeling clearer as acute physical discomfort begins easing.', 'receptor', 'Memory & Clarity'],
     [10, '10 days', 'Daytime appetite signals and stomach comfort begin returning toward a natural rhythm.', 'delivery', 'Appetite Balance'],
@@ -1575,7 +1655,8 @@ const REC = {
     [21, '3 weeks', 'Smoking-related airway mucus and morning cough clear noticeably; intense vivid REM dreams begin settling.', 'delivery', 'Airway Recovery'],
     [28, '4 weeks', 'PET neuroimaging studies (Hirvonen et al.; D’Souza et al.) show CB₁ receptor density substantially recovers toward non-user levels around 4 weeks.', 'receptor', 'CB₁ Density Baseline'],
     [45, '45 days', 'Fat-stored THC breakdown products (THC-COOH) finish clearing for most regular users.', 'delivery', 'Body Clearance'],
-    [60, '2 months', 'Cognitive testing shows verbal memory, processing speed, and everyday motivation continuing to climb as receptor signaling efficiency catches up.', 'receptor', 'Memory & Drive'],
+    [60, '2 months', 'Cognitive testing shows verbal memory, processing speed, and everyday motivation continuing to climb as receptor signaling catches up.', 'receptor', 'Memory & Drive'],
+    [75, '11 weeks', 'Sustained attention, verbal recall, and unassisted sleep rhythm continue stabilizing across the 8–12 week recovery window.', 'receptor', 'Cognitive Steadiness'],
     [90, '3 months', 'The 8–12 week cognitive recovery window consolidates sharper planning, focus, and unassisted stress coping.', 'receptor', 'Self-Control Center'],
     [120, '4 months', 'Natural sleep cycles and daytime emotional steadiness run smoothly without evening reliance.', 'receptor', 'Sleep Architecture'],
     [180, '6 months', 'Sustained lung comfort, steady motivation, and healthier stress resilience become your norm.', 'receptor', 'Stress Resilience'],
@@ -1585,35 +1666,78 @@ const REC = {
   ],
   scr: [
     [0.08, '2 hours', 'Eye focusing muscle fatigue (ciliary strain) and feed-driven stress spikes begin relaxing.', 'delivery', 'Eyes & Calm'],
+    [0.25, '6 hours', 'Stepping away from rapid-fire feeds gives your eyes and nervous system a noticeable break from constant novelty alerts.', 'delivery', 'Mental Quiet'],
     [0.5, '12 hours', 'Automatic phone-reach and thumb-scroll reflexes become noticeable enough to catch and interrupt.', 'receptor', 'Habit Reflex'],
     [1, '24 hours', 'Cutting late-night bright screens lets your body’s master clock (SCN) release melatonin earlier for sleep.', 'delivery', 'Body Clock & Sleep'],
     [2, '48 hours', 'Phantom notification urges and fear-of-missing-out alertness (FOMO) peak and begin settling.', 'receptor', 'Alertness Reset'],
-    [3, '72 hours', 'Slot-machine-style cravings for infinite novelty (variable-ratio dopamine loop) crest and begin fading.', 'receptor', 'Novelty Craving'],
+    [3, '72 hours', 'Slot-machine-style cravings for infinite novelty (variable-ratio reward loop) crest and begin fading.', 'receptor', 'Novelty Craving'],
+    [4, '4 days', 'Early pocket-check impulses begin fading as you interrupt reaching for your phone during brief pauses.', 'receptor', 'Impulse Break'],
     [5, '5 days', 'Mental clutter from constant task-switching (“attention residue”) drops, helping you stay with one thought longer.', 'receptor', 'Working Memory'],
     [7, '1 week', 'Falling asleep faster and waking with less morning fog improve as pre-bed mental overstimulation ends.', 'delivery', 'Deep Sleep'],
     [10, '10 days', 'Quiet moments feel calmer instead of triggering an instant pocket-check reflex.', 'receptor', 'Boredom Tolerance'],
-    [14, '2 weeks', 'Clinical mobile-detox trials show measurable gains in sustained attention, mood, and wellbeing within 2 weeks; your rest-and-reflection network (DMN) regains idle space.', 'receptor', 'Attention & DMN'],
-    [21, '3 weeks', 'Randomized smartphone-reduction trials show lower stress, fewer depressive symptoms, better sleep scores, and steadier self-esteem at 3 weeks.', 'receptor', 'Mood & Stress Drop'],
+    [14, '2 weeks', 'Randomized mobile-detox trials (PNAS Nexus, 2025) show measurable gains in sustained attention, mental health, and wellbeing within 2 weeks.', 'receptor', 'Attention & Wellbeing'],
+    [21, '3 weeks', 'Randomized smartphone-reduction trials (BMC Medicine, 2025) show lower stress, fewer depressive symptoms, and ~18% lower insomnia symptoms at 3 weeks.', 'receptor', 'Mood & Sleep Gains'],
     [30, '1 month', 'Sustained linear reading and 45–60 minute deep-focus blocks feel natural again without reaching for a feed.', 'receptor', 'Deep Focus'],
     [45, '6 weeks', 'Neck/shoulder posture strain and digital eye dryness ease with lower daily screen hours.', 'delivery', 'Eyes & Posture'],
-    [60, '2 months', 'Deliberate focus (dlPFC attentional control) overrides phone cues with little effort as offline routines approach ~66-day automaticity.', 'receptor', 'Self-Control Center'],
+    [60, '2 months', 'Deliberate focus overrides phone cues with far less effort as offline routines approach ~66-day habit automaticity.', 'receptor', 'Self-Control Center'],
     [90, '3 months', 'Quiet offline hobbies, walks, and face-to-face conversations feel genuinely engaging again.', 'receptor', 'Natural Enjoyment'],
+    [120, '4 months', 'Longer reading sessions, calmer evenings, and more consistent sleep timing reinforce themselves naturally.', 'receptor', 'Evening Calm'],
     [180, '6 months', 'Hundreds of hours redirected toward restful sleep, real-world projects, and deeper relationships.', 'receptor', 'Time Reclaimed'],
     [270, '9 months', 'Lasting attention stamina and lower background anxiety hold steady during busy weeks.', 'receptor', 'Cognitive Calm'],
     [365, '1 year', 'A full year of intentional attention and freedom from algorithmic scroll loops.', 'receptor', 'Long-Term Freedom'],
     [730, '2 years', 'Deep focus, calm evenings, and offline presence are firmly your default way of living.', 'receptor', 'Sustained Mastery']
   ],
+  caf: [
+    [0.25, '6 hours', 'Caffeine has an average 5–6 hour half-life, so roughly half of the circulating caffeine from your last drink has cleared.', 'delivery', 'Half-Life Clearance'],
+    [0.5, '12 hours', 'Natural sleep pressure (adenosine) builds more freely, making it noticeably easier to fall asleep tonight.', 'delivery', 'Sleep Onset'],
+    [0.75, '18 hours', 'Early caffeine withdrawal—drowsiness, mild dull headache, or lower alertness—typically begins between 12 and 24 hours.', 'receptor', 'Withdrawal Onset'],
+    [1, '24 hours', 'Brain blood vessels widen (cerebral vasodilation) as adenosine blockade lifts, which can trigger classic withdrawal headaches.', 'receptor', 'Headache Window'],
+    [2, '48 hours', 'Caffeine withdrawal symptoms (headache, fatigue, irritability, brain fog) typically crest between 24 and 51 hours.', 'receptor', 'Peak Withdrawal'],
+    [3, '72 hours', 'Acute withdrawal headaches usually begin subsiding as cerebral blood flow and alertness pathways readjust.', 'receptor', 'Turning the Corner'],
+    [5, '5 days', 'Daytime jitters and stress-hormone surges drop noticeably; sharp afternoon energy crashes begin softening.', 'delivery', 'Calm & Energy'],
+    [7, '1 week', 'Upregulated adenosine receptors begin normalizing toward baseline (typically 7–9 days), lifting early fatigue.', 'receptor', 'Adenosine Reset'],
+    [10, '10 days', 'Withdrawal symptoms have resolved for most people; natural waking alertness and deep slow-wave sleep improve.', 'receptor', 'Deep Sleep Gains'],
+    [14, '2 weeks', 'Steadier daytime blood pressure, calmer resting heart rate, and fewer acid-reflux or stomach-irritation episodes.', 'delivery', 'Heart & Digestion'],
+    [21, '3 weeks', 'Automatic morning and afternoon reach for coffee or energy drinks weakens as your natural body clock anchors energy.', 'receptor', 'Habit Loop Reset'],
+    [30, '1 month', 'Consistent sleep architecture and steady, crash-free focus without borrowing energy from tomorrow.', 'receptor', 'Steady Energy'],
+    [45, '6 weeks', 'Lower background anxiety and steadier stress reactivity during demanding workdays.', 'receptor', 'Stress Balance'],
+    [60, '2 months', 'Hydration, oral health (less enamel acid and staining), and calm afternoon stamina feel natural.', 'delivery', 'Oral & Hydration'],
+    [90, '3 months', 'Natural wake-sleep rhythm (circadian alignment) and unassisted daytime drive are well established.', 'receptor', 'Circadian Baseline'],
+    [180, '6 months', 'Sustained sleep quality, calmer nervous system, and hundreds of stimulant drinks avoided.', 'receptor', 'Sleep Resilience'],
+    [365, '1 year', 'A full year of natural, stimulant-free energy and consistent restorative sleep.', 'receptor', 'Long-Term Freedom'],
+    [730, '2 years', 'Enduring circadian stability and effortless caffeine-free daily routines.', 'receptor', 'Sustained Mastery']
+  ],
+  nail: [
+    [0.25, '6 hours', 'Micro-tears around cuticles and fingertips stop taking fresh saliva and friction irritation.', 'delivery', 'Surface Calm'],
+    [1, '24 hours', 'Surface clotting and early closure begin on tender skin or torn cuticles; swelling starts settling.', 'delivery', 'Early Healing'],
+    [2, '48 hours', 'Fingertip soreness and acute redness ease as local skin inflammation calms down.', 'delivery', 'Inflammation Drop'],
+    [3, '72 hours', 'Early tactile urges (scanning for rough edges) crest; keeping nails filed smooth and moisturized interrupts the cue.', 'receptor', 'Tactile Cue Break'],
+    [5, '5 days', 'Minor hangnails and shallow skin tears close over, lowering the risk of bacterial finger infection (paronychia).', 'delivery', 'Infection Defense'],
+    [7, '1 week', 'Outer skin barrier (stratum corneum) repairs noticeably and fingertip tenderness fades.', 'delivery', 'Skin Barrier'],
+    [10, '10 days', 'Roughly 1 mm of fresh, even fingernail growth (~0.1 mm/day average) becomes visible at the tip.', 'delivery', 'Fresh Nail Growth'],
+    [14, '2 weeks', 'Cuticle seal strengthens and automatic hand-to-mouth or picking reflexes weaken as competing responses take hold.', 'receptor', 'Habit Loop Reset'],
+    [21, '3 weeks', 'Redness and peeling around nail folds clear visibly; smoother edges reduce unconscious scanning triggers.', 'delivery', 'Cuticle Recovery'],
+    [30, '1 month', 'Roughly 3 mm of new nail growth; nail beds begin re-attaching and looking healthier.', 'delivery', 'Nail Bed Recovery'],
+    [45, '6 weeks', 'Surrounding skin texture evens out and stress-triggered picking urges become much easier to catch early.', 'receptor', 'Stress Control'],
+    [60, '2 months', 'Healthy competing routines (moisturizer, nail file, fidget swap) approach ~66-day habit automaticity.', 'receptor', 'Habit Automaticity'],
+    [90, '3 months', 'Roughly half of the fingernail plate has grown out fresh and stronger; nail-bed length continues recovering.', 'delivery', 'Plate Strength'],
+    [120, '4 months', 'Enters the 4–6 month window for a full fingernail plate to completely replace itself from root to tip.', 'delivery', 'Full Plate Window'],
+    [180, '6 months', 'Complete fingernail plate renewal achieved for most people, with healed cuticles and calm skin.', 'delivery', 'Complete Renewal'],
+    [365, '1 year', 'A full year of healed nails and skin, lower infection risk, and lasting habit freedom.', 'receptor', 'Long-Term Freedom']
+  ],
   oth: [
     [0.25, '6 hours', 'Immediate physical restlessness settles once the first urge wave passes unacted upon.', 'delivery', 'Nervous System'],
+    [0.5, '12 hours', 'First half-day navigated consciously, proving you can pause between a cue and an automatic reaction.', 'receptor', 'Conscious Pause'],
     [1, '24 hours', 'First full day-night cycle completed without firing your old cue-routine-reward loop.', 'delivery', 'Daily Cycle'],
     [2, '48 hours', 'Your brain notices the missing routine and fires stronger autopilot prompts—spotting them builds conscious control.', 'receptor', 'Habit Awareness'],
-    [3, '72 hours', 'Early urge spikes typically crest; every craving you ride out strengthens deliberate self-control (prefrontal inhibition).', 'receptor', 'Self-Control Brake'],
+    [3, '72 hours', 'Early urge spikes typically crest; every craving you ride out strengthens deliberate self-control.', 'receptor', 'Self-Control Brake'],
+    [4, '4 days', 'Early friction starts turning into predictable patterns you can plan around with your If–Then swaps.', 'receptor', 'Pattern Clarity'],
     [5, '5 days', 'Patterns around your highest-risk times, moods, and locations become clear enough to plan ahead.', 'receptor', 'Trigger Mapping'],
     [7, '1 week', 'One full 7-day cycle—including weekend and stress contexts—navigated without the old habit.', 'receptor', 'Routine Reset'],
     [10, '10 days', 'Your If–Then replacement action starts feeling familiar rather than forced.', 'receptor', 'Swap Familiarization'],
     [14, '2 weeks', 'Automatic habit pull weakens noticeably as repeated unrewarded cues lose power (cue extinction).', 'receptor', 'Cue Extinction'],
     [21, '3 weeks', 'Reaches the earliest edge of habit-formation research (Lally et al.: 18–254 days) for simple daily swaps; early boredom begins lifting.', 'receptor', 'Reward Balance'],
-    [30, '1 month', 'Control shifts from automatic autopilot (dorsal striatum) back toward conscious choice (prefrontal cortex).', 'receptor', 'Conscious Choice'],
+    [30, '1 month', 'Control shifts from automatic autopilot back toward conscious, deliberate choice.', 'receptor', 'Conscious Choice'],
     [45, '45 days', 'Your substitute routine takes noticeably less daily willpower and feels more natural under pressure.', 'receptor', 'New Habit Loop'],
     [66, '2 months', 'Habit research (Lally et al., 2010) found daily replacement routines average ~66 days to feel near-automatic, though complex habits take longer.', 'receptor', 'Habit Automaticity'],
     [90, '90 days', 'Long-lived urge signals fade substantially and your new routine feels like your default baseline.', 'receptor', 'New Baseline'],
@@ -1621,7 +1745,8 @@ const REC = {
     [180, '6 months', 'Stronger resilience during stressful weeks without reverting to old coping loops.', 'receptor', 'Stress Resilience'],
     [270, '9 months', 'Reaches the upper range (~254 days) for complex daily habits to become deeply automatic.', 'receptor', 'Deep Automaticity'],
     [365, '1 year', 'A full year of consistency, reclaimed time, and proven self-trust.', 'receptor', 'Long-Term Freedom'],
-    [730, '2 years', 'Enduring behavioral freedom and identity-level habit mastery.', 'receptor', 'Sustained Mastery']
+    [730, '2 years', 'Enduring behavioral freedom and identity-level habit mastery.', 'receptor', 'Sustained Mastery'],
+    [1825, '5 years', 'Long-term identity-level freedom where your healthier routine is simply how you live.', 'receptor', 'Lasting Identity']
   ]
 };
 
@@ -2118,16 +2243,6 @@ function applyTheme() {
   const metaTc = $('#metaThemeColor');
   if (metaTc) metaTc.setAttribute('content', mode === 'dark' ? '#0D1118' : '#F5F2EB');
 
-  const pwaBtn = $('#pwaBtn');
-  if (pwaBtn) {
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    pwaBtn.style.display = isStandalone ? 'none' : 'inline-flex';
-    if (!isStandalone) {
-      pwaBtn.style.borderColor = deferredInstallPrompt ? 'var(--a)' : 'var(--ln)';
-      pwaBtn.innerHTML = `<svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="btn-label">Install</span>`;
-    }
-  }
-
   const thmBtn = $('#thmBtn');
   if (thmBtn) {
     const label = S.thm === 'system' ? 'System' : S.thm === 'dark' ? 'Dark' : 'Light';
@@ -2373,20 +2488,20 @@ function render() {
 
       <div class="feature-bento">
         <button class="feature-tile" onclick="openSu()">
-          <span class="ui-ico badge-ico">${uiIco('sun')}</span>
+          ${uiIco('sun', 'badge-ico')}
           <div><strong>Live Progress Ring</strong><span>4 tap-to-cycle readouts and clear milestones</span></div>
         </button>
         <button class="feature-tile" onclick="sos()">
-          <span class="ui-ico badge-ico">${uiIco('waves')}</span>
+          ${uiIco('waves', 'badge-ico')}
           <div><strong>Craving SOS Rescue</strong><span>Slow breathing (0.1 Hz HRV), memory reset &amp; thought unhooking</span></div>
         </button>
         <button class="feature-tile" onclick="go('jour')">
-          <span class="ui-ico badge-ico">${uiIco('pencil')}</span>
+          ${uiIco('pencil', 'badge-ico')}
           <div><strong>Trigger &amp; Recovery Journal</strong><span>Log patterns, wins, and notes to your future self</span></div>
         </button>
         <button class="feature-tile" onclick="go('prog')">
-          <span class="ui-ico badge-ico">${uiIco('heart')}</span>
-          <div><strong>Body &amp; Brain Timelines</strong><span>8 habit-specific recovery guides in plain English</span></div>
+          ${uiIco('heart', 'badge-ico')}
+          <div><strong>Body &amp; Brain Timelines</strong><span>10 habit-specific recovery guides in plain English</span></div>
         </button>
       </div>
 
@@ -2396,7 +2511,7 @@ function render() {
           const done = Boolean(todayBdnf[key]);
           return `<div class="chk-row ${done ? 'done' : ''}" data-bdnf="${key}" onclick="toggleBdnfItem('${key}')" role="checkbox" aria-checked="${done}" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBdnfItem('${key}')}">
             <div style="display:flex;align-items:center;gap:12px;min-width:0">
-              <span class="ui-ico badge-ico ${done ? 'ok-ico' : ''}">${uiIco(icoKey)}</span>
+              ${uiIco(icoKey, done ? 'badge-ico ok-ico' : 'badge-ico')}
               <div style="min-width:0">
                 <div style="font-weight:600;color:var(--ink)">${title}</div>
                 <small style="color:var(--mute);font-size:12.5px">${sub}</small>
@@ -2540,6 +2655,7 @@ function render() {
               <b id="dd">0</b>
               <span id="dl">days</span>
               <em id="hm">00:00:00</em>
+              <div class="orb-dots" id="orbDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             </div>
           </div>
 
@@ -2634,9 +2750,9 @@ function render() {
               </div>
             </div>
 
-            <div style="margin-top:12px;padding-top:11px;border-top:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-              <span style="font-size:12px;font-weight:600;color:var(--mute)">Headspace:</span>
-              <div class="pills" id="moodPills">
+            <div style="margin-top:12px;padding-top:11px;border-top:1px solid var(--ln)">
+              <div style="font-size:12px;font-weight:600;color:var(--mute);margin-bottom:6px">Headspace</div>
+              <div class="pills scroll-row" id="moodPills">
                 ${[[uiIco('smile'),'Calm'],[uiIco('zap'),'Focused'],[uiIco('waves'),'Restless'],[uiIco('minusCircle'),'Low-Energy'],[uiIco('battery'),'Tired'],[uiIco('sun'),'Grateful']].map(([emo, lbl]) => `
                   <button class="pill sm ${todayMood === lbl ? 'on' : ''}" data-mood="${lbl}" onclick="setDailyMood('${lbl}')">${emo} ${lbl}</button>
                 `).join('')}
@@ -2762,11 +2878,14 @@ function render() {
       else if (isClean) { cls = 'clean'; statusLabel = 'Clean day'; }
 
       hmDays.push({
-        dayNum: dObj.getDate(), k,
+        dayNum: dObj.getDate(), k, isToday: k === todayKey(),
         dateLabel: dObj.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }),
         cls, statusLabel, mood, bdnfCnt, cravings: dayCravings, slips: daySlips
       });
     }
+    const dowBase = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    const firstDow = new Date(Date.now() - 29 * 864e5).getDay();
+    const hmDowLabels = Array.from({ length: 7 }, (_, i) => dowBase[(firstDow + i) % 7]);
     lastHmDays = hmDays;
     const selCell = hmDays.find(x => x.k === selectedHmDay) || hmDays[hmDays.length - 1];
 
@@ -2840,10 +2959,11 @@ function render() {
 
       <h2>30-day consistency heatmap <span>Tap any day</span></h2>
       <div class="gl">
+        <div class="hm-dow" aria-hidden="true">${hmDowLabels.map(d => `<span>${d}</span>`).join('')}</div>
         <div class="heatmap" id="hmGrid">
           ${hmDays.map(cell => {
             const glyph = cell.cls === 'lapsed' ? '△' : cell.cls === 'pledged' ? '✓' : cell.cls === 'surfed' ? '●' : '';
-            return `<button type="button" class="hm-cell ${cell.cls} ${cell.k === selCell.k ? 'sel' : ''}" data-dayk="${cell.k}" onclick="selectHmDay('${cell.k}')" aria-label="${esc(cell.dateLabel)}: ${esc(cell.statusLabel)}" aria-pressed="${cell.k === selCell.k}">
+            return `<button type="button" class="hm-cell ${cell.cls} ${cell.isToday ? 'today' : ''} ${cell.k === selCell.k ? 'sel' : ''}" data-dayk="${cell.k}" onclick="selectHmDay('${cell.k}')" aria-label="${esc(cell.dateLabel)}${cell.isToday ? ' (Today)' : ''}: ${esc(cell.statusLabel)}" aria-pressed="${cell.k === selCell.k}">
               <span>${cell.dayNum}</span>
               ${glyph ? `<i class="hm-glyph" aria-hidden="true">${glyph}</i>` : ''}
             </button>`;
@@ -3171,6 +3291,8 @@ function tick() {
     $('#hm').textContent = hms;
   }
 
+  document.querySelectorAll('#orbDots i').forEach((dot, idx) => dot.classList.toggle('on', idx === (S.orbMode || 0)));
+
   $('#n').textContent = fn(s.exactN);
   $('#h').textContent = fh(s.h);
   $('#mo').textContent = t.c ? fm(s.m) : getCleanRate30(t).pct + '%';
@@ -3302,6 +3424,7 @@ function ov(h) {
     endT();
     o.hidden = true;
     o.innerHTML = '';
+    document.body.style.overflow = '';
     setAppInert(Boolean(S.pin && pinLocked));
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function' && document.body.contains(lastFocusedEl)) {
       lastFocusedEl.focus({ preventScroll: true });
@@ -3311,6 +3434,7 @@ function ov(h) {
   }
   if (o.hidden) lastFocusedEl = document.activeElement;
   o.hidden = false;
+  document.body.style.overflow = 'hidden';
   setAppInert(true);
   o.innerHTML = `<div role="dialog" aria-modal="true" tabindex="-1">${h}</div>`;
   const dlg = o.querySelector('[role="dialog"]');
@@ -3466,14 +3590,14 @@ function openEditTracker() {
       </div>
       <div>
         <label>Approach</label>
-        <select id="edMode">
+        <select id="edMode" onchange="const r=$('#edTaperRow');if(r)r.hidden=this.value!=='taper'">
           <option value="cold" ${(!t.mode || t.mode === 'cold') ? 'selected' : ''}>Full Stop</option>
           <option value="nrt" ${t.mode === 'nrt' ? 'selected' : ''}>NRT / Medical Support</option>
           <option value="taper" ${t.mode === 'taper' ? 'selected' : ''}>Step-Down Taper</option>
         </select>
       </div>
     </div>
-    <div class="grid-2">
+    <div id="edTaperRow" class="grid-2" ${t.mode === 'taper' ? '' : 'hidden'}>
       <div><label>Taper Start Units/day</label><input id="edTaperStart" type="number" min="1" step="any" value="${t.taperStart || t.p || 10}"></div>
       <div><label>Taper Days</label><input id="edTaperDays" type="number" min="3" step="1" value="${t.taperDays || 14}"></div>
     </div>
@@ -3625,7 +3749,7 @@ function drawRelapseModal() {
           <strong style="color:var(--ok);font-size:14px">Haven’t slipped yet? Wait 15 Minutes</strong>
           <div style="font-size:12.5px;color:var(--mute);margin-top:2px">Self-control rebounds once the sharp urge wave settles.</div>
         </div>
-        <button class="pill on sm" style="background:var(--ok);border-color:var(--ok);color:#fff" onclick="startPrefrontalLockout()">Start 15:00 Pause</button>
+        <button class="pill on sm" style="background:var(--ok);border-color:var(--ok);color:var(--bg)" onclick="startPrefrontalLockout()">Start 15:00 Pause</button>
       </div>
     </div>
 
@@ -3843,7 +3967,7 @@ function drawSos() {
     const activePerm = PERMISSION_THOUGHTS.find(p => p.id === x.permId) || PERMISSION_THOUGHTS[0];
 
     const modeTabs = `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;padding-right:42px;flex-wrap:wrap">
         <div class="pills">
           <button class="pill sm ${x.mode === 'breathe' ? 'on' : ''}" onclick="switchSosMode('breathe')">${uiIco('lungs')} Breathe</button>
           <button class="pill sm ${x.mode === 'focus' ? 'on' : ''}" onclick="switchSosMode('focus')">${uiIco('brain')} Focus Reset</button>
@@ -4231,7 +4355,7 @@ function openSettings() {
   ov(`
     <button class="x" onclick="ov()">×</button>
     <h1>Settings, Privacy &amp; Backup</h1>
-    <p>Reclaim v20 · All data stays 100% on your device.</p>
+    <p>Reclaim v24 · All data stays 100% on your device.</p>
     ${backupDue ? `
       <div class="med-warn" style="margin:8px 0 12px">
         <strong style="color:var(--warn)">${uiIco('alert')} Backup recommended</strong> — It’s been 14+ days since your last export. Download a JSON copy to protect against browser storage clearing.
