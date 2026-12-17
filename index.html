@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   RECLAIM v12 — UNIFIED, RESPONSIVE, JITTER-FREE DESIGN SYSTEM
+   RECLAIM v13 — UNIFIED, RESPONSIVE, JITTER-FREE DESIGN SYSTEM
    Single stylesheet · Light mode default · Deep slate dark mode
    ========================================================================== */
 :root {
@@ -1498,138 +1498,187 @@ const getTyMeta = (ty) => TY[ty] || (ty === 'doom' ? TY.scr : TY.oth);
 
 function recSysIcon(label) {
   const s = String(label || '').toLowerCase();
-  if (s.includes('heart') || s.includes('blood vessel') || s.includes('bond') || s.includes('mood')) return uiIco('heart');
-  if (s.includes('blood') || s.includes('sugar') || s.includes('detox') || s.includes('liver') || s.includes('hydration')) return uiIco('droplet');
-  if (s.includes('lung') || s.includes('breath') || s.includes('airway') || s.includes('oxygen')) return uiIco('lungs');
-  if (s.includes('sleep') || s.includes('rem') || s.includes('clock') || s.includes('circadian')) return uiIco('porn');
-  if (s.includes('stress') || s.includes('gut') || s.includes('immune') || s.includes('calm') || s.includes('shield')) return uiIco('shield');
+  if (s.includes('heart') || s.includes('blood vessel') || s.includes('circulation') || s.includes('bond') || s.includes('mood') || s.includes('connection')) return uiIco('heart');
+  if (s.includes('blood') || s.includes('sugar') || s.includes('detox') || s.includes('liver') || s.includes('hydration') || s.includes('clearance')) return uiIco('droplet');
+  if (s.includes('lung') || s.includes('breath') || s.includes('airway') || s.includes('oxygen') || s.includes('stamina')) return uiIco('lungs');
+  if (s.includes('sleep') || s.includes('rem') || s.includes('clock') || s.includes('circadian') || s.includes('dream')) return uiIco('porn');
+  if (s.includes('stress') || s.includes('gut') || s.includes('immune') || s.includes('calm') || s.includes('shield') || s.includes('resilience') || s.includes('defense')) return uiIco('shield');
   if (s.includes('eye')) return uiIco('eye');
-  if (s.includes('focus') || s.includes('memory') || s.includes('brain') || s.includes('reward') || s.includes('receptor') || s.includes('craving') || s.includes('habit') || s.includes('control') || s.includes('drive')) return uiIco('brain');
+  if (s.includes('focus') || s.includes('memory') || s.includes('brain') || s.includes('reward') || s.includes('receptor') || s.includes('craving') || s.includes('habit') || s.includes('control') || s.includes('drive') || s.includes('cognitive') || s.includes('mental') || s.includes('attention') || s.includes('cue') || s.includes('cb₁') || s.includes('dmn')) return uiIco('brain');
   if (s.includes('energy') || s.includes('fat') || s.includes('metab')) return uiIco('flame');
-  if (s.includes('long-term') || s.includes('cancer') || s.includes('cell')) return uiIco('star');
+  if (s.includes('long-term') || s.includes('cancer') || s.includes('cell') || s.includes('mastery') || s.includes('freedom')) return uiIco('star');
   return uiIco('sprout');
 }
 
 const REC = {
   cig: [
     [0.014, '20 min', 'Heart rate and blood pressure begin dropping toward normal as nicotine-driven blood vessel tightening (vasoconstriction) eases.', 'delivery', 'Heart & Blood Pressure'],
-    [0.33, '8 hours', 'Blood carbon monoxide falls by roughly half and blood oxygen levels rebound toward normal.', 'delivery', 'Blood Oxygen'],
-    [0.5, '12 hours', 'Carbon monoxide clears to typical non-smoker levels, allowing red blood cells to carry oxygen efficiently again.', 'delivery', 'Oxygen Exchange'],
-    [1, '24 hours', 'Short-term heart attack risk begins trending downward as blood vessel irritation and clotting strain ease.', 'delivery', 'Heart Risk'],
+    [0.083, '2 hours', 'Blood flow to fingers and toes begins warming up as acute nicotine stimulation fades and peripheral blood vessels relax.', 'delivery', 'Circulation'],
+    [0.33, '8 hours', 'Blood carbon monoxide falls by roughly half and blood oxygen levels rebound toward normal baseline.', 'delivery', 'Blood Oxygen'],
+    [0.5, '12 hours', 'Carbon monoxide clears to typical non-smoker levels (carboxyhemoglobin clearance), letting red blood cells carry oxygen efficiently again.', 'delivery', 'Oxygen Exchange'],
+    [1, '24 hours', 'Short-term heart attack strain begins trending downward as arterial irritation eases and blood nicotine drops near zero.', 'delivery', 'Heart Risk'],
     [2, '48 hours', 'Nicotine clears from the bloodstream; smell and taste nerve endings begin recovering sensitivity.', 'receptor', 'Smell & Taste'],
-    [3, '72 hours', 'Breathing tubes (bronchial airways) relax and open slightly, making breathing feel easier as physical withdrawal peaks.', 'receptor', 'Airways & Lungs'],
-    [7, '1 week', 'Blood flow to gums, skin, and extremities improves as blood vessel function begins recovering.', 'delivery', 'Circulation'],
-    [14, '2 weeks', 'Extra nicotine receptors (α4β2 nAChR) begin scaling back toward normal density; walking and stamina feel easier.', 'receptor', 'Nicotine Receptors'],
-    [30, '1 month', 'Tiny airway-cleaning hairs (respiratory cilia) regrow, clearing trapped mucus and reducing cough and infection risk.', 'delivery', 'Lung Cleaning'],
-    [90, '3 months', 'Natural reward balance (striatal dopamine) and lung airflow (FEV₁) show meaningful recovery for most former smokers.', 'receptor', 'Reward & Lungs'],
-    [180, '6 months', 'Coughing, sinus congestion, and shortness of breath drop noticeably; baseline stress hormones (cortisol) typically settle.', 'receptor', 'Stress & Breathing'],
-    [365, '1 year', 'Excess risk of coronary heart disease drops to roughly half that of a continuing smoker.', 'receptor', 'Heart Protection'],
-    [1825, '5 years', 'Stroke risk trends toward non-smoker levels; risks for mouth, throat, esophageal, and bladder cancers drop significantly.', 'receptor', 'Long-Term Health'],
-    [3650, '10 years', 'Lung cancer mortality risk falls to roughly half that of a continuing smoker as damaged airway cells are replaced.', 'receptor', 'Cellular Renewal']
+    [3, '72 hours', 'Breathing tubes (bronchial airways) relax and open slightly, making breathing feel easier as physical withdrawal typically crests.', 'receptor', 'Airways & Lungs'],
+    [5, '5 days', 'Daily craving frequency usually starts tapering as your body adjusts to functioning without circulating nicotine.', 'receptor', 'Craving Relief'],
+    [7, '1 week', 'Blood flow to gums, skin, and small capillaries improves; early withdrawal sleep disruption begins settling.', 'delivery', 'Circulation & Sleep'],
+    [14, '2 weeks', 'Blood circulation and walking or stair-climbing stamina improve noticeably as lung airflow begins trending upward.', 'delivery', 'Stamina & Lungs'],
+    [21, '3 weeks', 'Automatic hand-to-mouth habit loops (dorsal striatum) weaken noticeably; brief phlegm clearing can occur as lungs start sweeping mucus.', 'receptor', 'Habit Loop Reset'],
+    [30, '1 month', 'Tiny airway-cleaning hairs (respiratory cilia) regrow, sweeping out trapped mucus and lowering chest infection risk.', 'delivery', 'Lung Cleaning'],
+    [45, '6 weeks', 'Brain-imaging (SPECT) research shows elevated nicotine receptors (β2*-nAChR) begin normalizing toward non-smoker levels between weeks 6 and 12.', 'receptor', 'Nicotine Receptors'],
+    [90, '3 months', 'Lung airflow (FEV₁), natural reward balance (striatal dopamine), and nicotine receptor density (β2*-nAChR) show meaningful recovery for most quitters.', 'receptor', 'Brain & Lung Reset'],
+    [180, '6 months', 'Coughing, sinus congestion, and shortness of breath decrease markedly; baseline stress hormones (cortisol) typically settle lower.', 'receptor', 'Stress & Breathing'],
+    [270, '9 months', 'Airway cilia and mucus-clearing defenses are well restored, reducing bronchitis and seasonal chest infections.', 'delivery', 'Airway Defense'],
+    [365, '1 year', 'Added risk of coronary heart disease drops to roughly half that of a continuing smoker.', 'receptor', 'Heart Protection'],
+    [730, '2 years', 'Heart attack risk drops substantially further as blood vessel lining function (endothelium) heals over years 1–2.', 'delivery', 'Blood Vessels'],
+    [1825, '5 years', 'Stroke risk begins falling toward non-smoker levels (over 5–15 years); risks for mouth, throat, voice-box (larynx), and esophageal cancers drop roughly in half.', 'receptor', 'Long-Term Health'],
+    [3650, '10 years', 'Lung cancer death risk drops to roughly half that of a continuing smoker; risks for bladder, kidney, and pancreatic cancers also decline.', 'receptor', 'Cellular Renewal'],
+    [5475, '15 years', 'Risk of coronary heart disease approaches that of someone who has never smoked.', 'receptor', 'Heart Baseline'],
+    [7300, '20 years', 'Risks for cancers of the mouth, throat, voice box (larynx), and pancreas approach non-smoker levels.', 'receptor', 'Long-Term Freedom']
   ],
   vape: [
     [0.014, '20 min', 'Heart rate and blood pressure start settling as acute nicotine stimulation (sympathetic vasoconstriction) fades.', 'delivery', 'Heart & Blood Pressure'],
-    [0.33, '8 hours', 'Blood nicotine drops sharply and frequent puff-driven adrenaline spikes stop.', 'delivery', 'Nicotine Clearance'],
-    [0.5, '12 hours', 'Aerosol airway drying (propylene glycol / glycerin) and trace heated-coil irritants stop hitting lung tissue.', 'delivery', 'Airway Lining'],
-    [1, '24 hours', 'Nicotine breakdown products (cotinine) drop steadily and overnight nervous-system recovery (HRV) begins improving.', 'delivery', 'Nervous System Calm'],
-    [2, '48 hours', 'Taste and smell sensitivity rebound from heavy flavoring exposure; throat dryness eases.', 'receptor', 'Smell & Taste'],
-    [3, '72 hours', 'Free nicotine clears from the bloodstream; acute physical cravings typically peak around day 3 before easing.', 'receptor', 'Peak Withdrawal'],
-    [7, '1 week', 'Airway-clearing mucus flow (mucociliary clearance) speeds up, helping clear inhaled aerosol residue.', 'delivery', 'Lung Cleaning'],
-    [14, '2 weeks', 'Extra nicotine receptors (α4β2 nAChR) typically begin returning toward baseline; urge frequency starts dropping.', 'receptor', 'Nicotine Receptors'],
-    [21, '3 weeks', 'Blood vessel lining function (endothelial dilation) improves as nicotine-related arterial stiffness eases.', 'delivery', 'Blood Vessels'],
-    [30, '1 month', 'Automatic hand-to-mouth habit loops (dorsal striatum) weaken noticeably; steady focus improves without nicotine hits.', 'receptor', 'Habit Loop Reset'],
-    [90, '3 months', 'Everyday reward sensitivity (dopamine signaling) and small-airway comfort typically stabilize near baseline.', 'receptor', 'Reward Balance'],
-    [180, '6 months', 'Baseline stress reactivity (HPA-axis cortisol) and gum blood flow settle into healthier steady patterns.', 'receptor', 'Stress Balance'],
-    [365, '1 year', 'Cardiovascular strain and nicotine-driven blood vessel stiffness are substantially lower than during active vaping.', 'receptor', 'Long-Term Heart']
+    [0.083, '2 hours', 'Rapid puff-by-puff adrenaline surges stop and hand/foot blood flow begins warming back up.', 'delivery', 'Circulation'],
+    [0.33, '8 hours', 'Blood nicotine drops sharply, ending the constant spike-and-crash loop of high-frequency vaping.', 'delivery', 'Nicotine Clearance'],
+    [0.5, '12 hours', 'Aerosol airway drying (propylene glycol / glycerin) and heated-coil oxidative stress stop hitting lung lining.', 'delivery', 'Airway Lining'],
+    [1, '24 hours', 'Nicotine breakdown products (cotinine) drop steadily and overnight nervous-system recovery (heart rate variability / HRV) begins improving.', 'delivery', 'Nervous System Calm'],
+    [2, '48 hours', 'Taste and smell sensitivity rebound from heavy aerosol flavorings; mouth and throat dryness ease.', 'receptor', 'Smell & Taste'],
+    [3, '72 hours', 'Free nicotine clears from the bloodstream; acute physical cravings and irritability typically peak around day 3 before easing.', 'receptor', 'Peak Withdrawal'],
+    [5, '5 days', 'Early brain fog and restlessness begin lifting for many people as the nervous system adjusts to nicotine-free mornings.', 'receptor', 'Mental Clarity'],
+    [7, '1 week', 'Airway-clearing mucus flow (mucociliary clearance) speeds up, helping clear inhaled aerosol droplets and irritants.', 'delivery', 'Lung Cleaning'],
+    [14, '2 weeks', 'Blood circulation improves and climbing stairs or exercising often feels easier with less chest tightness.', 'delivery', 'Stamina & Lungs'],
+    [21, '3 weeks', 'Blood vessel lining relaxation (endothelial function) improves as nicotine-linked arterial stiffness eases.', 'delivery', 'Blood Vessels'],
+    [30, '1 month', 'Lung inflammation subsides noticeably and automatic hand-to-mouth habit loops (dorsal striatum) weaken; steady focus improves.', 'receptor', 'Habit Loop Reset'],
+    [42, '6 weeks', 'Small clinical studies show measurable lung-function gains around 6 weeks off vaping; elevated nicotine receptors (β2*-nAChR) enter their 6–12 week normalization window.', 'receptor', 'Nicotine Receptors'],
+    [90, '3 months', 'Everyday reward sensitivity (dopamine signaling), nicotine receptor density, and small-airway comfort typically stabilize near baseline.', 'receptor', 'Brain & Lung Reset'],
+    [180, '6 months', 'Baseline stress reactivity (HPA-axis cortisol) and gum blood flow settle into healthier, steadier patterns.', 'receptor', 'Stress Balance'],
+    [270, '9 months', 'Airway-cleaning hairs (cilia) recover stronger rhythm, reducing lingering throat clearing and cough.', 'delivery', 'Airway Defense'],
+    [365, '1 year', 'Cardiovascular strain and nicotine-driven blood vessel stiffness are substantially lower than during active vaping.', 'receptor', 'Heart Protection'],
+    [730, '2 years', 'Long-term airway comfort and metabolic resilience consolidate without recurring aerosol exposure.', 'delivery', 'Long-Term Lungs'],
+    [1825, '5 years', 'Long-term small-airway irritation and oxidative stress markers trend toward non-user baselines.', 'receptor', 'Long-Term Health']
   ],
   alc: [
     [0.25, '6 hours', 'Liver enzymes (alcohol dehydrogenase) clear circulating alcohol and toxic breakdown products (acetaldehyde) taper off.', 'delivery', 'Liver Detox'],
-    [0.5, '12 hours', 'Blood alcohol reaches zero and liver blood-sugar regulation stabilizes.', 'delivery', 'Blood Sugar'],
-    [1, '24 hours', 'Fluid-regulating hormones (vasopressin) rebound, helping restore hydration and electrolytes.', 'delivery', 'Hydration'],
+    [0.5, '12 hours', 'Blood alcohol reaches zero and liver blood-sugar release stabilizes, reducing sudden shakiness.', 'delivery', 'Blood Sugar'],
+    [1, '24 hours', 'Fluid-regulating hormones (vasopressin) rebound, restoring cellular hydration and electrolytes.', 'delivery', 'Hydration'],
     [2, '48 hours', 'Brain calming and firing signals (GABA / glutamate) reach peak sensitivity—stay hydrated and seek medical help if withdrawal is severe.', 'receptor', 'Brain Signals'],
-    [3, '72 hours', 'For mild-to-moderate drinkers, acute physical restlessness, sweating, and pulse spikes typically begin easing.', 'receptor', 'Nervous System Calm'],
-    [7, '1 week', 'Deep slow-wave sleep and dream sleep (REM architecture) rebound, lifting morning grogginess.', 'receptor', 'Sleep Quality'],
-    [14, '2 weeks', 'Stomach lining irritation heals, acid reflux eases, and gut barrier integrity begins repairing.', 'delivery', 'Gut Health'],
-    [21, '3 weeks', 'Body-wide inflammatory markers (cytokines) decline as alcohol-driven gut irritation subsides.', 'delivery', 'Immune & Inflammation'],
-    [30, '1 month', 'Liver fat (hepatic steatosis) often drops by 15–20% and common liver enzymes (ALT, AST, GGT) improve measurably.', 'delivery', 'Liver Recovery'],
-    [60, '2 months', 'Memory and word recall often feel sharper as sleep quality and brain memory regions (hippocampus) recover.', 'receptor', 'Memory & Focus'],
-    [90, '3 months', 'Brain imaging studies show measurable recovery in self-control areas (prefrontal grey & white matter) with sustained abstinence.', 'receptor', 'Self-Control Center'],
-    [180, '6 months', 'Natural mood and reward balance (dopamine & serotonin systems) stabilize into steadier emotional regulation.', 'receptor', 'Mood Balance'],
-    [365, '1 year', 'Alcohol-related blood pressure elevation and heart-muscle strain drop substantially.', 'receptor', 'Heart & Metabolism'],
-    [1825, '5 years', 'Elevated risks for esophageal, liver, colorectal, and other alcohol-linked cancers trend significantly lower.', 'receptor', 'Long-Term Health']
+    [3, '72 hours', 'For mild-to-moderate drinkers, acute restlessness, sweating, and elevated resting heart rate typically begin subsiding.', 'receptor', 'Nervous System Calm'],
+    [5, '5 days', 'Resting heart rate trends lower, facial puffiness eases, and daytime hydration stabilizes.', 'delivery', 'Heart & Hydration'],
+    [7, '1 week', 'Deep slow-wave sleep and dream sleep (REM architecture) start rebounding, lifting morning fatigue.', 'receptor', 'Sleep Quality'],
+    [10, '10 days', 'Early mental fog lifts for many people as digestion settles and evening routines adjust.', 'receptor', 'Mental Clarity'],
+    [14, '2 weeks', 'Stomach lining irritation heals, acid reflux eases, and gut-barrier integrity begins repairing.', 'delivery', 'Gut Health'],
+    [18, '18 days', 'Clinical studies show measurable improvements in attention and cognitive processing starting around 18 days—even after heavy drinking.', 'receptor', 'Cognitive Recovery'],
+    [21, '3 weeks', 'Body-wide inflammatory signals (cytokines) decline and elevated blood pressure begins trending downward.', 'delivery', 'Immune & Inflammation'],
+    [30, '1 month', 'Liver fat (hepatic steatosis) often drops 15–20%, liver enzymes (ALT, AST, GGT) improve, and insulin resistance can fall roughly 25%.', 'delivery', 'Liver & Blood Sugar'],
+    [45, '6 weeks', 'Skin hydration, blood pressure, and steady morning energy noticeably stabilize as deep sleep becomes consistent.', 'delivery', 'Skin & Energy'],
+    [60, '2 months', 'Memory and word recall often sharpen as sleep quality and brain memory regions (hippocampus) continue recovering.', 'receptor', 'Memory & Focus'],
+    [90, '3 months', 'Brain MRI studies show early structural recovery in self-control areas (prefrontal grey & white matter) with sustained abstinence.', 'receptor', 'Self-Control Center'],
+    [180, '6 months', 'Immune resilience rebounds (fewer infections) and mild alcohol-related fatty liver often reverses substantially.', 'delivery', 'Immune & Liver'],
+    [220, '7 months', 'Neuroimaging (Durazzo et al., 2023) found significant brain-surface recovery (cortical thickness) across 25 of 34 regions by ~7 months abstinent.', 'receptor', 'Brain Structure'],
+    [365, '1 year', 'Alcohol-related blood pressure elevation, heart-muscle strain, and metabolic risk markers drop markedly.', 'receptor', 'Heart & Metabolism'],
+    [730, '2 years', 'Sustained improvements in mood stability, memory, sleep architecture, and cardiovascular protection consolidate.', 'receptor', 'Long-Term Balance'],
+    [1825, '5 years', 'Elevated risks for mouth, throat, esophageal, liver, breast, and colorectal cancers decline meaningfully with continued abstinence.', 'receptor', 'Long-Term Health'],
+    [3650, '10 years', 'Long-term cardiovascular and cancer risk curves continue approaching non-drinker baselines.', 'receptor', 'Long-Term Freedom']
   ],
   porn: [
-    [0.25, '6 hours', 'Post-binge stress and hormonal dips begin settling as overstimulation stops.', 'receptor', 'Nervous System'],
+    [0.25, '6 hours', 'Post-binge autonomic tension and stress-hormone swings settle once overstimulation stops.', 'receptor', 'Nervous System'],
     [1, '24 hours', 'First full day-night cycle completed without high-novelty screen surges flooding reward pathways (mesolimbic VTA).', 'receptor', 'Daily Reset'],
-    [2, '48 hours', 'Habit expectations flare (dopamine prediction error) as your brain scans for familiar evening or isolation cues.', 'receptor', 'Habit Signals'],
-    [3, '72 hours', 'Early restlessness and irritability often peak; every urge ridden out practices top-down self-control (prefrontal brake).', 'receptor', 'Self-Control Brake'],
-    [7, '1 week', 'Sustained attention and working memory often feel clearer as intrusive mental imagery fades.', 'receptor', 'Focus & Attention'],
-    [14, '2 weeks', 'Long-lived habit stress signals (such as ΔFosB in animal models) and strong cue associations gradually begin weakening.', 'receptor', 'Habit Weakening'],
-    [21, '3 weeks', 'Sudden cue-triggered spikes (incubation of craving) can pop up here—riding them out without acting helps extinguish the trigger.', 'receptor', 'Trigger Extinction'],
-    [30, '1 month', 'Everyday enjoyment and reward sensitivity (dopamine D₂ responsiveness) typically start feeling more natural again.', 'receptor', 'Reward Sensitivity'],
-    [60, '2 months', 'Real-world social engagement, eye contact, and emotional presence often deepen as compulsive screen habits fade.', 'receptor', 'Social Connection'],
-    [90, '90 days', 'Arousal patterns and self-control habits typically align much more closely with real-world intimacy and daily goals.', 'receptor', 'Arousal & Balance'],
-    [180, '6 months', 'Stress-triggered relapse risk drops as healthier coping routines replace escapist screen habits.', 'receptor', 'Emotional Resilience'],
-    [365, '1 year', 'Consistent real-world habits and self-regulation feel like your natural default.', 'receptor', 'Long-Term Freedom']
+    [2, '48 hours', 'Habit expectations flare (dopamine prediction error) as your brain scans for familiar evening, boredom, or isolation cues.', 'receptor', 'Habit Signals'],
+    [3, '72 hours', 'Early restlessness and irritability often crest; each urge ridden out practices top-down self-control (prefrontal brake).', 'receptor', 'Self-Control Brake'],
+    [5, '5 days', 'Sleep timing and bedtime calm often improve once late-night compulsive screen sessions stop.', 'delivery', 'Sleep Rhythm'],
+    [7, '1 week', 'Working memory and sustained visual focus feel clearer as intrusive mental imagery drops.', 'receptor', 'Focus & Attention'],
+    [10, '10 days', 'Emotional triggers—stress, loneliness, boredom, fatigue—become easier to spot before autopilot takes over.', 'receptor', 'Trigger Awareness'],
+    [14, '2 weeks', 'Early withdrawal restlessness eases; conditioned cue memory can still stay active, so riding out urges without acting builds real cue extinction.', 'receptor', 'Cue Extinction'],
+    [21, '3 weeks', 'Delayed craving waves (incubation of craving) can briefly flare around old contexts; staying steady weakens conditioned reactivity.', 'receptor', 'Craving Wave Reset'],
+    [30, '1 month', 'Everyday activities—exercise, work, conversation—start feeling more naturally engaging as reward sensitivity steadies.', 'receptor', 'Reward Sensitivity'],
+    [45, '45 days', 'Impulse monitoring and goal alignment (anterior cingulate cortex & dlPFC control) feel steadier during high-stress days.', 'receptor', 'Self-Control Center'],
+    [60, '2 months', 'Healthy replacement routines approach the ~66-day habit-research average; emotional presence and eye contact deepen.', 'receptor', 'Habit & Connection'],
+    [90, '90 days', 'Conditioned screen-cue reactivity is substantially weaker; arousal and motivation align more closely with real-world intimacy and goals.', 'receptor', 'Arousal & Balance'],
+    [120, '4 months', 'Secrecy and shame loops fade as consistent self-trust and healthier stress coping take hold.', 'receptor', 'Emotional Calm'],
+    [180, '6 months', 'Stress-triggered relapse pull drops markedly as active emotion regulation replaces escapist numbing.', 'receptor', 'Stress Resilience'],
+    [270, '9 months', 'Steady baseline mood, focus, and energy hold even through busy or lonely weeks.', 'receptor', 'Mood Balance'],
+    [365, '1 year', 'Authentic offline connection, focus, and self-regulation feel like your natural default.', 'receptor', 'Long-Term Freedom'],
+    [730, '2 years', 'Long-term habit stability and emotional resilience are deeply consolidated.', 'receptor', 'Sustained Mastery']
   ],
   sug: [
     [0.17, '4 hours', 'Sharp blood-sugar spikes and reactive energy crashes (postprandial hypoglycemia) begin leveling off.', 'delivery', 'Blood Sugar'],
     [0.5, '12 hours', 'Liver conversion of excess refined sugar into stored triglycerides (de novo lipogenesis) slows down.', 'delivery', 'Liver Metabolism'],
-    [1, '24 hours', 'Fasting insulin drops, making it easier for your body to tap stored energy steadily between meals.', 'delivery', 'Energy Switch'],
+    [1, '24 hours', 'Fasting insulin drops, making it easier for your body to tap steady stored energy between meals.', 'delivery', 'Energy Switch'],
     [2, '48 hours', 'Reward pathways (opioid / dopamine signaling) protest the absence of ultra-processed sweet hits.', 'receptor', 'Craving Wave'],
-    [3, '72 hours', 'Acute sugar cravings typically crest around day 3 and start losing intensity.', 'receptor', 'Peak Craving'],
-    [5, '5 days', 'Hunger and fullness signals (ghrelin & GLP-1 / PYY) become steadier, reducing constant snacking urges.', 'receptor', 'Appetite Signals'],
+    [3, '72 hours', 'Acute sugar cravings and habit-triggered snacking impulses typically crest around day 3 and start easing.', 'receptor', 'Peak Craving'],
+    [5, '5 days', 'Hunger and fullness signals (ghrelin & GLP-1 / PYY) stabilize, reducing constant grazing urges.', 'receptor', 'Appetite Signals'],
+    [9, '9 days', 'Clinical trial data (Schwarz & Lustig) show 9 days of cutting added fructose measurably lowers liver fat creation (DNL) and liver fat—even without weight loss.', 'delivery', 'Liver Fat Drop'],
     [10, '10 days', 'Taste-bud cells turn over roughly every 10 days; whole fruit and everyday foods start tasting noticeably sweeter.', 'receptor', 'Taste Buds'],
-    [14, '2 weeks', 'Gut bacteria shift toward fiber-loving species; bloating and afternoon energy slumps often ease.', 'delivery', 'Gut Microbiome'],
-    [21, '3 weeks', 'Insulin sensitivity improves measurably, supporting steadier focus after meals.', 'delivery', 'Cellular Energy'],
-    [30, '1 month', 'Low-grade blood-vessel inflammation and sugar-driven skin aging (glycation / AGEs) slow down.', 'delivery', 'Skin & Blood Vessels'],
-    [60, '2 months', 'Brain fullness signaling (leptin sensitivity) improves, helping normal meals feel genuinely satisfying.', 'receptor', 'Fullness Signaling'],
-    [90, '3 months', '3-month average blood sugar (HbA1c) and fasting triglycerides show clear, measurable improvement.', 'receptor', 'Blood Sugar Reset'],
-    [365, '1 year', 'Visceral fat and long-term metabolic and fatty-liver risks trend substantially lower.', 'receptor', 'Long-Term Health']
+    [14, '2 weeks', 'Gut bacteria shift toward fiber-loving species; bloating, brain fog, and afternoon energy slumps often ease.', 'delivery', 'Gut Microbiome'],
+    [21, '3 weeks', 'Insulin sensitivity improves measurably, supporting steadier focus and mood after meals.', 'delivery', 'Cellular Energy'],
+    [30, '1 month', 'Liver fat drops further, artery-wall inflammation eases, white-blood-cell immunity strengthens, and sugar-driven skin aging (glycation / AGEs) slows.', 'delivery', 'Liver, Skin & Immune'],
+    [45, '6 weeks', 'Steady all-day energy without mid-afternoon crashes becomes normal; intense sweet cravings occur far less often.', 'receptor', 'Steady Energy'],
+    [60, '2 months', 'Brain fullness signaling (leptin sensitivity) improves and sweet-taste thresholds recalibrate so heavily sugared foods taste overly sweet.', 'receptor', 'Fullness & Palate'],
+    [90, '3 months', '3-month average blood sugar (HbA1c) and fasting triglycerides show clear, measurable lab improvement.', 'receptor', 'Blood Sugar Reset'],
+    [120, '4 months', 'Oral plaque-acid exposure drops (helping dental health) and skin clarity benefits from lower glycemic spikes.', 'delivery', 'Dental & Skin'],
+    [180, '6 months', 'Visceral abdominal fat and fasting insulin trajectories trend steadily lower.', 'delivery', 'Metabolic Health'],
+    [270, '9 months', 'Whole-food eating feels natural and requires very little willpower around desserts or snacks.', 'receptor', 'Natural Palate'],
+    [365, '1 year', 'Fatty-liver (MASLD/NAFLD) and long-term cardiometabolic disease trajectories drop substantially.', 'receptor', 'Long-Term Health'],
+    [730, '2 years', 'Sustained blood-sugar stability, vascular health, and effortless appetite regulation.', 'receptor', 'Long-Term Freedom']
   ],
   weed: [
-    [0.5, '12 hours', 'Smoke irritants clear (if smoked) and active THC levels in blood drop quickly.', 'delivery', 'Airways & Blood'],
-    [1, '24 hours', 'Down-regulated cannabis receptors (CB₁) begin the early stages of recovering sensitivity.', 'receptor', 'Cannabis Receptors'],
-    [2, '48 hours', 'Natural calming brain lipids (endocannabinoids like anandamide) begin rebalancing.', 'receptor', 'Natural Calm'],
-    [3, '72 hours', 'Sleep disruption, night sweats, irritability, or low appetite often peak during days 2–4.', 'receptor', 'Peak Adjustment'],
-    [5, '5 days', 'Dream sleep rebounds (REM rebound), often bringing vivid dreams as normal sleep cycles return.', 'receptor', 'Sleep & Dreams'],
-    [7, '1 week', 'Short-term memory and verbal fluency often begin feeling noticeably sharper.', 'receptor', 'Memory & Clarity'],
-    [14, '2 weeks', 'Natural sleep onset and daytime appetite signals settle into a steadier rhythm for most people.', 'receptor', 'Sleep & Appetite'],
-    [21, '3 weeks', 'Airway mucus buildup and smoking-related throat irritation ease substantially.', 'delivery', 'Airway Recovery'],
-    [28, '4 weeks', 'Brain-imaging (PET) studies show cannabis receptor density (CB₁) recovers substantially toward non-user levels around 4 weeks.', 'receptor', 'Receptor Recovery'],
-    [45, '45 days', 'Fat-stored THC traces (THC-COOH) gradually finish clearing for most regular users.', 'delivery', 'Body Clearance'],
-    [60, '2 months', 'Motivation and everyday drive often lift as natural reward pathways (anterior cingulate & striatum) stabilize.', 'receptor', 'Natural Drive'],
-    [90, '3 months', 'Planning, focus, and unassisted stress coping consolidate into a clear new baseline.', 'receptor', 'Self-Control Center'],
-    [365, '1 year', 'Sustained lung, sleep, and emotional balance without relying on cannabis.', 'receptor', 'Long-Term Freedom']
+    [0.5, '12 hours', 'Smoke irritants clear (if smoked) and active THC levels in the bloodstream drop rapidly.', 'delivery', 'Airways & Blood'],
+    [1, '24 hours', 'Internalized cannabis receptors (CB₁) begin the earliest steps of resurfacing in brain cortex regions.', 'receptor', 'Cannabis Receptors'],
+    [2, '48 hours', 'PET brain-imaging studies (D’Souza et al.) show CB₁ receptor availability already starting to rise within 2 days of stopping.', 'receptor', 'Early CB₁ Rebound'],
+    [3, '72 hours', 'Irritability, restlessness, night sweats, reduced appetite, or sleep trouble typically peak during days 2–4.', 'receptor', 'Peak Withdrawal'],
+    [5, '5 days', 'Dream sleep rebounds strongly (REM rebound), often bringing unusually vivid dreams as suppressed dream cycles return.', 'receptor', 'Sleep & Dreams'],
+    [7, '1 week', 'Short-term working memory and verbal fluency start feeling clearer as acute physical discomfort begins easing.', 'receptor', 'Memory & Clarity'],
+    [10, '10 days', 'Daytime appetite signals and stomach comfort begin returning toward a natural rhythm.', 'delivery', 'Appetite Balance'],
+    [14, '2 weeks', 'Measurable CB₁ receptor upregulation is well underway; sleep onset and mood swings grow noticeably steadier.', 'receptor', 'Sleep & Mood'],
+    [21, '3 weeks', 'Smoking-related airway mucus and morning cough clear noticeably; intense vivid REM dreams begin settling.', 'delivery', 'Airway Recovery'],
+    [28, '4 weeks', 'PET neuroimaging studies (Hirvonen et al.; D’Souza et al.) show CB₁ receptor density substantially recovers toward non-user levels around 4 weeks.', 'receptor', 'CB₁ Density Baseline'],
+    [45, '45 days', 'Fat-stored THC breakdown products (THC-COOH) finish clearing for most regular users.', 'delivery', 'Body Clearance'],
+    [60, '2 months', 'Cognitive testing shows verbal memory, processing speed, and everyday motivation continuing to climb as receptor signaling efficiency catches up.', 'receptor', 'Memory & Drive'],
+    [90, '3 months', 'The 8–12 week cognitive recovery window consolidates sharper planning, focus, and unassisted stress coping.', 'receptor', 'Self-Control Center'],
+    [120, '4 months', 'Natural sleep cycles and daytime emotional steadiness run smoothly without evening reliance.', 'receptor', 'Sleep Architecture'],
+    [180, '6 months', 'Sustained lung comfort, steady motivation, and healthier stress resilience become your norm.', 'receptor', 'Stress Resilience'],
+    [270, '9 months', 'Social and evening cues linked to using lose most of their automatic pull.', 'receptor', 'Cue Extinction'],
+    [365, '1 year', 'A full year of clearer memory, respiratory recovery, and natural endocannabinoid balance.', 'receptor', 'Long-Term Freedom'],
+    [730, '2 years', 'Enduring cognitive clarity, sleep quality, and self-directed daily routines.', 'receptor', 'Sustained Mastery']
   ],
   scr: [
     [0.08, '2 hours', 'Eye focusing muscle fatigue (ciliary strain) and feed-driven stress spikes begin relaxing.', 'delivery', 'Eyes & Calm'],
-    [0.5, '12 hours', 'Automatic phone-reach and thumb-scroll reflexes become noticeable enough to interrupt.', 'receptor', 'Habit Reflex'],
+    [0.5, '12 hours', 'Automatic phone-reach and thumb-scroll reflexes become noticeable enough to catch and interrupt.', 'receptor', 'Habit Reflex'],
     [1, '24 hours', 'Cutting late-night bright screens lets your body’s master clock (SCN) release melatonin earlier for sleep.', 'delivery', 'Body Clock & Sleep'],
-    [2, '48 hours', 'Phantom notification urges and fear of missing out (FOMO alertness) peak and begin easing.', 'receptor', 'Alertness Reset'],
-    [3, '72 hours', 'Slot-machine-style cravings for infinite novelty (variable-ratio dopamine loop) crest and start fading.', 'receptor', 'Novelty Craving'],
-    [5, '5 days', 'Mental clutter from rapid task-switching ("attention residue") drops, helping you hold longer thoughts.', 'receptor', 'Working Memory'],
-    [7, '1 week', 'Sleep latency and morning energy improve as pre-bed mental overstimulation fades.', 'delivery', 'Deep Sleep'],
-    [14, '2 weeks', 'Your brain’s rest-and-reflection network (Default Mode Network / DMN) regains healthy idle space for creativity and calm.', 'receptor', 'Rest & Reflection'],
-    [21, '3 weeks', 'Social comparison triggers lose their sting and baseline calm feels steadier.', 'receptor', 'Mood Calm'],
-    [30, '1 month', 'Sustained reading and 45–60 minute deep-focus blocks feel natural without reaching for a screen.', 'receptor', 'Deep Focus'],
-    [60, '2 months', 'Deliberate focus (dlPFC attentional control) overrides phone cues with much less effort.', 'receptor', 'Self-Control Center'],
-    [90, '3 months', 'Quiet offline hobbies, walks, and conversations feel genuinely engaging again.', 'receptor', 'Natural Enjoyment'],
-    [365, '1 year', 'Hundreds of waking hours reclaimed for real-world goals, rest, and relationships.', 'receptor', 'Time Reclaimed']
+    [2, '48 hours', 'Phantom notification urges and fear-of-missing-out alertness (FOMO) peak and begin settling.', 'receptor', 'Alertness Reset'],
+    [3, '72 hours', 'Slot-machine-style cravings for infinite novelty (variable-ratio dopamine loop) crest and begin fading.', 'receptor', 'Novelty Craving'],
+    [5, '5 days', 'Mental clutter from constant task-switching (“attention residue”) drops, helping you stay with one thought longer.', 'receptor', 'Working Memory'],
+    [7, '1 week', 'Falling asleep faster and waking with less morning fog improve as pre-bed mental overstimulation ends.', 'delivery', 'Deep Sleep'],
+    [10, '10 days', 'Quiet moments feel calmer instead of triggering an instant pocket-check reflex.', 'receptor', 'Boredom Tolerance'],
+    [14, '2 weeks', 'Clinical mobile-detox trials show measurable gains in sustained attention, mood, and wellbeing within 2 weeks; your rest-and-reflection network (DMN) regains idle space.', 'receptor', 'Attention & DMN'],
+    [21, '3 weeks', 'Randomized smartphone-reduction trials show lower stress, fewer depressive symptoms, better sleep scores, and steadier self-esteem at 3 weeks.', 'receptor', 'Mood & Stress Drop'],
+    [30, '1 month', 'Sustained linear reading and 45–60 minute deep-focus blocks feel natural again without reaching for a feed.', 'receptor', 'Deep Focus'],
+    [45, '6 weeks', 'Neck/shoulder posture strain and digital eye dryness ease with lower daily screen hours.', 'delivery', 'Eyes & Posture'],
+    [60, '2 months', 'Deliberate focus (dlPFC attentional control) overrides phone cues with little effort as offline routines approach ~66-day automaticity.', 'receptor', 'Self-Control Center'],
+    [90, '3 months', 'Quiet offline hobbies, walks, and face-to-face conversations feel genuinely engaging again.', 'receptor', 'Natural Enjoyment'],
+    [180, '6 months', 'Hundreds of hours redirected toward restful sleep, real-world projects, and deeper relationships.', 'receptor', 'Time Reclaimed'],
+    [270, '9 months', 'Lasting attention stamina and lower background anxiety hold steady during busy weeks.', 'receptor', 'Cognitive Calm'],
+    [365, '1 year', 'A full year of intentional attention and freedom from algorithmic scroll loops.', 'receptor', 'Long-Term Freedom'],
+    [730, '2 years', 'Deep focus, calm evenings, and offline presence are firmly your default way of living.', 'receptor', 'Sustained Mastery']
   ],
   oth: [
     [0.25, '6 hours', 'Immediate physical restlessness settles once the first urge wave passes unacted upon.', 'delivery', 'Nervous System'],
     [1, '24 hours', 'First full day-night cycle completed without firing your old cue-routine-reward loop.', 'delivery', 'Daily Cycle'],
-    [3, '72 hours', 'Early urge spikes crest; every craving you ride out strengthens deliberate self-control (prefrontal inhibition).', 'receptor', 'Self-Control Brake'],
-    [7, '1 week', 'One full 7-day routine—including weekend triggers—completed without the old habit.', 'receptor', 'Routine Reset'],
-    [14, '2 weeks', 'Automatic habit pull weakens noticeably as repeated unrewarded cues lose power (cue extinction).', 'receptor', 'Trigger Weakening'],
-    [21, '3 weeks', 'Early boredom lifts as everyday reward sensitivity (dopamine signaling) begins adjusting.', 'receptor', 'Reward Balance'],
-    [30, '1 month', 'Behavior shifts from automatic autopilot (dorsal striatum) back toward conscious choice (prefrontal cortex).', 'receptor', 'Conscious Choice'],
-    [45, '45 days', 'Your new If–Then substitute routine feels more natural and requires less daily willpower.', 'receptor', 'New Habit Loop'],
-    [60, '2 months', 'Habit research shows new routines typically solidify over roughly 2 months of consistent repetition.', 'receptor', 'Habit Consolidation'],
-    [90, '90 days', 'Long-lived habit memory signals fade substantially and your new routine feels like your default.', 'receptor', 'New Baseline'],
+    [2, '48 hours', 'Your brain notices the missing routine and fires stronger autopilot prompts—spotting them builds conscious control.', 'receptor', 'Habit Awareness'],
+    [3, '72 hours', 'Early urge spikes typically crest; every craving you ride out strengthens deliberate self-control (prefrontal inhibition).', 'receptor', 'Self-Control Brake'],
+    [5, '5 days', 'Patterns around your highest-risk times, moods, and locations become clear enough to plan ahead.', 'receptor', 'Trigger Mapping'],
+    [7, '1 week', 'One full 7-day cycle—including weekend and stress contexts—navigated without the old habit.', 'receptor', 'Routine Reset'],
+    [10, '10 days', 'Your If–Then replacement action starts feeling familiar rather than forced.', 'receptor', 'Swap Familiarization'],
+    [14, '2 weeks', 'Automatic habit pull weakens noticeably as repeated unrewarded cues lose power (cue extinction).', 'receptor', 'Cue Extinction'],
+    [21, '3 weeks', 'Reaches the earliest edge of habit-formation research (Lally et al.: 18–254 days) for simple daily swaps; early boredom begins lifting.', 'receptor', 'Reward Balance'],
+    [30, '1 month', 'Control shifts from automatic autopilot (dorsal striatum) back toward conscious choice (prefrontal cortex).', 'receptor', 'Conscious Choice'],
+    [45, '45 days', 'Your substitute routine takes noticeably less daily willpower and feels more natural under pressure.', 'receptor', 'New Habit Loop'],
+    [66, '2 months', 'Habit research (Lally et al., 2010) found daily replacement routines average ~66 days to feel near-automatic, though complex habits take longer.', 'receptor', 'Habit Automaticity'],
+    [90, '90 days', 'Long-lived urge signals fade substantially and your new routine feels like your default baseline.', 'receptor', 'New Baseline'],
+    [120, '4 months', 'Consistency holds steady even across travel, holidays, or disrupted schedules.', 'receptor', 'Context Resilience'],
     [180, '6 months', 'Stronger resilience during stressful weeks without reverting to old coping loops.', 'receptor', 'Stress Resilience'],
-    [365, '1 year', 'A full year of consistency, reclaimed time, and proven self-trust.', 'receptor', 'Long-Term Freedom']
+    [270, '9 months', 'Reaches the upper range (~254 days) for complex daily habits to become deeply automatic.', 'receptor', 'Deep Automaticity'],
+    [365, '1 year', 'A full year of consistency, reclaimed time, and proven self-trust.', 'receptor', 'Long-Term Freedom'],
+    [730, '2 years', 'Enduring behavioral freedom and identity-level habit mastery.', 'receptor', 'Sustained Mastery']
   ]
 };
 
@@ -3087,7 +3136,8 @@ function render() {
           const remTxt = remDays * 24 < 1 ? `${Math.max(1, Math.ceil(remDays * 1440))}m left`
             : remDays < 2 ? `${(remDays * 24).toFixed(1)}h left`
             : remDays < 60 ? `${Math.ceil(remDays)}d left`
-            : `${(remDays / 30).toFixed(1)}mo left`;
+            : remDays < 365 ? `${(remDays / 30).toFixed(1)}mo left`
+            : `${(remDays / 365).toFixed(1)}yr left`;
           return { daysReq, effectiveDays, label, desc, tag, sys: sys || 'Recovery', pct, remTxt, idx };
         });
         const unlockedCount = enriched.filter(x => x.pct >= 100).length;
