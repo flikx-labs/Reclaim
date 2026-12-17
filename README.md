@@ -1,8 +1,13 @@
-# Reclaim v25 — Science-Based Habit Freedom & Urge Surfing
+# Reclaim v26 — Science-Based Habit Freedom & Urge Surfing
 
 **Reclaim** is a zero-cloud, offline-first Progressive Web App (PWA) for habit cessation, evidence-based urge surfing, and plain-language body and brain recovery tracking.
 
-## What's Improved in v25
+## What's Improved in v26
+- **Fixed broken option rows:** A stray CSS block in v25 had lost its `.opt` selector (and swallowed `.opt:hover`), so every option row in Settings, Sound, Add Tracker, Slip and SOS modals rendered as an unstyled grey button. Restored the rule with proper padding, border, left-aligned text and a muted sub-label.
+- **Scaling:** KPI values now scale with their cell width (container query units) instead of clipping with an ellipsis on 320px screens; Brain & Mood tile subtitles wrap to two lines instead of truncating.
+- **Less clutter on mobile:** Recovery filter pills fit one row (the ‹ › buttons now show on 640px+ only, since swiping works on touch); dropped the repeated Recovery subtitle on phones; tighter banners, orb and card spacing; scroll rows get a right-edge fade; milestone banner stacks cleanly at 320px; shortened the "Daily Brain & Mood Habits" label (`reclaim-pwa-v26`).
+
+## Previous Improvements (v25)
 - **Video-Audited Mobile UI Fixes:** Converted Recovery filter pills, Journal reflection prompts, and Journal tag filters into horizontal scroll rows so narrow mobile viewports stay compact without multi-line pill clutter; prevented right-side `.opt` status labels from squishing against descriptions in Settings and Sound modals; refined 30-day heatmap cell height (`clamp(36px, 9.5vw, 46px)`) and spacing (`reclaim-pwa-v25`).
 
 ## Previous Improvements (v24)
@@ -59,7 +64,7 @@
 ## Package Contents
 - `index.html` — Complete single-file application (zero external JS dependencies, backward-compatible with `reclaim:v1` local storage).
 - `manifest.json` — Web App Manifest for Android, iOS, and Desktop installation.
-- `sw.js` — Offline-first Service Worker (`reclaim-pwa-v25`).
+- `sw.js` — Offline-first Service Worker (`reclaim-pwa-v26`).
 - `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-192.png`, `icon-maskable-512.png`, `apple-touch-icon.png` — Vector and raster app icons.
 
 ## Privacy Architecture

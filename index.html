@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   RECLAIM v25 — UNIFIED, RESPONSIVE, JITTER-FREE DESIGN SYSTEM
+   RECLAIM v26 — UNIFIED, RESPONSIVE, JITTER-FREE DESIGN SYSTEM
    Single stylesheet · Light mode default · Deep slate dark mode
    ========================================================================== */
 :root {
@@ -651,12 +651,12 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
-.sheet > div { background: var(--surface); padding: 14px 15px; min-width: 0; }
+.sheet > div { background: var(--surface); padding: 14px 15px; min-width: 0; container-type: inline-size; }
 .sheet span { display: block; font-size: 12px; font-weight: 600; color: var(--mute); margin-bottom: 4px; }
 .sheet b {
   display: block;
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(18px, 3.8vw, 23px);
+  font-size: clamp(15px, 15cqi, 23px);
   font-weight: 500;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -991,6 +991,8 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   flex-shrink: 0;
 }
 .bdnf-tile.done .bdnf-ico { background: var(--ok); color: #FFF; }
+.bdnf-t { font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--ink); }
+.bdnf-s { font-size: 11.5px; line-height: 1.3; color: var(--mute); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 .phase-card .phase-drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 200ms var(--ease); }
 .phase-card.open .phase-drawer { grid-template-rows: 1fr; }
@@ -1078,6 +1080,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
+.rec-nav-wrap { display: none !important; }
 .rec-card.done { border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
 .rec-card.current { border-color: var(--a); }
 .rec-sys-badge {
@@ -1167,6 +1170,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 }
 .opt > div { min-width: 0; flex: 1; }
 .opt > small, .opt > b { flex-shrink: 0; white-space: nowrap; }
+.opt {
   width: 100%;
   padding: 13px 14px;
   margin-bottom: 8px;
@@ -1175,8 +1179,11 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   background: var(--surface);
   text-align: left;
   font-size: 14px;
+  color: var(--ink);
+  font-family: inherit;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
+.opt small { display: block; color: var(--mute); font-size: 12.5px; font-weight: 500; }
 .opt:hover { background: var(--surface-subtle); }
 .opt.on { border-color: var(--a); background: color-mix(in srgb, var(--a) 8%, var(--surface)); }
 .opt b { color: var(--a); font-size: 15px; flex-shrink: 0; }
@@ -1289,7 +1296,21 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .grid-2-1 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; }
 
+@media (max-width: 639px) {
+  .page-head { margin: 4px 0 10px; }
+  .page-head p { display: none; }
+  h2:not(.modal-h1) { margin: 18px 0 8px; }
+  .pills.scroll-row { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); padding-right: 22px; }
+  .ms-banner { padding: 10px 12px; margin: 8px 0 2px; }
+  .portfolio-strip { padding: 8px 12px; margin: 8px 0 2px; }
+  .orb { margin: 4px auto 8px; }
+  .pledge-card { padding: 14px; }
+  .hm-legend { gap: 6px 12px; }
+}
+
 @media (max-width: 379px) {
+  .ms-banner { flex-direction: column; align-items: stretch; gap: 8px; }
+  .ms-banner > div:last-child { justify-content: flex-end; }
   .topbar-inner { padding: 8px 10px; gap: 6px; }
   .brand { font-size: 18px; }
   .icon-btn { min-width: 34px; height: 34px; padding: 0 7px; }
@@ -1305,6 +1326,8 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   .topbar-inner { padding: 8px 22px; }
   main#m { padding: 20px 22px calc(96px + env(safe-area-inset-bottom)); }
   .btn-label { display: inline; }
+  .rec-nav-wrap { display: flex !important; }
+  .page-head p { display: block; }
   .hero-cta-row, .feature-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ov { align-items: center; padding: 24px; }
   .ov > [role="dialog"] { padding: 26px 24px; animation: dlgPop 170ms var(--ease); }
@@ -2731,7 +2754,7 @@ function render() {
 
             <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-                <span style="font-size:12px;font-weight:700;color:var(--mute)">Daily Brain &amp; Mood Habits (BDNF &amp; Clock)</span>
+                <span style="font-size:12px;font-weight:700;color:var(--mute)">Daily Brain &amp; Mood Habits</span>
                 <small id="bdnfCountLbl" class="tnum" style="font-size:12px;color:var(--ok);font-weight:700">${bdnfDoneCount}/4 today</small>
               </div>
               <div class="bdnf-grid">
@@ -2745,8 +2768,8 @@ function render() {
                   return `<button class="bdnf-tile ${done ? 'done' : ''}" data-bdnf="${key}" data-orig-ico="${esc(ico)}" onclick="toggleBdnfItem('${key}')" aria-checked="${done}">
                     <span class="bdnf-ico">${done ? '✓' : ico}</span>
                     <div style="min-width:0">
-                      <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${title}</div>
-                      <div style="font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sub}</div>
+                      <div class="bdnf-t">${title}</div>
+                      <div class="bdnf-s">${sub}</div>
                     </div>
                   </button>`;
                 }).join('')}
@@ -2912,7 +2935,7 @@ function render() {
             `).join('')}
             ${activeIdx > 0 && recFilter === 'all' ? `<button class="pill on sm" onclick="scrollToActiveRec(${activeIdx})">Current</button>` : ''}
           </div>
-          <div style="display:flex;gap:6px;flex-shrink:0">
+          <div class="rec-nav-wrap" style="display:flex;gap:6px;flex-shrink:0">
             <button class="rec-nav-btn" onclick="scrollRecCarousel(-1)" aria-label="Scroll left">‹</button>
             <button class="rec-nav-btn" onclick="scrollRecCarousel(1)" aria-label="Scroll right">›</button>
           </div>
@@ -4362,7 +4385,7 @@ function openSettings() {
   ov(`
     <button class="x" onclick="ov()">×</button>
     <h1>Settings, Privacy &amp; Backup</h1>
-    <p>Reclaim v25 · All data stays 100% on your device.</p>
+    <p>Reclaim v26 · All data stays 100% on your device.</p>
     ${backupDue ? `
       <div class="med-warn" style="margin:8px 0 12px">
         <strong style="color:var(--warn)">${uiIco('alert')} Backup recommended</strong> — It’s been 14+ days since your last export. Download a JSON copy to protect against browser storage clearing.
