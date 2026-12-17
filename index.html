@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   RECLAIM v15 — UNIFIED, RESPONSIVE, JITTER-FREE DESIGN SYSTEM
+   RECLAIM v20 — UNIFIED, RESPONSIVE, JITTER-FREE DESIGN SYSTEM
    Single stylesheet · Light mode default · Deep slate dark mode
    ========================================================================== */
 :root {
@@ -142,7 +142,7 @@ h1, h2, h3 {
   margin: 0;
   color: var(--ink);
 }
-h1 {
+h1, .modal-h1 {
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 500;
   font-size: clamp(24px, 4.2vw, 32px);
@@ -150,7 +150,7 @@ h1 {
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-h2 {
+h2:not(.modal-h1) {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -162,7 +162,7 @@ h2 {
   flex-wrap: wrap;
   margin: 22px 0 10px;
 }
-h2 span {
+h2:not(.modal-h1) span {
   font-weight: 500;
   font-size: 12px;
   color: var(--mute);
@@ -325,6 +325,30 @@ button, [role="button"], [role="checkbox"] {
   border-color: var(--a);
   color: var(--a);
 }
+.icon-btn.has-badge { position: relative; }
+.icon-btn.has-badge::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.ms-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 13px 15px;
+  margin: 10px 0 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--a) 42%, transparent);
+  background: color-mix(in srgb, var(--a) 9%, var(--surface));
+}
 .btn-label { display: none; }
 .desk-nav {
   display: none;
@@ -401,7 +425,7 @@ main#m {
   flex: 1;
   min-width: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;
   padding: 5px;
   border-radius: 18px;
@@ -416,7 +440,7 @@ main#m {
   top: 5px;
   bottom: 5px;
   left: 5px;
-  width: calc((100% - 16px) / 4);
+  width: calc((100% - 14px) / 3);
   border-radius: 13px;
   background: var(--surface-subtle);
   box-shadow: inset 0 0 0 1px var(--ln), 0 1px 3px rgba(23, 26, 33, 0.06);
@@ -968,17 +992,6 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 .phase-chev { display: inline-block; font-size: 10px; transition: transform 180ms ease; }
 .phase-card.open .phase-chev { transform: rotate(180deg); }
 
-/* TAB 2: BRAIN RECOVERY LAB */
-.lab-card { padding: 18px; }
-.lab-tm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.lab-metric-trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 12px; }
-.lab-metric-box { padding: 12px; border-radius: 13px; background: var(--surface-subtle); min-width: 0; }
-.lab-metric-box small { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; line-height: 1.3; }
-.lab-metric-box .sci-sub { display: block; font-size: 11px; color: var(--mute); margin-top: 2px; }
-.lab-metric-box .val { font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 500; margin-top: 4px; font-variant-numeric: tabular-nums; }
-.legend-line { display: inline-block; width: 14px; height: 3px; border-radius: 99px; vertical-align: middle; flex-shrink: 0; }
-.legend-line.dashed { height: 0; border-top: 2.5px dashed; background: transparent; }
-
 /* TAB 3: RECOVERY */
 .heatmap { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 14px; }
 .hm-cell {
@@ -1008,7 +1021,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 
 .rec-item { padding: 13px 16px; border-bottom: 1px solid var(--ln); }
 .rec-item:last-child { border-bottom: 0; }
-.rec-carousel-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 24px 0 10px; }
+.rec-carousel-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; }
 .rec-nav-btn {
   width: 34px;
   height: 34px;
@@ -1022,6 +1035,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   justify-content: center;
 }
 .rec-carousel {
+  position: relative;
   display: flex;
   gap: 12px;
   overflow-x: auto;
@@ -1189,29 +1203,6 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 .wm-tile.ok { background: var(--ok); border-color: var(--ok); color: #FFF; }
 .wm-tile.err { background: var(--danger); border-color: var(--danger); color: #FFF; }
 
-.emdr-track {
-  position: relative;
-  height: 60px;
-  margin: 12px 0;
-  border-radius: 99px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--ln);
-  overflow: hidden;
-}
-.emdr-dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 34px;
-  height: 34px;
-  margin-top: -17px;
-  margin-left: -17px;
-  border-radius: 50%;
-  background: var(--a);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--a) 20%, transparent);
-  will-change: transform;
-}
-
 #lockScreen {
   position: fixed;
   inset: 0;
@@ -1335,7 +1326,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
       <button class="icon-btn" id="pwaBtn" onclick="openInstallModal()" title="Install App" aria-label="Install App"></button>
       <button class="icon-btn" id="ambBtn" onclick="openSoundscapeModal()" title="Background Sound" aria-label="Background Sound"></button>
       <button class="icon-btn" id="thmBtn" onclick="cycleTheme()" title="Switch theme" aria-label="Switch theme"></button>
-      <button class="icon-btn" onclick="openSettings()" title="Settings & Privacy" aria-label="Settings and Privacy">
+      <button class="icon-btn" id="settingsBtn" onclick="openSettings()" title="Settings & Privacy" aria-label="Settings and Privacy">
         <svg class="i" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
       </button>
     </div>
@@ -1354,25 +1345,37 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 <script>
 const KEY = 'reclaim:v1';
 
-let S = {
-  t: [], a: null, j: [], c: 0, cur: '₹', cr: [], pl: {},
-  customTr: [], ifThen: {}, snd: true, thm: 'light', orbMode: 0, pin: '', lockoutUntil: 0
-};
+const defaultState = () => ({
+  t: [], a: null, j: [], cur: '₹', cr: [], pl: {},
+  customTr: [], ifThen: {}, snd: true, thm: 'system', orbMode: 0, pin: '', lockoutUntil: 0, lastBackupTs: 0
+});
 
+function normalizeState(parsed, preservePin = '') {
+  const next = Object.assign(defaultState(), parsed && typeof parsed === 'object' ? parsed : {});
+  if (!Array.isArray(next.t)) next.t = [];
+  if (!Array.isArray(next.j)) next.j = [];
+  if (!Array.isArray(next.cr)) next.cr = [];
+  if (!Array.isArray(next.customTr)) next.customTr = [];
+  if (!next.pl || typeof next.pl !== 'object') next.pl = {};
+  if (!next.ifThen || typeof next.ifThen !== 'object') next.ifThen = {};
+  if (typeof next.orbMode !== 'number') next.orbMode = 0;
+  if (next.thm === 'sky' || next.thm === 'auto' || !['system', 'light', 'dark'].includes(next.thm)) next.thm = 'system';
+  if (typeof next.lastBackupTs !== 'number') next.lastBackupTs = 0;
+  if (!next.pin && preservePin) next.pin = preservePin;
+  next.a = next.t.some(x => x && x.id === next.a) ? next.a : (next.t[0]?.id || null);
+  return next;
+}
+
+let S = defaultState();
 try {
   const raw = localStorage.getItem(KEY);
-  if (raw) {
-    const parsed = JSON.parse(raw);
-    S = Object.assign(S, parsed);
-    if (!S.pl) S.pl = {};
-    if (!Array.isArray(S.customTr)) S.customTr = [];
-    if (!S.ifThen) S.ifThen = {};
-    if (typeof S.orbMode !== 'number') S.orbMode = 0;
-    if (!S.thm || S.thm === 'auto') S.thm = 'light';
-  }
+  if (raw) S = normalizeState(JSON.parse(raw));
 } catch (e) {}
 
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { showToast('Could not save locally — export a JSON backup'); }
+};
 
 const UI_SVG = {
   cig: '<path d="M2 16h15v3H2z"/><path d="M19 16h3v3h-3z"/><path d="M18 12c0-2 2-2 2-4s-2-2-2-4"/><path d="M22 12c0-2-2-2-2-4"/>',
@@ -1405,20 +1408,16 @@ const UI_SVG = {
   lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
   snowflake: '<line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/>',
-  clipboard: '<rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
   refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/>',
   sunset: '<path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="M16 18a4 4 0 0 0-8 0"/>',
   smile: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',
   minusCircle: '<circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/>',
-  award: '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
   lungs: '<path d="M12 3v9"/><path d="M12 10c-2-1-4.5-1-6 1.5C4.5 14 4 17 4.5 19c.5 1.5 2 2 3.5 1.5 1.5-.5 2.5-2 2.5-4.5V10"/><path d="M12 10c2-1 4.5-1 6 1.5 1.5 2.5 2 5.5 1.5 7.5-.5 1.5-2 2-3.5 1.5-1.5-.5-2.5-2-2.5-4.5V10"/>',
   eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
   hand: '<path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
   volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>',
   volumeOff: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>',
   puzzle: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
-  book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
-  scale: '<path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h18"/>',
   sprout: '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8Z"/>',
   compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>'
 };
@@ -1668,16 +1667,6 @@ function getNeuroPhase(days) {
   return NEURO_PHASES.find(p => days < p.maxDay) || NEURO_PHASES[NEURO_PHASES.length - 1];
 }
 
-function getNeuroScale(t) {
-  if (!t) return 1.0;
-  const meta = getTyMeta(t.ty);
-  const defaultP = meta[2] || 1;
-  const intensityRatio = Math.min(2.2, Math.max(0.7, (t.p || defaultP) / defaultP));
-  const yrs = +(t.yrs || 1);
-  const chronicityAdd = Math.min(0.45, Math.max(0, (yrs - 1) * 0.05));
-  return +(Math.min(1.85, Math.max(0.85, 0.8 + intensityRatio * 0.22 + chronicityAdd))).toFixed(2);
-}
-
 const BDNF_PROTOCOLS = [
   ['sun', 'Morning Daylight (10–15m)', 'Anchors your body’s master clock (SCN) for steadier daytime alertness and deeper sleep', 'sun'],
   ['zone2', 'Brisk Movement (20m)', 'Boosts natural brain repair signals (BDNF) and lowers stress hormones', 'activity'],
@@ -1751,8 +1740,7 @@ const IF_THEN_PRESETS = {
   Hungry:  'eat a high-protein snack before deciding anything',
   Angry:   'take a brisk 5-minute walk and write down what happened',
   Social:  'hold a sparkling water with lime and use my exit phrase if needed',
-  Habit:   'change rooms immediately and keep my hands busy for 5 minutes',
-  Default: 'open SOS and ride out the urge for 5 minutes before deciding'
+  Habit:   'change rooms immediately and keep my hands busy for 5 minutes'
 };
 
 const TRIGGER_REFRAMES = {
@@ -1773,14 +1761,13 @@ const TRIGGER_REFRAMES = {
 
 const IC = {
   home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-  lab:  '<path d="M9 3h6M10 3v5.2L5.2 17a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 8.2V3"/><path d="M7.5 14h9"/>',
   prog: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   jour: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>'
 };
 
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cur = () => S.t.find(x => x.id === S.a);
 const todayKey = (ts = Date.now()) => {
   const d = new Date(ts);
@@ -1805,13 +1792,11 @@ function formatEntryDate(ts) {
   return new Date(ts).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-let v = 'home', su = null, sx = null, breathAnim = null, emdrAnim = null;
+let v = 'home', su = null, sx = null, breathAnim = null, sosCountdownTimer = null, hiddenAt = 0;
 let jFilter = 'all', jTracker = 'all', jQuery = '', jMood = 'Reflection', editJIdx = null, jDraft = '';
 let selectedHmDay = todayKey();
 let pinEntry = '', pinLocked = Boolean(S.pin);
 let showFlatlineGuide = false;
-let useScaledTimeline = true;
-let labScrubDay = null;
 let previewTy = 'cig';
 let recFilter = 'all';
 let lastFocusedEl = null;
@@ -1823,13 +1808,35 @@ const loc = d => new Date(d - new Date(d).getTimezoneOffset() * 6e4).toISOString
 /* ==========================================
    CORE MATH & IN-PLACE HELPERS
    ========================================== */
+function getTotalTaperUsed(t) {
+  if (!t || !S.pl) return 0;
+  let sum = 0;
+  for (const day of Object.values(S.pl)) {
+    if (day && day.taperUsed && typeof day.taperUsed[t.id] === 'number') sum += day.taperUsed[t.id];
+  }
+  return sum;
+}
+
 function st(t) {
   const d = Math.max(0, (Date.now() - t.s) / 864e5);
-  const exactN = d * (t.p || 0);
+  const rawN = d * (t.p || 0);
+  const exactN = t.mode === 'taper' ? Math.max(0, rawN - getTotalTaperUsed(t)) : rawN;
   const n = Math.floor(exactN);
   const h = (exactN * (t.k || 0)) / 60;
   const m = exactN * (t.c || 0);
   return { d, n, exactN, m, h };
+}
+
+function switchTaperToCold() {
+  const t = cur();
+  if (!t) return;
+  t.mode = 'cold';
+  t.s = Date.now();
+  t.seenMs = 0;
+  save();
+  playTone([440, 554.37, 659.25], 0.8);
+  showToast('Switched to Full Stop — day 1 begins now');
+  render();
 }
 
 function getTaperStatus(t) {
@@ -1858,8 +1865,17 @@ function adjustTaperUsed(delta) {
   save();
   vibrate(15);
   const el = $('#taperUsedVal');
-  if (el) el.textContent = `${nextVal} used`;
-  else render();
+  if (el) {
+    el.textContent = `${nextVal} used`;
+    const statusEl = $('#taperStatusBadge');
+    const ti = getTaperStatus(t);
+    if (statusEl && ti) {
+      const over = ti.usedToday > ti.targetToday;
+      statusEl.textContent = over ? 'Over target' : 'On target';
+      statusEl.style.color = over ? 'var(--danger)' : 'var(--ok)';
+    }
+    tick();
+  } else render();
 }
 
 function toggleBdnfItem(key) {
@@ -1882,6 +1898,8 @@ function toggleBdnfItem(key) {
     const icoEl = tile.querySelector('.bdnf-ico');
     const chkBox = tile.querySelector('.chk-box');
     const origIco = tile.getAttribute('data-orig-ico') || '';
+    const badge = tile.querySelector('.badge-ico');
+    if (badge) badge.classList.toggle('ok-ico', nextVal);
     if (icoEl) icoEl.innerHTML = nextVal ? '✓' : origIco;
     if (chkBox) chkBox.textContent = nextVal ? '✓' : '';
     const cntEl = $('#bdnfCountLbl');
@@ -1909,12 +1927,14 @@ const fm = m => S.cur + (m >= 100 ? Math.round(m).toLocaleString() : m.toFixed(2
 function getCleanRate30(t) {
   const slips = Array.isArray(t.slips) ? t.slips : [];
   const now = Date.now();
+  const baseTs = Math.min(t.s, t.createdAt || t.s, ...slips.map(sl => sl.ts));
+  const windowDays = Math.min(30, Math.max(1, Math.ceil((now - baseTs) / 864e5)));
   const slipDaysSet = new Set();
   slips.forEach(sl => {
     if (now - sl.ts <= 30 * 864e5) slipDaysSet.add(todayKey(sl.ts));
   });
-  const cleanDays = Math.max(0, 30 - slipDaysSet.size);
-  return { pct: Math.round((cleanDays / 30) * 100), slipDaysCount: slipDaysSet.size };
+  const cleanDays = Math.max(0, windowDays - slipDaysSet.size);
+  return { pct: Math.round((cleanDays / windowDays) * 100), slipDaysCount: slipDaysSet.size, windowDays };
 }
 
 function getIfThen(t, tr) {
@@ -1990,12 +2010,13 @@ function setSoundscape(mode) {
     master.connect(ctx.destination);
 
     const bufSize = ctx.sampleRate * 3;
-    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-    const out = buf.getChannelData(0);
+    const fadeLen = Math.min(Math.floor(ctx.sampleRate * 0.05), Math.floor(bufSize / 4));
+    const rawLen = bufSize + fadeLen;
+    const raw = new Float32Array(rawLen);
 
     if (activeSoundscape === 'rain') {
       let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-      for (let i = 0; i < bufSize; i++) {
+      for (let i = 0; i < rawLen; i++) {
         const w = Math.random() * 2 - 1;
         b0 = 0.99886 * b0 + w * 0.0555179;
         b1 = 0.99332 * b1 + w * 0.0750759;
@@ -2003,18 +2024,26 @@ function setSoundscape(mode) {
         b3 = 0.86650 * b3 + w * 0.3104856;
         b4 = 0.55000 * b4 + w * 0.5329522;
         b5 = -0.7616 * b5 - w * 0.0168980;
-        out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.04;
+        raw[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.04;
         b6 = w * 0.115926;
       }
     } else {
       let lastOut = 0;
-      for (let i = 0; i < bufSize; i++) {
+      for (let i = 0; i < rawLen; i++) {
         const w = Math.random() * 2 - 1;
-        out[i] = (lastOut + 0.02 * w) / 1.02;
-        lastOut = out[i];
-        out[i] *= 0.28;
+        raw[i] = (lastOut + 0.02 * w) / 1.02;
+        lastOut = raw[i];
+        raw[i] *= 0.28;
       }
     }
+
+    for (let i = 0; i < fadeLen; i++) {
+      const k = i / fadeLen;
+      raw[i] = raw[i] * k + raw[bufSize + i] * (1 - k);
+    }
+
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    buf.getChannelData(0).set(raw.subarray(0, bufSize));
 
     const noise = ctx.createBufferSource();
     noise.buffer = buf;
@@ -2073,11 +2102,17 @@ function showToast(msg) {
 /* ==========================================
    THEME SWITCHER & PRIVACY PIN LOCK
    ========================================== */
+function needsBackupNudge() {
+  if (!S.t.length) return false;
+  const earliest = Math.min(...S.t.map(x => x.createdAt || x.s || Date.now()));
+  const ref = Math.max(S.lastBackupTs || 0, earliest);
+  return (Date.now() - ref) >= 14 * 864e5;
+}
+
 function applyTheme() {
   const root = document.documentElement;
-  const t = cur();
-  const stage = t ? stg(st(t).d) : 2;
-  const mode = S.thm === 'dark' ? 'dark' : S.thm === 'sky' ? (stage < 2 ? 'dark' : 'light') : 'light';
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const mode = S.thm === 'dark' ? 'dark' : S.thm === 'light' ? 'light' : (prefersDark ? 'dark' : 'light');
   root.setAttribute('data-theme', mode);
 
   const metaTc = $('#metaThemeColor');
@@ -2095,8 +2130,8 @@ function applyTheme() {
 
   const thmBtn = $('#thmBtn');
   if (thmBtn) {
-    const label = S.thm === 'sky' ? 'Auto' : S.thm === 'dark' ? 'Dark' : 'Light';
-    const icon = S.thm === 'dark'
+    const label = S.thm === 'system' ? 'System' : S.thm === 'dark' ? 'Dark' : 'Light';
+    const icon = mode === 'dark'
       ? '<svg class="i" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
       : '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
     thmBtn.innerHTML = `${icon}<span class="btn-label">${label}</span>`;
@@ -2109,15 +2144,27 @@ function applyTheme() {
     ambBtn.innerHTML = `${sc.icon}<span class="btn-label">${activeSoundscape === 'off' ? 'Sound' : sc.name.split(' ')[0]}</span>`;
     ambBtn.classList.toggle('sound-pill-active', activeSoundscape !== 'off');
   }
+
+  const setBtn = $('#settingsBtn');
+  if (setBtn) {
+    const due = needsBackupNudge();
+    setBtn.classList.toggle('has-badge', due);
+    setBtn.title = due ? 'Settings & Privacy (Backup recommended)' : 'Settings & Privacy';
+  }
 }
 
 function cycleTheme() {
-  const order = ['light', 'dark', 'sky'];
-  S.thm = order[(order.indexOf(S.thm || 'light') + 1) % 3];
+  const order = ['system', 'light', 'dark'];
+  S.thm = order[(order.indexOf(S.thm || 'system') + 1) % 3];
   save();
   applyTheme();
-  const names = { light: 'Light', dark: 'Dark', sky: 'Auto (stage synced)' };
+  const names = { system: 'System (auto)', light: 'Light', dark: 'Dark' };
   showToast(`Theme: ${names[S.thm]}`);
+}
+if (window.matchMedia) {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (S.thm === 'system') applyTheme();
+  });
 }
 
 function toggleSound() {
@@ -2130,11 +2177,24 @@ function toggleSound() {
   if (sb) sb.innerHTML = S.snd ? `${uiIco('volume')} Sound` : `${uiIco('volumeOff')} Muted`;
 }
 
+function setAppInert(locked) {
+  document.querySelectorAll('.topbar, main#m, .bottom-nav').forEach(el => {
+    el.inert = locked;
+    if (locked) el.setAttribute('aria-hidden', 'true');
+    else el.removeAttribute('aria-hidden');
+  });
+}
+
 function syncLockOverlay() {
   const ls = $('#lockScreen');
   if (!ls) return;
-  ls.hidden = !(S.pin && pinLocked);
-  if (!ls.hidden) updatePinDots();
+  const locked = Boolean(S.pin && pinLocked);
+  if (locked && $('#ov') && !$('#ov').hidden) ov();
+  ls.hidden = !locked;
+  setAppInert(locked);
+  const m = $('#m');
+  if (m) m.style.visibility = locked ? 'hidden' : '';
+  if (locked) updatePinDots();
 }
 function updatePinDots() {
   document.querySelectorAll('#pinDots span').forEach((sp, i) => sp.classList.toggle('filled', i < pinEntry.length));
@@ -2151,6 +2211,8 @@ function pressPin(digit) {
         pinEntry = '';
         playTone([440, 554.37], 0.4);
         syncLockOverlay();
+        render();
+        if (location.hash) handleHashShortcut();
       } else {
         vibrate([35, 50, 35]);
         showToast('Incorrect PIN');
@@ -2223,7 +2285,6 @@ function openSuWithPreset(tyKey) {
 function syncNavBars() {
   const navItems = [
     ['home', 'Today'],
-    ['lab', 'Brain Lab'],
     ['prog', 'Recovery'],
     ['jour', 'Journal']
   ];
@@ -2258,7 +2319,7 @@ function render() {
 
   const realT = cur();
   const m = $('#m');
-  const t = realT || ((v === 'lab' || v === 'prog') ? getPreviewTracker(previewTy) : null);
+  const t = realT || (v === 'prog' ? getPreviewTracker(previewTy) : null);
   const currentStage = realT ? stg(st(realT).d) : 2;
   document.documentElement.style.setProperty('--sky', SKY[currentStage]);
   const animCls = shouldAnimateView ? 'view-fade' : '';
@@ -2319,9 +2380,9 @@ function render() {
           <span class="ui-ico badge-ico">${uiIco('waves')}</span>
           <div><strong>Craving SOS Rescue</strong><span>Slow breathing (0.1 Hz HRV), memory reset &amp; thought unhooking</span></div>
         </button>
-        <button class="feature-tile" onclick="go('lab')">
-          <span class="ui-ico badge-ico">${uiIco('flask')}</span>
-          <div><strong>Brain Recovery Lab</strong><span>Illustrative 365-day habit rewiring trends</span></div>
+        <button class="feature-tile" onclick="go('jour')">
+          <span class="ui-ico badge-ico">${uiIco('pencil')}</span>
+          <div><strong>Trigger &amp; Recovery Journal</strong><span>Log patterns, wins, and notes to your future self</span></div>
         </button>
         <button class="feature-tile" onclick="go('prog')">
           <span class="ui-ico badge-ico">${uiIco('heart')}</span>
@@ -2353,7 +2414,7 @@ function render() {
   const pills = realT ? `<div class="pills scroll-row">
     ${S.t.map(x => {
       const ico = getTyMeta(x.ty)[5] || uiIco('oth');
-      return `<button class="pill ${x.id == S.a ? 'on' : ''}" onclick="pick('${x.id}')">${ico} ${esc(x.nm)}</button>`;
+      return `<button class="pill ${x.id == S.a ? 'on' : ''}" data-id="${esc(x.id)}" onclick="pick(this.dataset.id)">${ico} ${esc(x.nm)}</button>`;
     }).join('')}
     <button class="pill" onclick="openEditTracker()" title="Edit current tracker">${uiIco('pencil')} Edit</button>
     <button class="pill" onclick="openSu()">+ Add</button>
@@ -2388,7 +2449,27 @@ function render() {
     const totalPortfolioMoney = S.t.reduce((acc, trk) => acc + st(trk).m, 0);
     const totalPortfolioHours = S.t.reduce((acc, trk) => acc + st(trk).h, 0);
 
+    const reachedMs = MS.filter(x => s.d >= x[0]);
+    const latestMs = reachedMs.length ? reachedMs[reachedMs.length - 1] : null;
+    if (typeof t.seenMs !== 'number') {
+      t.seenMs = latestMs ? latestMs[0] : 0;
+      save();
+    }
+    const newMs = (latestMs && latestMs[0] > t.seenMs) ? latestMs : null;
+
     m.innerHTML = `<div class="${animCls}">` + pills + `
+      ${newMs ? `
+        <div class="ms-banner" id="msBanner">
+          <div style="min-width:0;flex:1">
+            <small style="font-weight:800;color:var(--a)">${uiIco('star')} Milestone Reached!</small>
+            <div style="font-size:14px;font-weight:700;color:var(--ink);margin-top:2px">${esc(newMs[1])} — ${esc(newMs[2])}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0">
+            <button class="pill on sm" data-lbl="${esc(newMs[1])}" data-bdg="${esc(newMs[2])}" onclick="ackMilestone(${newMs[0]});shareMilestone(this.dataset.lbl,this.dataset.bdg)">Share</button>
+            <button class="pill sm" onclick="ackMilestone(${newMs[0]})" aria-label="Dismiss milestone">Dismiss</button>
+          </div>
+        </div>
+      ` : ''}
       ${S.t.length > 1 ? `
         <div class="portfolio-strip">
           <span>${uiIco('oth')} <b>All ${S.t.length} Habits Combined</b></span>
@@ -2466,18 +2547,12 @@ function render() {
             <button class="btn link" id="nl" style="margin:0;text-decoration:underline;text-underline-offset:4px" onclick="openMilestoneRoadmap()"></button>
           </p>
 
-          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-            <button class="pill sm" onclick="quickLogVictory()">
-              ${uiIco('zap')} Resisted Urge (+1)
-            </button>
-          </div>
-
           ${taperInfo ? `
             <div class="gl" style="padding:14px 16px;margin-bottom:12px;border-color:var(--a)">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
                 <div>
                   <span style="font-size:11.5px;font-weight:700;color:var(--a)">${uiIco('taper')} Step-Down Taper (${taperInfo.pctComplete}% of ${taperInfo.totalDays}d)</span>
-                  <div style="font-size:14.5px;font-weight:600;margin-top:2px">Today’s Target: <b>${taperInfo.targetToday}</b> ${esc(getTyMeta(t.ty)[1])}</div>
+                  <div style="font-size:14.5px;font-weight:600;margin-top:2px">Today’s Target: <b>${taperInfo.targetToday}</b> ${esc(getTyMeta(t.ty)[1])} · <small id="taperStatusBadge" style="font-weight:700;color:${taperInfo.usedToday > taperInfo.targetToday ? 'var(--danger)' : 'var(--ok)'}">${taperInfo.usedToday > taperInfo.targetToday ? 'Over target' : 'On target'}</small></div>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px">
                   <button class="icon-btn" onclick="adjustTaperUsed(-1)" aria-label="Decrease used">−</button>
@@ -2486,6 +2561,7 @@ function render() {
                 </div>
               </div>
               <div class="rec-bar"><i style="width:${taperInfo.pctComplete}%"></i></div>
+              ${taperInfo.targetToday <= 0 ? `<button class="btn" style="margin-top:10px" onclick="switchTaperToCold()">Taper complete — Switch to Full Stop</button>` : ''}
             </div>
           ` : t.mode === 'nrt' ? `
             <div style="text-align:center;margin-bottom:12px">
@@ -2496,7 +2572,7 @@ function render() {
           <div class="sheet">
             <div><span>Avoided (${esc(getTyMeta(t.ty)[1])})</span><b id="n">0</b></div>
             <div><span>Time back</span><b id="h">0 min</b></div>
-            <div><span>${t.c ? 'Saved' : '30-Day Clean'} <small style="color:var(--ok);font-weight:700">${cr30.pct}%</small></span><b id="mo">0</b></div>
+            <div><span>${t.c ? `Saved <small style="color:var(--ok);font-weight:700">${cr30.pct}%</small>` : '30-Day Clean'}</span><b id="mo">0</b></div>
             <div id="ttWrap"><span>Total days kept</span><b id="tt">0d</b></div>
           </div>
         </div>
@@ -2523,7 +2599,8 @@ function render() {
                 onpointerdown="startPledgeHold(event)"
                 onpointerup="endPledgeHold(event)"
                 onpointerleave="cancelPledgeHold()"
-                onpointercancel="cancelPledgeHold()">
+                onpointercancel="cancelPledgeHold()"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();completeDailyPledge()}">
                 <div class="pledge-fill" id="pledgeFill"></div>
                 <span id="pledgeTxt">Hold to pledge for today</span>
               </button>
@@ -2612,117 +2689,6 @@ function render() {
     tick();
   }
 
-  if (v === 'lab') {
-    const s = st(t);
-    const neuroScale = getNeuroScale(t);
-    const scrubD = labScrubDay !== null ? labScrubDay : Math.max(1, Math.min(365, Math.round(s.d || 14)));
-
-    const d2Pct = Math.min(100, Math.round(100 * (1 - Math.exp(-scrubD / (28 * neuroScale)))));
-    const fosbClearedPct = Math.min(100, Math.round(100 * (1 - Math.exp(-scrubD / (38 * neuroScale)))));
-    const pfcControlPct = Math.min(100, Math.round(25 + 75 * (1 - Math.exp(-scrubD / (21 * neuroScale)))));
-
-    const projAvoided = Math.round(scrubD * (t.p || 0));
-    const projHours = (scrubD * (t.p || 0) * (t.k || 0)) / 60;
-    const projFullDays = (projHours / 24).toFixed(1);
-    const rawMoney = scrubD * (t.p || 0) * (t.c || 0);
-    const dailySpend = (t.p || 0) * (t.c || 0);
-    const fiveYrCompounded = dailySpend * 365 * ((Math.pow(1 + 0.08, 5) - 1) / 0.08);
-
-    const ptsD2 = [], ptsFos = [], ptsPfc = [];
-    for (let d = 0; d <= 90; d += 3) {
-      const x = 40 + (d / 90) * 304;
-      const yD2 = 138 - (1 - Math.exp(-d / (28 * neuroScale))) * 112;
-      const yFos = 138 - (1 - Math.exp(-d / (38 * neuroScale))) * 112;
-      const yPfc = 138 - (0.25 + 0.75 * (1 - Math.exp(-d / (21 * neuroScale)))) * 112;
-      ptsD2.push(`${x.toFixed(1)},${yD2.toFixed(1)}`);
-      ptsFos.push(`${x.toFixed(1)},${yFos.toFixed(1)}`);
-      ptsPfc.push(`${x.toFixed(1)},${yPfc.toFixed(1)}`);
-    }
-    const areaD2 = `40,138 ${ptsD2.join(' ')} 344,138`;
-    const markerX = 40 + (Math.min(90, scrubD) / 90) * 304;
-    const nowMarkerX = 40 + (Math.min(90, s.d) / 90) * 304;
-
-    m.innerHTML = `<div class="${animCls}">` + pills + `
-      <div class="page-head">
-        <h1>Brain Recovery Lab (Neuro-Lab)</h1>
-        <p>Explore how self-control and reward pathways typically adjust over time.</p>
-      </div>
-
-      <div class="gl lab-card">
-            <div class="lab-tm-head">
-              <div>
-                <span style="font-size:12px;font-weight:700;color:var(--mute)">Illustrative Recovery Model (365-Day Scrubber)</span>
-                <div style="font-family:'Fraunces',Georgia,serif;font-size:28px;margin-top:2px" id="labDayTitle" class="tnum">Day ${scrubD} ${Math.abs(scrubD - Math.round(s.d)) <= 1 ? `<small style="font-size:12.5px;color:var(--ok);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700">(Current)</small>` : scrubD > s.d ? `<small style="font-size:12.5px;color:var(--a);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700">(+${Math.round(scrubD - s.d)}d ahead)</small>` : ''}</div>
-              </div>
-              <div class="pills" id="labPresetBtns">
-                ${[7, 14, 30, 90, 180, 365].map(dPreset => `
-                  <button class="pill sm ${scrubD === dPreset ? 'on' : ''}" data-day="${dPreset}" onclick="updateLabScrubber(${dPreset}, true)">${dPreset}d</button>
-                `).join('')}
-              </div>
-            </div>
-
-            <label for="labRangeIn" class="sr-only">Scrub recovery day from 1 to 365</label>
-            <input id="labRangeIn" type="range" min="1" max="365" value="${scrubD}" oninput="updateLabScrubber(+this.value)" style="margin:10px 0 6px">
-
-            <svg viewBox="0 0 360 172" style="width:100%;height:auto;display:block" role="img" aria-label="Illustrative 90-day recovery trend chart">
-              <defs>
-                <linearGradient id="d2Fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" style="stop-color:var(--a);stop-opacity:0.16"/>
-                  <stop offset="100%" style="stop-color:var(--a);stop-opacity:0.0"/>
-                </linearGradient>
-              </defs>
-              <line x1="40" y1="26" x2="344" y2="26" stroke="var(--ln)" stroke-dasharray="3 3"/>
-              <line x1="40" y1="82" x2="344" y2="82" stroke="var(--ln)" stroke-dasharray="3 3"/>
-              <line x1="40" y1="138" x2="344" y2="138" stroke="var(--ln)"/>
-              <text x="6" y="30" fill="var(--mute)" font-size="11">100%</text>
-              <text x="12" y="86" fill="var(--mute)" font-size="11">50%</text>
-              <text x="18" y="142" fill="var(--mute)" font-size="11">0%</text>
-              <text x="40" y="158" fill="var(--mute)" font-size="11">Day 0</text>
-              <text x="132" y="158" fill="var(--mute)" font-size="11">Day 30</text>
-              <text x="230" y="158" fill="var(--mute)" font-size="11">Day 60</text>
-              <text x="306" y="158" fill="var(--mute)" font-size="11">Day 90+</text>
-
-              <polygon fill="url(#d2Fill)" points="${areaD2}"/>
-              <line x1="${nowMarkerX.toFixed(1)}" y1="20" x2="${nowMarkerX.toFixed(1)}" y2="138" stroke="var(--mute)" stroke-width="1" stroke-dasharray="2 2"/>
-              <line id="labMarkerLine" x1="${markerX.toFixed(1)}" y1="16" x2="${markerX.toFixed(1)}" y2="138" stroke="var(--ink)" stroke-width="1.8"/>
-
-              <polyline fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" points="${ptsPfc.join(' ')}"/>
-              <polyline fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linecap="round" points="${ptsD2.join(' ')}"/>
-              <polyline fill="none" stroke="var(--b)" stroke-width="2.3" stroke-dasharray="5 3" stroke-linecap="round" points="${ptsFos.join(' ')}"/>
-            </svg>
-
-            <div class="lab-metric-trio">
-              <div class="lab-metric-box">
-                <small style="color:var(--ok)"><span class="legend-line" style="background:var(--ok)"></span> Self-Control Center</small>
-                <span class="sci-sub">(dlPFC Executive Control)</span>
-                <div class="val" id="labPfcVal">${pfcControlPct}%</div>
-              </div>
-              <div class="lab-metric-box">
-                <small style="color:var(--a)"><span class="legend-line" style="background:var(--a)"></span> Reward Sensitivity</small>
-                <span class="sci-sub">(D₂ Dopamine Receptors)</span>
-                <div class="val" id="labD2Val">${d2Pct}%</div>
-              </div>
-              <div class="lab-metric-box">
-                <small style="color:var(--warn)"><span class="legend-line dashed" style="border-color:var(--b)"></span> Habit Switch Cleared</small>
-                <span class="sci-sub">(ΔFosB Research Model)</span>
-                <div class="val" id="labFosVal">${fosbClearedPct}%</div>
-              </div>
-            </div>
-
-            <p style="font-size:12px;margin:10px 0 0">
-              <b>Science note:</b> Curves are an illustrative trend based on neuroimaging and addiction research (ΔFosB timelines are primarily from animal models). Actual personal pace varies with sleep, stress, habit duration, and health.
-            </p>
-
-            <div class="sheet" style="margin-top:14px">
-              <div><span id="labAvoidLbl">Avoided by Day ${scrubD}</span><b id="labAvoidVal">${projAvoided.toLocaleString()}</b></div>
-              <div><span>Time Reclaimed</span><b id="labHrsVal">${projHours < 48 ? projHours.toFixed(1) + ' h' : projFullDays + ' full days'}</b></div>
-              <div><span id="labSavLbl">Direct Savings (Day ${scrubD})</span><b id="labSavVal">${t.c ? fm(rawMoney) : scrubD + 'd clean'}</b></div>
-              <div><span>5-Yr Estimate (8% / yr)</span><b>${t.c ? fm(fiveYrCompounded) : ((365 * 5 * (t.p || 1) * (t.k || 5)) / 1440).toFixed(0) + ' days'}</b></div>
-            </div>
-      </div>
-    </div>`;
-  }
-
   if (v === 'prog') {
     const C = realT ? S.cr.filter(x => x.t == t.id) : S.cr;
     const dr = C.filter(x => typeof x.a === 'number' && typeof x.b === 'number');
@@ -2734,16 +2700,53 @@ function render() {
     const s = st(t);
     const cr30 = getCleanRate30(t);
     const recList = REC[t.ty] || REC.oth;
-    const neuroScale = getNeuroScale(t);
     const slips = Array.isArray(t.slips) ? t.slips : [];
 
+    const enriched = recList.map(([daysReq, label, desc, tag, sys], idx) => {
+      const pct = realT ? Math.min(100, Math.max(0, Math.round((s.d / daysReq) * 100))) : 0;
+      const remDays = Math.max(0, daysReq - s.d);
+      const remTxt = remDays * 24 < 1 ? `${Math.max(1, Math.ceil(remDays * 1440))}m left`
+        : remDays < 2 ? `${(remDays * 24).toFixed(1)}h left`
+        : remDays < 60 ? `${Math.ceil(remDays)}d left`
+        : remDays < 365 ? `${(remDays / 30).toFixed(1)}mo left`
+        : `${(remDays / 365).toFixed(1)}yr left`;
+      return { daysReq, label, desc, tag, sys: sys || 'Recovery', pct, remTxt, idx };
+    });
+
+    const trCounts = {};
+    const hourBuckets = new Array(8).fill(0);
+    C.forEach(c => {
+      const list = Array.isArray(c.trs) && c.trs.length ? c.trs : (c.tr ? [c.tr] : []);
+      list.forEach(tr => { trCounts[tr] = (trCounts[tr] || 0) + 1; });
+      const hr = new Date(c.ts).getHours();
+      hourBuckets[Math.floor(hr / 3)]++;
+    });
+    const topTriggers = Object.entries(trCounts).sort((a, b) => b[1] - a[1]).slice(0, 2);
+    const maxBucket = Math.max(...hourBuckets);
+    const peakIdx = maxBucket > 0 ? hourBuckets.indexOf(maxBucket) : -1;
+    const fmtHr = h => { const hr = h % 24; const ap = hr >= 12 ? 'PM' : 'AM'; const h12 = hr % 12 || 12; return `${h12} ${ap}`; };
+    const peakWinLabel = peakIdx >= 0 ? `${fmtHr(peakIdx * 3)} – ${fmtHr(peakIdx * 3 + 3)}` : '';
+
+    const dailySpend = (t.p || 0) * (t.c || 0);
+    const dailyHrs = ((t.p || 0) * (t.k || 0)) / 60;
+    const proj30m = dailySpend * 30, proj90m = dailySpend * 90, proj1y = dailySpend * 365;
+    const proj5y = dailySpend * 365 * ((Math.pow(1.08, 5) - 1) / 0.08);
+    const unlockedCount = enriched.filter(x => x.pct >= 100).length;
+    const activeIdx = enriched.findIndex(x => x.pct < 100);
+    const visibleItems = enriched.filter(item => {
+      if (recFilter === 'done') return realT && item.pct >= 100;
+      if (recFilter === 'upcoming') return !realT || item.pct < 100;
+      return true;
+    });
+
     const hmDays = [];
+    const histStart = Math.min(t.s, t.createdAt || t.s, ...slips.map(sl => sl.ts));
     for (let i = 29; i >= 0; i--) {
       const dTs = Date.now() - i * 864e5;
       const dObj = new Date(dTs);
       const k = todayKey(dTs);
       const dayEndTs = new Date(dObj.getFullYear(), dObj.getMonth(), dObj.getDate(), 23, 59, 59).getTime();
-      const isClean = dayEndTs >= t.s;
+      const isClean = dayEndTs >= histStart;
       const isPledged = Boolean(S.pl && S.pl[k] && S.pl[k].pledged);
       const mood = S.pl && S.pl[k] ? S.pl[k].mood : '';
       const bdnfMap = (S.pl && S.pl[k] && S.pl[k].bdnf) ? S.pl[k].bdnf : {};
@@ -2770,15 +2773,70 @@ function render() {
     m.innerHTML = `<div class="${animCls}">` + pills + `
       <div class="page-head">
         <h1>Recovery</h1>
-        <p>Your consistency streak, 30-day calendar, and body &amp; brain recovery milestones.</p>
+        <p>Your body &amp; brain recovery milestones, streak stats, and 30-day calendar.</p>
       </div>
 
-      <div class="sheet kpi-strip">
+      <div class="rec-carousel-head">
+        <div>
+          <h2 style="margin:0">Body &amp; Brain Recovery (${esc(getTyMeta(t.ty)[0])})</h2>
+          <small style="color:var(--mute);font-size:12.5px">
+            Swipe or scroll · <b>${unlockedCount}/${enriched.length}</b> stages reached (typical ranges)
+          </small>
+        </div>
+        <div class="pills">
+          ${[['all','All'], ['done','Reached'], ['upcoming','Upcoming']].map(([fk, fl]) => `
+            <button class="pill sm ${recFilter === fk ? 'on' : ''}" onclick="recFilter='${fk}';render()">${fl}</button>
+          `).join('')}
+          ${activeIdx > 0 && recFilter === 'all' ? `<button class="pill on sm" onclick="scrollToActiveRec(${activeIdx})">Current</button>` : ''}
+          <button class="rec-nav-btn" onclick="scrollRecCarousel(-1)" aria-label="Scroll left">‹</button>
+          <button class="rec-nav-btn" onclick="scrollRecCarousel(1)" aria-label="Scroll right">›</button>
+        </div>
+      </div>
+
+      <div class="rec-carousel" id="recCarousel">
+        ${visibleItems.length ? visibleItems.map(item => {
+          const isDone = realT && item.pct >= 100;
+          const isCurrent = realT && item.idx === activeIdx;
+          const nrtBadge = (t.mode === 'nrt' && item.tag === 'receptor') ? 'NRT active (receptor taper pending)'
+            : (t.mode === 'nrt' && item.tag === 'delivery') ? 'Smoke / Toxin Clearance' : '';
+          const adjLabel = item.label;
+
+          return `<div class="rec-card ${isDone ? 'done' : isCurrent ? 'current' : ''}" id="recCard_${item.idx}">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
+                <span class="rec-sys-badge">${recSysIcon(item.sys)} ${esc(item.sys)}</span>
+                <small style="font-size:11.5px;font-weight:700;color:${isDone ? 'var(--ok)' : isCurrent ? 'var(--a)' : 'var(--mute)'}">
+                  ${isDone ? uiIco('check') + ' Reached' : isCurrent ? 'In Progress' : `Stage ${item.idx + 1}/${enriched.length}`}
+                </small>
+              </div>
+              <div style="font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.18;margin-bottom:6px">${adjLabel}</div>
+              <p style="font-size:13px;line-height:1.55;color:var(--ink);margin:0">${esc(item.desc)}</p>
+              ${nrtBadge ? `<small style="display:block;margin-top:6px;color:var(--a);font-size:11.5px;font-weight:600">${uiIco('med')} ${nrtBadge}</small>` : ''}
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mute);margin-bottom:5px">
+                <span>${realT ? (isDone ? 'Reached' : `${item.pct}% progress`) : 'Typical benchmark'}</span>
+                ${realT && !isDone ? `<strong class="tnum" style="color:var(--ink)">${item.remTxt}</strong>` : ''}
+              </div>
+              <div class="rec-bar" style="margin-top:0" role="progressbar" aria-valuenow="${item.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${item.pct}%"></i></div>
+            </div>
+          </div>`;
+        }).join('') : `<div class="note" style="width:100%">No stages match this filter yet.</div>`}
+      </div>
+
+      <div class="sheet kpi-strip" style="margin-top:14px">
         <div><span>Urge Resistance Reps</span><b>${C.length}</b></div>
         <div><span>Avg. Urge Drop (VAS)</span><b>−${av.toFixed(1)} <small style="font-size:12px;color:var(--ok);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700">(${avgPctDrop}%)</small></b></div>
         <div><span>30-Day Clean Rate</span><b>${cr30.pct}%</b></div>
         <div><span>Best Streak · Attempts</span><b>${Math.max(Math.floor(t.rec || 0), Math.floor(s.d))}d · #${t.att || 1}</b></div>
       </div>
+
+      ${(topTriggers.length || peakWinLabel) ? `
+        <div class="note" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:13px">
+          ${topTriggers.length ? `<span>${uiIco('zap')} <b>Top triggers:</b> ${topTriggers.map(([tr, cnt]) => `${esc(tr)} (${cnt})`).join(', ')}</span>` : ''}
+          ${peakWinLabel ? `<span><b>Peak window:</b> ${peakWinLabel}</span>` : ''}
+        </div>
+      ` : ''}
 
       <h2>30-day consistency heatmap <span>Tap any day</span></h2>
       <div class="gl">
@@ -2797,91 +2855,16 @@ function render() {
           <span><b style="opacity:.65">■</b> Clean</span>
           <span><b style="color:var(--warn)">△</b> Momentary Slip</span>
         </div>
-        <div id="hmDetail" style="border-top:1px solid var(--ln);padding:12px 15px;font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-          <div>
-            <strong>${selCell.dateLabel}:</strong> ${esc(selCell.statusLabel)}
-            ${selCell.mood ? ` · Mood: <b>${esc(selCell.mood)}</b>` : ''}
-            ${selCell.bdnfCnt ? ` · Habits: <b>${selCell.bdnfCnt}/4</b>` : ''}
-          </div>
-          ${selCell.cravings.length ? `<small style="color:var(--ok);font-weight:700">${selCell.cravings.length} urge(s) ridden out</small>` : ''}
-        </div>
+        <div id="hmDetail" style="border-top:1px solid var(--ln);padding:12px 15px;font-size:13px">${renderHmDetailHtml(selCell)}</div>
       </div>
 
-      ${(() => {
-        const enriched = recList.map(([daysReq, label, desc, tag, sys], idx) => {
-          const effectiveDays = (useScaledTimeline && tag === 'receptor' && daysReq >= 2) ? +(daysReq * neuroScale).toFixed(1) : daysReq;
-          const pct = realT ? Math.min(100, Math.max(0, Math.round((s.d / effectiveDays) * 100))) : 0;
-          const remDays = Math.max(0, effectiveDays - s.d);
-          const remTxt = remDays * 24 < 1 ? `${Math.max(1, Math.ceil(remDays * 1440))}m left`
-            : remDays < 2 ? `${(remDays * 24).toFixed(1)}h left`
-            : remDays < 60 ? `${Math.ceil(remDays)}d left`
-            : remDays < 365 ? `${(remDays / 30).toFixed(1)}mo left`
-            : `${(remDays / 365).toFixed(1)}yr left`;
-          return { daysReq, effectiveDays, label, desc, tag, sys: sys || 'Recovery', pct, remTxt, idx };
-        });
-        const unlockedCount = enriched.filter(x => x.pct >= 100).length;
-        const activeIdx = enriched.findIndex(x => x.pct < 100);
-        const visibleItems = enriched.filter(item => {
-          if (recFilter === 'done') return realT && item.pct >= 100;
-          if (recFilter === 'upcoming') return !realT || item.pct < 100;
-          return true;
-        });
-
-        return `
-          <div class="rec-carousel-head">
-            <div>
-              <h2 style="margin:0">Body &amp; Brain Recovery (${esc(getTyMeta(t.ty)[0])})</h2>
-              <small style="color:var(--mute);font-size:12.5px">
-                Swipe or scroll · <b>${unlockedCount}/${enriched.length}</b> stages reached (typical ranges)
-              </small>
-            </div>
-            <div class="pills">
-              ${[['all','All'], ['done','Reached'], ['upcoming','Upcoming']].map(([fk, fl]) => `
-                <button class="pill sm ${recFilter === fk ? 'on' : ''}" onclick="recFilter='${fk}';render()">${fl}</button>
-              `).join('')}
-              <button class="pill sm" onclick="useScaledTimeline=!useScaledTimeline;render()" title="Adjust timeline by habit duration and intensity">
-                ${useScaledTimeline ? `${uiIco('dna')} Scaled (${neuroScale}×)` : 'Standard'}
-              </button>
-              ${activeIdx > 0 && recFilter === 'all' ? `<button class="pill on sm" onclick="scrollToActiveRec(${activeIdx})">Current</button>` : ''}
-              <button class="rec-nav-btn" onclick="scrollRecCarousel(-1)" aria-label="Scroll left">‹</button>
-              <button class="rec-nav-btn" onclick="scrollRecCarousel(1)" aria-label="Scroll right">›</button>
-            </div>
-          </div>
-
-          <div class="rec-carousel" id="recCarousel">
-            ${visibleItems.length ? visibleItems.map(item => {
-              const isDone = realT && item.pct >= 100;
-              const isCurrent = realT && item.idx === activeIdx;
-              const nrtBadge = (t.mode === 'nrt' && item.tag === 'receptor') ? 'NRT active (receptor taper pending)'
-                : (t.mode === 'nrt' && item.tag === 'delivery') ? 'Smoke / Toxin Clearance' : '';
-              const adjLabel = (useScaledTimeline && item.effectiveDays !== item.daysReq && item.daysReq >= 2)
-                ? `${item.label} <small style="font-weight:400;opacity:.72;font-size:12.5px">(~${item.effectiveDays < 30 ? Math.round(item.effectiveDays) + 'd' : item.effectiveDays < 365 ? (item.effectiveDays / 30).toFixed(1) + 'mo' : (item.effectiveDays / 365).toFixed(1) + 'yr'})</small>`
-                : item.label;
-
-              return `<div class="rec-card ${isDone ? 'done' : isCurrent ? 'current' : ''}" id="recCard_${item.idx}">
-                <div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
-                    <span class="rec-sys-badge">${recSysIcon(item.sys)} ${esc(item.sys)}</span>
-                    <small style="font-size:11.5px;font-weight:700;color:${isDone ? 'var(--ok)' : isCurrent ? 'var(--a)' : 'var(--mute)'}">
-                      ${isDone ? uiIco('check') + ' Reached' : isCurrent ? 'In Progress' : `Stage ${item.idx + 1}/${enriched.length}`}
-                    </small>
-                  </div>
-                  <div style="font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.18;margin-bottom:6px">${adjLabel}</div>
-                  <p style="font-size:13px;line-height:1.55;color:var(--ink);margin:0">${esc(item.desc)}</p>
-                  ${nrtBadge ? `<small style="display:block;margin-top:6px;color:var(--a);font-size:11.5px;font-weight:600">${uiIco('med')} ${nrtBadge}</small>` : ''}
-                </div>
-                <div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mute);margin-bottom:5px">
-                    <span>${realT ? (isDone ? 'Reached' : `${item.pct}% progress`) : 'Typical benchmark'}</span>
-                    ${realT && !isDone ? `<strong class="tnum" style="color:var(--ink)">${item.remTxt}</strong>` : ''}
-                  </div>
-                  <div class="rec-bar" style="margin-top:0" role="progressbar" aria-valuenow="${item.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${item.pct}%"></i></div>
-                </div>
-              </div>`;
-            }).join('') : `<div class="note" style="width:100%">No stages match this filter yet.</div>`}
-          </div>
-        `;
-      })()}
+      <h2>Savings &amp; Time Projection <span>Based on your baseline</span></h2>
+      <div class="sheet kpi-strip">
+        <div><span>30 Days</span><b>${t.c ? fm(proj30m) : fh(dailyHrs * 30)}</b></div>
+        <div><span>90 Days</span><b>${t.c ? fm(proj90m) : fh(dailyHrs * 90)}</b></div>
+        <div><span>1 Year</span><b>${t.c ? fm(proj1y) : fh(dailyHrs * 365)}</b></div>
+        <div><span>${t.c ? '5-Yr (8% / yr)' : '5 Years Time'}</span><b>${t.c ? fm(proj5y) : ((dailyHrs * 365 * 5) / 24).toFixed(0) + ' full days'}</b></div>
+      </div>
 
       ${realT ? `
         <div style="display:flex;gap:10px;max-width:440px;flex-wrap:wrap;margin-top:16px">
@@ -2892,9 +2875,14 @@ function render() {
         <button class="btn" style="margin-top:16px;max-width:340px" onclick="openSuWithPreset('${previewTy}')">Start tracking ${esc(getTyMeta(previewTy)[0])}</button>
       `}
     </div>`;
+
+    if (realT && activeIdx > 0 && recFilter === 'all') {
+      requestAnimationFrame(() => scrollToActiveRec(activeIdx, true));
+    }
   }
 
   if (v === 'jour') {
+    if (jTracker !== 'all' && !S.t.some(x => x.id === jTracker)) jTracker = 'all';
     const prompts = [
       ['Trigger–Habit–Swap (ABC)', 'Trigger–Habit–Swap (ABC Analysis)\nTrigger / Cue: \nWhat relief I wanted: \nHealthy swap I used: '],
       ['Low-Energy Reset Check-in', 'Low-Energy Reset Check-in (Temporary Anhedonia)\nMood & energy today: \nOne daily habit (Daylight / Movement / Sleep) I did: '],
@@ -2938,7 +2926,7 @@ function render() {
         </div>
 
         <div class="jour-timeline">
-          <h2 style="margin-top:0">Entries <span>${S.j.length} total</span></h2>
+          <h2 style="margin-top:0">Entries <span id="jTotalCnt">${S.j.length} total</span></h2>
           <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
             <label for="jSearchIn" class="sr-only">Search journal entries</label>
             <input id="jSearchIn" type="search" placeholder="Search journal…" value="${esc(jQuery)}" oninput="jQuery=this.value;renderJournalList()" style="flex:1 1 170px;min-width:0">
@@ -2966,6 +2954,27 @@ function render() {
   shouldAnimateView = false;
 }
 
+function renderHmDetailHtml(cell) {
+  if (!cell) return '';
+  const crHtml = cell.cravings.length ? `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${cell.cravings.map(c => {
+    const tr = (Array.isArray(c.trs) && c.trs.length ? c.trs.join(', ') : c.tr) || 'Urge';
+    const vas = (typeof c.a === 'number' && typeof c.b === 'number') ? ` ${c.a}→${c.b}` : '';
+    return `<span class="pill sm" style="min-height:24px;padding:2px 9px;font-size:11.5px;border-color:color-mix(in srgb,var(--ok) 40%,transparent);color:var(--ok)">${esc(tr)}${vas}</span>`;
+  }).join('')}</div>` : '';
+  const slipHtml = cell.slips.length ? cell.slips.map(sl => sl.note ? `<div style="margin-top:6px;font-size:12.5px;color:var(--warn)"><b>Slip note:</b> ${esc(sl.note)}</div>` : '').join('') : '';
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <div>
+        <strong>${cell.dateLabel}:</strong> ${esc(cell.statusLabel)}
+        ${cell.mood ? ` · Mood: <b>${esc(cell.mood)}</b>` : ''}
+        ${cell.bdnfCnt ? ` · Habits: <b>${cell.bdnfCnt}/4</b>` : ''}
+      </div>
+      ${cell.cravings.length ? `<small style="color:var(--ok);font-weight:700">${cell.cravings.length} urge(s) ridden out</small>` : ''}
+    </div>
+    ${crHtml}${slipHtml}
+  `;
+}
+
 function selectHmDay(k) {
   selectedHmDay = k;
   document.querySelectorAll('#hmGrid .hm-cell').forEach(btn => {
@@ -2975,16 +2984,16 @@ function selectHmDay(k) {
   });
   const selCell = lastHmDays.find(x => x.k === k);
   const detail = $('#hmDetail');
-  if (selCell && detail) {
-    detail.innerHTML = `
-      <div>
-        <strong>${selCell.dateLabel}:</strong> ${esc(selCell.statusLabel)}
-        ${selCell.mood ? ` · Mood: <b>${esc(selCell.mood)}</b>` : ''}
-        ${selCell.bdnfCnt ? ` · Habits: <b>${selCell.bdnfCnt}/4</b>` : ''}
-      </div>
-      ${selCell.cravings.length ? `<small style="color:var(--ok);font-weight:700">${selCell.cravings.length} urge(s) ridden out</small>` : ''}
-    `;
-  }
+  if (selCell && detail) detail.innerHTML = renderHmDetailHtml(selCell);
+}
+
+function ackMilestone(daysVal) {
+  const t = cur();
+  if (!t) return;
+  t.seenMs = Math.max(t.seenMs || 0, daysVal);
+  save();
+  const el = $('#msBanner');
+  if (el) el.remove();
 }
 
 function toggleNeuroPhaseCard() {
@@ -2999,10 +3008,10 @@ function scrollRecCarousel(dir = 1) {
   const el = $('#recCarousel');
   if (el) el.scrollBy({ left: dir * 300, behavior: 'smooth' });
 }
-function scrollToActiveRec(idx) {
+function scrollToActiveRec(idx, instant = false) {
   const card = document.getElementById('recCard_' + idx);
   const wrap = $('#recCarousel');
-  if (card && wrap) wrap.scrollTo({ left: Math.max(0, card.offsetLeft - 12), behavior: 'smooth' });
+  if (card && wrap) wrap.scrollTo({ left: Math.max(0, card.offsetLeft - 2), behavior: instant ? 'auto' : 'smooth' });
 }
 
 function setJFilter(flt) {
@@ -3012,6 +3021,8 @@ function setJFilter(flt) {
 }
 
 function renderJournalList() {
+  const cntEl = $('#jTotalCnt');
+  if (cntEl) cntEl.textContent = `${S.j.length} total`;
   const box = $('#jList');
   if (!box) return;
   const items = S.j
@@ -3019,7 +3030,7 @@ function renderJournalList() {
     .filter(({ entry }) => {
       const entryTag = entry.tag || (/slip:/i.test(entry.x) ? 'Slip' : 'Reflection');
       if (jFilter !== 'all' && entryTag !== jFilter) return false;
-      if (jTracker !== 'all' && entry.tid && entry.tid !== jTracker) return false;
+      if (jTracker !== 'all' && entry.tid !== jTracker) return false;
       if (jQuery && !entry.x.toLowerCase().includes(jQuery.toLowerCase())) return false;
       return true;
     });
@@ -3100,10 +3111,13 @@ function startEditJ(idx) {
 }
 function deleteJ(idx) {
   S.j.splice(idx, 1);
-  if (editJIdx === idx) editJIdx = null;
+  let needFullRender = false;
+  if (editJIdx === idx) { editJIdx = null; jDraft = ''; needFullRender = true; }
+  else if (editJIdx !== null && idx < editJIdx) editJIdx--;
   save();
   showToast('Entry deleted');
-  renderJournalList();
+  if (needFullRender) render();
+  else renderJournalList();
 }
 
 function cycleOrbMode() {
@@ -3159,7 +3173,7 @@ function tick() {
 
   $('#n').textContent = fn(s.exactN);
   $('#h').textContent = fh(s.h);
-  $('#mo').textContent = t.c ? fm(s.m) : dy + 'd';
+  $('#mo').textContent = t.c ? fm(s.m) : getCleanRate30(t).pct + '%';
 
   const exactTotalDays = (t.tot || 0) + s.d;
   $('#tt').textContent = ftot(exactTotalDays);
@@ -3197,59 +3211,9 @@ function go(x) {
 }
 function pick(id) {
   S.a = id;
-  labScrubDay = null;
   shouldAnimateView = false;
   save();
   render();
-}
-
-function updateLabScrubber(val, syncInput = false) {
-  labScrubDay = val;
-  const realT = cur();
-  const t = realT || getPreviewTracker(previewTy);
-  const s = st(t);
-  const neuroScale = getNeuroScale(t);
-
-  if (syncInput && $('#labRangeIn')) $('#labRangeIn').value = val;
-
-  const d2Pct = Math.min(100, Math.round(100 * (1 - Math.exp(-val / (28 * neuroScale)))));
-  const fosbClearedPct = Math.min(100, Math.round(100 * (1 - Math.exp(-val / (38 * neuroScale)))));
-  const pfcControlPct = Math.min(100, Math.round(25 + 75 * (1 - Math.exp(-val / (21 * neuroScale)))));
-
-  const projAvoided = Math.round(val * (t.p || 0));
-  const projHours = (val * (t.p || 0) * (t.k || 0)) / 60;
-  const projFullDays = (projHours / 24).toFixed(1);
-  const rawMoney = val * (t.p || 0) * (t.c || 0);
-  const markerX = 40 + (Math.min(90, val) / 90) * 304;
-
-  const titleEl = $('#labDayTitle');
-  if (titleEl) {
-    const suffix = Math.abs(val - Math.round(s.d)) <= 1
-      ? '<small style="font-size:12.5px;color:var(--ok);font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:700">(Current)</small>'
-      : val > s.d
-      ? `<small style="font-size:12.5px;color:var(--a);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700">(+${Math.round(val - s.d)}d ahead)</small>`
-      : '';
-    titleEl.innerHTML = `Day ${val} ${suffix}`;
-  }
-
-  document.querySelectorAll('#labPresetBtns button').forEach(btn => {
-    btn.classList.toggle('on', +btn.getAttribute('data-day') === val);
-  });
-
-  const lineEl = $('#labMarkerLine');
-  if (lineEl) {
-    lineEl.setAttribute('x1', markerX.toFixed(1));
-    lineEl.setAttribute('x2', markerX.toFixed(1));
-  }
-
-  if ($('#labPfcVal')) $('#labPfcVal').textContent = pfcControlPct + '%';
-  if ($('#labD2Val')) $('#labD2Val').textContent = d2Pct + '%';
-  if ($('#labFosVal')) $('#labFosVal').textContent = fosbClearedPct + '%';
-  if ($('#labAvoidLbl')) $('#labAvoidLbl').textContent = `Avoided by Day ${val}`;
-  if ($('#labAvoidVal')) $('#labAvoidVal').textContent = projAvoided.toLocaleString();
-  if ($('#labHrsVal')) $('#labHrsVal').textContent = projHours < 48 ? projHours.toFixed(1) + ' h' : projFullDays + ' full days';
-  if ($('#labSavLbl')) $('#labSavLbl').textContent = `Direct Savings (Day ${val})`;
-  if ($('#labSavVal')) $('#labSavVal').textContent = t.c ? fm(rawMoney) : val + 'd clean';
 }
 
 function startPrefrontalLockout() {
@@ -3338,6 +3302,7 @@ function ov(h) {
     endT();
     o.hidden = true;
     o.innerHTML = '';
+    setAppInert(Boolean(S.pin && pinLocked));
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function' && document.body.contains(lastFocusedEl)) {
       lastFocusedEl.focus({ preventScroll: true });
     }
@@ -3346,16 +3311,27 @@ function ov(h) {
   }
   if (o.hidden) lastFocusedEl = document.activeElement;
   o.hidden = false;
+  setAppInert(true);
   o.innerHTML = `<div role="dialog" aria-modal="true" tabindex="-1">${h}</div>`;
+  const dlg = o.querySelector('[role="dialog"]');
+  const firstH1 = dlg ? dlg.querySelector('h1') : null;
+  if (firstH1) {
+    const h2 = document.createElement('h2');
+    h2.id = 'modalTitle';
+    h2.className = ('modal-h1 ' + (firstH1.className || '')).trim();
+    if (firstH1.getAttribute('style')) h2.setAttribute('style', firstH1.getAttribute('style'));
+    h2.innerHTML = firstH1.innerHTML;
+    firstH1.replaceWith(h2);
+    dlg.setAttribute('aria-labelledby', 'modalTitle');
+  }
   const closeBtn = o.querySelector('button.x');
   if (closeBtn && !closeBtn.getAttribute('aria-label')) closeBtn.setAttribute('aria-label', 'Close dialog');
-  const dlg = o.querySelector('[role="dialog"]');
   if (dlg) requestAnimationFrame(() => dlg.focus({ preventScroll: true }));
   o.onclick = (ev) => { if (ev.target === o) ov(); };
 }
 
 window.addEventListener('keydown', (ev) => {
-  if (ev.isComposing) return;
+  if (ev.isComposing || (S.pin && pinLocked)) return;
   if (ev.key === 'Escape') {
     const o = $('#ov');
     if (o && !o.hidden) ov();
@@ -3365,15 +3341,14 @@ window.addEventListener('keydown', (ev) => {
   if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
   if (ev.altKey && !ev.ctrlKey && !ev.metaKey) {
     if (ev.key === '1') { ev.preventDefault(); go('home'); }
-    else if (ev.key === '2') { ev.preventDefault(); go('lab'); }
-    else if (ev.key === '3') { ev.preventDefault(); go('prog'); }
-    else if (ev.key === '4') { ev.preventDefault(); go('jour'); }
+    else if (ev.key === '2') { ev.preventDefault(); go('prog'); }
+    else if (ev.key === '3') { ev.preventDefault(); go('jour'); }
     else if (ev.key.toLowerCase() === 's') { ev.preventDefault(); sos(); }
   }
 });
 
 function openSu() {
-  su = { step: 0, type: 'cig', name: '', mode: 'cold', taperStart: 10, taperDays: 14, past: false, ts: loc(Date.now()), p: 10, c: 0, k: 6, yrs: 2, why: '', eft: '', abcCue: '', abcFunc: '', abcSub: '', goalNm: '', goalCost: 0 };
+  su = { step: 0, type: 'cig', name: '', mode: 'cold', taperStart: 10, taperDays: 14, past: false, ts: loc(Date.now()), p: 10, c: 0, k: 6, yrs: 2, why: '', eft: '', abcSub: '' };
   drawSu();
 }
 
@@ -3457,13 +3432,15 @@ function nextSu() {
   if (u.step < 2) { u.step++; return drawSu(); }
   const s = u.past && u.ts ? Math.min(Date.now(), new Date(u.ts).getTime()) : Date.now();
   const id = 't' + Date.now();
+  const initDays = Math.max(0, (Date.now() - s) / 864e5);
+  const initReached = MS.filter(x => initDays >= x[0]);
   S.t.push({
     id, ty: u.type, nm: u.type === 'oth' ? (u.name.trim() || 'Custom Habit') : TY[u.type][0],
     mode: u.mode || 'cold', taperStart: u.taperStart || u.p || 10, taperDays: u.taperDays || 14,
-    s, p: u.p || 0, c: u.c || 0, k: u.k || 0, yrs: u.yrs || 1,
-    why: u.why.trim(), eft: (u.eft || '').trim(), abcCue: (u.abcCue || '').trim(),
-    abcFunc: (u.abcFunc || '').trim(), abcSub: (u.abcSub || '').trim(),
-    env: {}, goalNm: '', goalCost: 0, gn: '', gc: 0, att: 1, rec: 0, tot: 0, slips: [], ifThen: {}
+    s, createdAt: s, seenMs: initReached.length ? initReached[initReached.length - 1][0] : 0,
+    p: u.p || 0, c: u.c || 0, k: u.k || 0, yrs: u.yrs || 1,
+    why: u.why.trim(), eft: (u.eft || '').trim(), abcSub: (u.abcSub || '').trim(),
+    att: 1, rec: 0, tot: 0, slips: [], ifThen: {}
   });
   S.a = id;
   v = 'home';
@@ -3515,16 +3492,19 @@ function openEditTracker() {
     <textarea id="edWhy" style="min-height:66px">${esc(t.why || '')}</textarea>
     <label>${uiIco('compass')} Future-Self Anchor (Episodic Future Thinking)</label>
     <input id="edEft" value="${esc(t.eft || '')}" placeholder="e.g. 30 days from now: waking up clear-headed…">
-    <label>${uiIco('refresh')} Trigger–Habit–Swap Map (ABC Analysis)</label>
-    <div class="grid-2" style="margin-bottom:8px">
-      <input id="edAbcCue" value="${esc(t.abcCue || '')}" placeholder="Trigger (e.g. 9pm stress)">
-      <input id="edAbcFunc" value="${esc(t.abcFunc || '')}" placeholder="Relief sought">
-    </div>
-    <input id="edAbcSub" value="${esc(t.abcSub || '')}" placeholder="Healthy swap routine">
-    <div class="grid-2-1">
-      <div><label>Savings Goal Item</label><input id="edGoalNm" value="${esc(t.goalNm || t.gn || '')}" placeholder="e.g. Headphones"></div>
-      <div><label>Target Cost</label><input id="edGoalCost" type="number" min="0" step="any" value="${t.goalCost || t.gc || ''}" placeholder="0"></div>
-    </div>
+    <label>${uiIco('refresh')} Default Healthy Swap Routine</label>
+    <input id="edAbcSub" value="${esc(t.abcSub || '')}" placeholder="e.g. Drink sparkling water and walk outside for 3 mins">
+    <details style="margin-top:14px">
+      <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink)">${uiIco('zap')} Per-Trigger If–Then Plans (Shown in SOS)</summary>
+      <div style="margin-top:8px">
+        ${getAllTriggers().map(tr => `
+          <div style="margin-bottom:8px">
+            <label style="margin:6px 0 4px">If ${esc(tr)} → I will…</label>
+            <input class="ed-ifthen" data-tr="${esc(tr)}" value="${esc((t.ifThen && t.ifThen[tr]) || '')}" placeholder="${esc(IF_THEN_PRESETS[tr] || 'Write your custom response…')}">
+          </div>
+        `).join('')}
+      </div>
+    </details>
     <button class="btn" onclick="saveEditTracker()">Save changes</button>
     <button class="btn ghost" onclick="ov()">Cancel</button>
   `);
@@ -3547,13 +3527,14 @@ function saveEditTracker() {
   S.cur = ($('#edCur')?.value || '').trim() || '₹';
   t.why = ($('#edWhy')?.value || '').trim();
   t.eft = ($('#edEft')?.value || '').trim();
-  t.abcCue = ($('#edAbcCue')?.value || '').trim();
-  t.abcFunc = ($('#edAbcFunc')?.value || '').trim();
   t.abcSub = ($('#edAbcSub')?.value || '').trim();
-  t.goalNm = ($('#edGoalNm')?.value || '').trim();
-  t.gn = t.goalNm;
-  t.goalCost = Math.max(0, +($('#edGoalCost')?.value || 0));
-  t.gc = t.goalCost;
+  const nextIfThen = {};
+  document.querySelectorAll('.ed-ifthen').forEach(inp => {
+    const tr = inp.dataset.tr;
+    const val = (inp.value || '').trim();
+    if (tr && val) nextIfThen[tr] = val;
+  });
+  t.ifThen = nextIfThen;
   save();
   ov();
   showToast('Tracker updated');
@@ -3618,6 +3599,7 @@ function doDeleteTracker() {
   if (!t) return;
   S.t = S.t.filter(x => x.id != t.id);
   S.cr = S.cr.filter(x => x.t != t.id);
+  if (jTracker === t.id) jTracker = 'all';
   S.a = S.t[0]?.id || null;
   save();
   ov();
@@ -3679,8 +3661,6 @@ function doRel() {
   const cue = ($('#rtCue')?.value || '').trim();
   const func = ($('#rtFunc')?.value || '').trim();
   const x = ($('#rt')?.value || '').trim();
-  if (cue) t.abcCue = cue;
-  if (func) t.abcFunc = func;
   if (x) t.abcSub = x;
   const fullNote = [cue && `Cue: ${cue}`, func && `Sought: ${func}`, x && `Next Plan: ${x}`].filter(Boolean).join(' | ');
   const exactDays = Math.max(0, (Date.now() - t.s) / 864e5);
@@ -3696,6 +3676,7 @@ function doRel() {
     t.att = (t.att || 1) + 1;
     t.slips.push({ ts: Date.now(), note: fullNote, reset: true });
     t.s = Date.now();
+    t.seenMs = 0;
     S.j.unshift({ d: Date.now(), x: `${t.nm} slip & timer reset (${exactDays.toFixed(2)}d banked)${fullNote ? ' — ' + fullNote : ''}`, tag: 'Slip', tid: t.id });
     save(); ov(); showToast(`${exactDays.toFixed(2)} clean days banked`); render();
   }
@@ -3711,10 +3692,10 @@ const BREATH_MODES = {
 
 function sos() {
   sx = {
-    s: 0, a: 6, b: 2, peakSec: 0, trs: [], tr: '', t0: 0, len: 300,
-    mode: 'breathe', focusSub: 'grid', reframeSub: 'defuse', bPattern: 'hrv',
+    s: 0, a: 6, b: 2, trs: [], tr: '', t0: 0, len: 300,
+    mode: 'breathe', reframeSub: 'defuse', bPattern: 'hrv',
     reframeIdx: 0, permId: PERMISSION_THOUGHTS[0].id, groundChecks: {},
-    emdrSpeed: 1.0, wmLevel: 1, wmScore: 0, wmSeq: [], wmUser: [], wmState: 'idle'
+    wmLevel: 1, wmScore: 0, wmSeq: [], wmUser: [], wmState: 'idle'
   };
   drawSos();
 }
@@ -3756,23 +3737,10 @@ function addCustomTriggerInSos() {
   sx.tr = sx.trs[0] || val;
   drawSos();
 }
-function markUrgePeak() {
-  if (!sx || !sx.t0) return;
-  sx.peakSec = Math.max(1, Math.round((Date.now() - sx.t0) / 1000));
-  vibrate(20);
-  playTone([440, 554.37], 0.35, 'sine', 0.04);
-  const btn = $('#peakBtn');
-  if (btn) {
-    btn.classList.add('on');
-    btn.textContent = `✓ Peak logged at ${Math.floor(sx.peakSec / 60)}m ${sx.peakSec % 60}s`;
-  }
-  showToast('Peak urge time logged');
-}
-
 let wmTimeouts = [];
 function clearWmTimeouts() { wmTimeouts.forEach(id => clearTimeout(id)); wmTimeouts = []; }
 function startWmRound() {
-  if (!sx || sx.s !== 1 || sx.mode !== 'focus' || sx.focusSub !== 'grid') return;
+  if (!sx || sx.s !== 1 || sx.mode !== 'focus') return;
   clearWmTimeouts();
   const len = (sx.wmLevel || 1) + 2;
   const seq = [];
@@ -3851,7 +3819,7 @@ function drawSos() {
       </div>
 
       <label>What set it off? (Optional)</label>
-      <div class="chips">${allTr.map(k => `<button class="pill sm ${x.trs.includes(k) ? 'on' : ''}" onclick="toggleSosTrigger('${esc(k)}')">${esc(k)}</button>`).join('')}</div>
+      <div class="chips">${allTr.map(k => `<button class="pill sm ${x.trs.includes(k) ? 'on' : ''}" data-tr="${esc(k)}" onclick="toggleSosTrigger(this.dataset.tr)">${esc(k)}</button>`).join('')}</div>
       <div style="display:flex;gap:8px;margin-top:8px">
         <input id="customTrIn" placeholder="+ Add custom trigger (e.g. Late night)…" onkeydown="if(event.key==='Enter'&&!event.isComposing)addCustomTriggerInSos()">
         <button class="pill" onclick="addCustomTriggerInSos()">+ Add</button>
@@ -3904,34 +3872,18 @@ function drawSos() {
       `;
     } else if (x.mode === 'focus') {
       modeBody = `
-        <div class="pills" style="justify-content:center;margin-bottom:8px">
-          <button class="pill sm ${x.focusSub === 'grid' ? 'on' : ''}" onclick="sx.focusSub='grid';drawSos()">${uiIco('puzzle')} 4×4 Memory Grid</button>
-          <button class="pill sm ${x.focusSub === 'eye' ? 'on' : ''}" onclick="sx.focusSub='eye';drawSos()">${uiIco('eye')} Eye-Tracking Pacer</button>
+        <p class="ctr" style="margin:0 0 6px;font-size:12.5px">
+          <b>4×4 Memory Grid (Working-Memory Reset):</b> Repeat the tile pattern to compete with craving imagery in working memory.
+        </p>
+        <div style="display:flex;justify-content:space-between;align-items:center;max-width:264px;margin:0 auto 6px;font-size:12.5px">
+          <span>Span: <b id="wmLvl" class="tnum">${x.wmLevel + 2} tiles</b></span>
+          <span id="wmStatus" style="color:var(--a);font-weight:700">Watch pattern…</span>
+          <span>Score: <b id="wmScr" class="tnum">${x.wmScore}</b></span>
         </div>
-        ${x.focusSub === 'grid' ? `
-          <p class="ctr" style="margin:0 0 6px;font-size:12.5px">
-            <b>Visual Memory Reset (Working-Memory Task):</b> Repeat the tile pattern to compete with craving imagery in working memory.
-          </p>
-          <div style="display:flex;justify-content:space-between;align-items:center;max-width:264px;margin:0 auto 6px;font-size:12.5px">
-            <span>Span: <b id="wmLvl" class="tnum">${x.wmLevel + 2} tiles</b></span>
-            <span id="wmStatus" style="color:var(--a);font-weight:700">Watch pattern…</span>
-            <span>Score: <b id="wmScr" class="tnum">${x.wmScore}</b></span>
-          </div>
-          <div class="wm-grid" id="wmGrid">
-            ${Array.from({ length: 16 }, (_, idx) => `<button class="wm-tile" data-idx="${idx}" onclick="tapWmTile(${idx})">✦</button>`).join('')}
-          </div>
-          <div class="ctr" style="margin-bottom:6px"><button class="pill sm" onclick="startWmRound()">↻ Replay Pattern</button></div>
-        ` : `
-          <p class="ctr" style="margin:0 0 8px;font-size:12.5px">
-            <b>Eye-Tracking Focus (Working-Memory Task):</b> Keep your head still and follow the dot smoothly with your eyes to quiet vivid craving thoughts.
-          </p>
-          <div class="emdr-track" id="emdrTrack"><div class="emdr-dot" id="emdrDot"></div></div>
-          <div class="pills" style="justify-content:center;margin-bottom:8px">
-            ${[[0.75, 'Slow'], [1.05, 'Medium'], [1.4, 'Brisk']].map(([spd, lbl]) => `
-              <button class="pill sm ${x.emdrSpeed === spd ? 'on' : ''}" onclick="sx.emdrSpeed=${spd};drawSos()">${lbl}</button>
-            `).join('')}
-          </div>
-        `}
+        <div class="wm-grid" id="wmGrid">
+          ${Array.from({ length: 16 }, (_, idx) => `<button class="wm-tile" data-idx="${idx}" onclick="tapWmTile(${idx})">✦</button>`).join('')}
+        </div>
+        <div class="ctr" style="margin-bottom:6px"><button class="pill sm" onclick="startWmRound()">↻ Replay Pattern</button></div>
       `;
     } else if (x.mode === 'reframe') {
       const steps = [
@@ -3980,9 +3932,6 @@ function drawSos() {
       ${modeBody}
       <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0;flex-wrap:wrap">
         <h1 class="tnum" id="cd" style="font-size:28px;margin:0">05:00</h1>
-        <button class="pill sm ${x.peakSec ? 'on' : ''}" id="peakBtn" onclick="markUrgePeak()">
-          ${x.peakSec ? `${uiIco('check')} Peak at ${Math.floor(x.peakSec / 60)}m ${x.peakSec % 60}s` : `${uiIco('waves')} Urge Peaking Now`}
-        </button>
         <span id="extBadge" class="pill sm" style="display:none;border-color:var(--ok);color:var(--ok)">+5 min added</span>
       </div>
 
@@ -4008,7 +3957,7 @@ function drawSos() {
         </div>
       ` : ''}
 
-      <button class="btn" onclick="endT();sx.s=2;drawSos()">It passed — Rate Urge Now</button>
+      <button class="btn" id="sosDoneBtn" onclick="endT();sx.s=2;drawSos()">It passed — Rate Urge Now</button>
       <button class="btn ghost" onclick="extendSosTime()">Keep going (+5 min)</button>
     `;
   }
@@ -4039,10 +3988,7 @@ function drawSos() {
 
   if (x.s === 1) {
     startBreathLoop();
-    if (x.mode === 'focus') {
-      if (x.focusSub === 'eye') initEmdrPacer();
-      else setTimeout(startWmRound, 120);
-    }
+    if (x.mode === 'focus') setTimeout(startWmRound, 120);
   }
 }
 
@@ -4106,6 +4052,9 @@ function setBreathPattern(patKey) {
 function extendSosTime() {
   if (!sx) return;
   sx.len += 300;
+  sx.doneChime = false;
+  const doneBtn = $('#sosDoneBtn');
+  if (doneBtn) doneBtn.textContent = 'It passed — Rate Urge Now';
   vibrate(18);
   playTone([440, 554.37], 0.35, 'sine', 0.04);
   const badge = $('#extBadge');
@@ -4119,7 +4068,6 @@ function extendSosTime() {
 
 function switchSosMode(m) {
   if (!sx) return;
-  cancelAnimationFrame(emdrAnim);
   clearWmTimeouts();
   sx.mode = m;
   drawSos();
@@ -4140,20 +4088,43 @@ function surf() {
   drawSos();
 }
 
+function updateSosCountdown(el) {
+  const r = Math.max(0, sx.len - Math.floor(el));
+  const cdEl = $('#cd');
+  if (cdEl) cdEl.textContent = Math.floor(r / 60) + ':' + pad(r % 60);
+  if (r === 0 && !sx.doneChime) {
+    sx.doneChime = true;
+    playTone([440, 554.37, 659.25], 0.75, 'triangle', 0.05);
+    vibrate([25, 45, 25]);
+    const doneBtn = $('#sosDoneBtn');
+    if (doneBtn) doneBtn.textContent = '✓ Timer complete — Rate Urge Now';
+    showToast('Timer complete — check how the urge feels now');
+  }
+  return r;
+}
+
 function startBreathLoop() {
   cancelAnimationFrame(breathAnim);
+  clearInterval(sosCountdownTimer);
   const prompts = ['Notice the urge.', 'Where do you feel it?', 'Breathe steadily.', 'Watch it peak.', 'Let it pass.'];
-  let lastSecText = '';
+  let lastSec = -1;
+
+  if (sx && sx.mode !== 'breathe') {
+    updateSosCountdown((Date.now() - sx.t0) / 1e3);
+    sosCountdownTimer = setInterval(() => {
+      if (!sx || sx.s !== 1) return clearInterval(sosCountdownTimer);
+      updateSosCountdown((Date.now() - sx.t0) / 1e3);
+    }, 1000);
+    return;
+  }
 
   function frame() {
-    if (!sx || sx.s !== 1) return;
+    if (!sx || sx.s !== 1 || sx.mode !== 'breathe') return;
     const el = (Date.now() - sx.t0) / 1e3;
-    const r = Math.max(0, sx.len - Math.floor(el));
-    const cdText = Math.floor(r / 60) + ':' + pad(r % 60);
-    if (cdText !== lastSecText) {
-      lastSecText = cdText;
-      const cdEl = $('#cd');
-      if (cdEl) cdEl.textContent = cdText;
+    const secFloor = Math.floor(el);
+    if (secFloor !== lastSec) {
+      lastSec = secFloor;
+      updateSosCountdown(el);
       const prEl = $('#pr');
       if (prEl) prEl.textContent = prompts[Math.floor(el / 22) % prompts.length];
     }
@@ -4204,24 +4175,9 @@ function startBreathLoop() {
   breathAnim = requestAnimationFrame(frame);
 }
 
-function initEmdrPacer() {
-  cancelAnimationFrame(emdrAnim);
-  const dot = $('#emdrDot'), track = $('#emdrTrack');
-  if (!dot || !track) return;
-  function step(tm) {
-    if (!document.body.contains(dot) || !sx || sx.s !== 1 || sx.mode !== 'focus' || sx.focusSub !== 'eye') return;
-    const freq = sx.emdrSpeed || 1.05;
-    const phase = Math.sin((tm / 1000) * freq * Math.PI * 2);
-    const maxOffset = Math.max(20, (track.clientWidth - 48) / 2);
-    dot.style.transform = `translate3d(${(phase * maxOffset).toFixed(1)}px, 0, 0)`;
-    emdrAnim = requestAnimationFrame(step);
-  }
-  emdrAnim = requestAnimationFrame(step);
-}
-
 function endT() {
   cancelAnimationFrame(breathAnim);
-  cancelAnimationFrame(emdrAnim);
+  clearInterval(sosCountdownTimer);
   clearWmTimeouts();
 }
 
@@ -4230,7 +4186,6 @@ function doneSos(i) {
   const elapsedSec = Math.max(1, Math.round((Date.now() - sx.t0) / 1000));
   S.cr.push({
     ts: Date.now(), t: S.a, a: sx.a, b: i,
-    peakSec: sx.peakSec || Math.min(elapsedSec, 180),
     tr: sx.trs[0] || sx.tr || '', trs: sx.trs.slice(),
     m: Math.max(1, Math.round(elapsedSec / 60))
   });
@@ -4239,16 +4194,6 @@ function doneSos(i) {
   vibrate([20, 40, 20]);
   sx.s = 3;
   drawSos();
-}
-
-function quickLogVictory() {
-  const t = cur();
-  S.cr.push({ ts: Date.now(), t: t ? t.id : null, a: 5, b: 1, peakSec: 60, tr: 'Quick Resist', trs: ['Habit'], m: 1 });
-  save();
-  playTone([440, 554.37, 659.25], 0.65, 'triangle', 0.05);
-  vibrate([18, 30, 18]);
-  showToast('+1 Urge Resistance Rep logged');
-  render();
 }
 
 function openMilestoneRoadmap() {
@@ -4264,7 +4209,7 @@ function openMilestoneRoadmap() {
         const done = s.d >= daysReq;
         const pct = Math.min(100, Math.max(0, Math.round((s.d / daysReq) * 100)));
         const unlockDate = new Date(t.s + daysReq * 864e5).toLocaleDateString([], { month: 'short', day: 'numeric', year: daysReq >= 180 ? 'numeric' : undefined });
-        return `<div class="rec-item" style="cursor:${done ? 'pointer' : 'default'}" onclick="${done ? `shareMilestone('${label}','${badge}')` : ''}">
+        return `<div class="rec-item" style="cursor:${done ? 'pointer' : 'default'}" data-lbl="${esc(label)}" data-bdg="${esc(badge)}" onclick="${done ? 'shareMilestone(this.dataset.lbl,this.dataset.bdg)' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
             <div>
               <strong style="color:${done ? 'var(--ok)' : 'var(--ink)'}">${done ? '✦ ' : '○ '}${esc(label)} — ${esc(badge)}</strong>
@@ -4282,10 +4227,25 @@ function openMilestoneRoadmap() {
 
 function openSettings() {
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const backupDue = needsBackupNudge();
   ov(`
     <button class="x" onclick="ov()">×</button>
     <h1>Settings, Privacy &amp; Backup</h1>
-    <p>All data stays 100% on your device inside <code>${KEY}</code>.</p>
+    <p>Reclaim v20 · All data stays 100% on your device.</p>
+    ${backupDue ? `
+      <div class="med-warn" style="margin:8px 0 12px">
+        <strong style="color:var(--warn)">${uiIco('alert')} Backup recommended</strong> — It’s been 14+ days since your last export. Download a JSON copy to protect against browser storage clearing.
+      </div>
+    ` : ''}
+
+    <h2>Daily Reminder (Offline Calendar)</h2>
+    <button class="opt" onclick="downloadDailyReminderIcs()">
+      <div>
+        <strong>Add Daily 9 PM Check-In Reminder (.ics)</strong>
+        <div style="font-size:12.5px;color:var(--mute);margin-top:2px">Works natively with Apple, Google, and Outlook calendars—zero cloud needed.</div>
+      </div>
+      <small style="color:var(--a);font-weight:700">Download →</small>
+    </button>
 
     <h2>Install App (PWA)</h2>
     <button class="opt ${deferredInstallPrompt ? 'on' : ''}" onclick="openInstallModal()">
@@ -4317,13 +4277,56 @@ function openSettings() {
 
     <h2>Sample Journey &amp; Reset</h2>
     <button class="btn ghost" onclick="seedDemoData()">Load 18-day sample journey</button>
-    <button class="btn link" style="color:var(--danger)" onclick="resetAllData()">Clear all data and start fresh</button>
+    <button class="btn link" style="color:var(--danger)" onclick="confirmResetAllData()">Clear all data and start fresh</button>
   `);
+}
+
+function serializeBackup(pretty = false) {
+  const { pin, ...safe } = S;
+  return JSON.stringify(safe, null, pretty ? 2 : 0);
+}
+function downloadDailyReminderIcs() {
+  const now = new Date();
+  const y = now.getFullYear(), mo = pad(now.getMonth() + 1), d = pad(now.getDate());
+  const stamp = now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Reclaim//Daily Check-In//EN',
+    'BEGIN:VEVENT',
+    'UID:reclaim-daily-checkin@local',
+    `DTSTAMP:${stamp}`,
+    `DTSTART:${y}${mo}${d}T210000`,
+    `DTEND:${y}${mo}${d}T210500`,
+    'RRULE:FREQ=DAILY',
+    'SUMMARY:Reclaim — Daily Seal & Check-In',
+    'DESCRIPTION:Open Reclaim to seal today\'s clean victory and log your habits.',
+    'BEGIN:VALARM',
+    'TRIGGER:-PT0M',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:Reclaim Daily Check-In',
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'reclaim-daily-checkin.ics';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Calendar reminder (.ics) downloaded');
 }
 
 function downloadBackupFile() {
   try {
-    const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+    S.lastBackupTs = Date.now();
+    save();
+    applyTheme();
+    const blob = new Blob([serializeBackup(true)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -4332,8 +4335,14 @@ function downloadBackupFile() {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast('Backup file downloaded');
+    showToast('Backup file downloaded (PIN excluded)');
   } catch (e) { exportData(); }
+}
+function applyImportedState(parsed) {
+  if (!parsed || !Array.isArray(parsed.t)) return false;
+  S = normalizeState(parsed, S.pin);
+  save(); ov(); showToast('Backup restored'); render();
+  return true;
 }
 function importBackupFile(inputEl) {
   const file = inputEl && inputEl.files && inputEl.files[0];
@@ -4341,29 +4350,34 @@ function importBackupFile(inputEl) {
   const reader = new FileReader();
   reader.onload = (ev) => {
     try {
-      const parsed = JSON.parse(String(ev.target.result || ''));
-      if (parsed && Array.isArray(parsed.t)) {
-        S = Object.assign(S, parsed);
-        save(); ov(); showToast('Backup restored'); render();
-      } else showToast('Invalid Reclaim backup file');
+      if (!applyImportedState(JSON.parse(String(ev.target.result || '')))) {
+        showToast('Invalid Reclaim backup file');
+      }
     } catch (err) { showToast('Could not read JSON file'); }
   };
   reader.readAsText(file);
 }
-function exportData() { copyTextToClipboard(JSON.stringify(S), 'Backup JSON copied'); }
+function exportData() { S.lastBackupTs = Date.now(); save(); applyTheme(); copyTextToClipboard(serializeBackup(false), 'Backup JSON copied (PIN excluded)'); }
 function importData() {
   const raw = ($('#impTxt')?.value || '').trim();
   if (!raw) return;
   try {
-    const parsed = JSON.parse(raw);
-    if (parsed && Array.isArray(parsed.t)) {
-      S = Object.assign(S, parsed);
-      save(); ov(); showToast('Backup restored'); render();
-    } else showToast('Invalid backup format');
+    if (!applyImportedState(JSON.parse(raw))) showToast('Invalid backup format');
   } catch (e) { showToast('Could not parse JSON'); }
 }
+function confirmResetAllData() {
+  ov(`
+    <button class="x" onclick="openSettings()">×</button>
+    <h1>Clear all Reclaim data?</h1>
+    <p>This permanently deletes all trackers, journal entries, craving logs, pledges, and your PIN from this device. Export a JSON backup first if you want a copy.</p>
+    <button class="btn danger" onclick="resetAllData()">Yes, clear everything</button>
+    <button class="btn ghost" onclick="openSettings()">Cancel</button>
+  `);
+}
 function resetAllData() {
-  S = { t: [], a: null, j: [], c: 0, cur: '₹', cr: [], pl: {}, customTr: [], ifThen: {}, snd: true, thm: S.thm, orbMode: 0, pin: '', lockoutUntil: 0 };
+  const keepThm = S.thm;
+  S = defaultState();
+  S.thm = keepThm;
   pinLocked = false;
   save(); ov(); v = 'home'; showToast('All data cleared'); render();
 }
@@ -4383,15 +4397,12 @@ function seedDemoData() {
   }
   S.t = [
     {
-      id: id1, ty: 'cig', nm: 'Cigarettes', s: now - 18.42 * 864e5, p: 12, c: 18, k: 6, yrs: 6, mode: 'cold',
-      taperStart: 12, taperDays: 14,
+      id: id1, ty: 'cig', nm: 'Cigarettes', s: now - 18.42 * 864e5, createdAt: now - 18.42 * 864e5, seenMs: 7,
+      p: 12, c: 18, k: 6, yrs: 6, mode: 'cold', taperStart: 12, taperDays: 14,
       why: 'To breathe deeply on morning runs and stay calm without reaching for a cigarette.',
       eft: '30 days from now: finishing a 5K morning run in crisp air with steady breathing.',
-      abcCue: 'Stepping outside after dinner or finishing a stressful work call',
-      abcFunc: 'Short break + nicotine hit',
       abcSub: 'Take 5 double-inhale sighs and walk around the block with cold water',
-      env: { paraphernalia: true, digital: true, route: true, social: true, cue_sub: true },
-      att: 2, rec: 18.4, tot: 9.6, goalNm: 'Wireless Headphones', goalCost: 24000, gn: 'Wireless Headphones', gc: 24000,
+      att: 2, rec: 18.4, tot: 9.6,
       slips: [{ ts: now - 12 * 864e5, note: 'Cue: Social patio | Sought: Fitting in | Next Plan: Hold sparkling water with lime' }],
       ifThen: {
         Stress: 'take 5 double-inhale sighs and walk outside for 3 minutes without my phone',
@@ -4399,13 +4410,11 @@ function seedDemoData() {
       }
     },
     {
-      id: id2, ty: 'scr', nm: 'Doomscrolling', s: now - 6.2 * 864e5, p: 4, c: 0, k: 25, yrs: 4, mode: 'cold',
+      id: id2, ty: 'scr', nm: 'Doomscrolling', s: now - 6.2 * 864e5, createdAt: now - 6.2 * 864e5, seenMs: 3,
+      p: 4, c: 0, k: 25, yrs: 4, mode: 'cold',
       why: 'Reclaim my evenings for reading and restful sleep.',
       eft: '30 days from now: falling asleep calmly by 10:30pm after reading 20 pages.',
-      abcCue: 'Getting into bed with my phone within reach',
-      abcFunc: 'Distraction when mentally tired',
       abcSub: 'Charge phone in the kitchen at 9:30pm and read a book',
-      env: { paraphernalia: true, digital: true, route: false, social: true, cue_sub: true },
       att: 1, rec: 6.2, tot: 0, slips: [],
       ifThen: { Boredom: 'leave my phone in the kitchen and open my book' }
     }
@@ -4414,12 +4423,12 @@ function seedDemoData() {
   S.pl = pl;
   S.ifThen = Object.assign({}, S.t[0].ifThen, S.t[1].ifThen);
   S.cr = [
-    { ts: now - 16 * 864e5 + 36e5 * 2, t: id1, a: 8, b: 3, peakSec: 195, tr: 'Stress', trs: ['Stress', 'Tired'], m: 5 },
-    { ts: now - 14 * 864e5 + 36e5 * 8, t: id1, a: 7, b: 2, peakSec: 160, tr: 'Habit', trs: ['Habit'], m: 4 },
-    { ts: now - 11 * 864e5 + 36e5 * 14, t: id1, a: 9, b: 2, peakSec: 210, tr: 'Social', trs: ['Social'], m: 6 },
-    { ts: now - 7 * 864e5 + 36e5 * 19, t: id1, a: 6, b: 1, peakSec: 150, tr: 'Boredom', trs: ['Boredom'], m: 5 },
-    { ts: now - 3 * 864e5 + 36e5 * 16, t: id1, a: 5, b: 1, peakSec: 135, tr: 'Stress', trs: ['Stress'], m: 3 },
-    { ts: now - 1 * 864e5 + 36e5 * 21, t: id1, a: 7, b: 2, peakSec: 170, tr: 'Stress', trs: ['Stress', 'Lonely'], m: 5 }
+    { ts: now - 16 * 864e5 + 36e5 * 2, t: id1, a: 8, b: 3, tr: 'Stress', trs: ['Stress', 'Tired'], m: 5 },
+    { ts: now - 14 * 864e5 + 36e5 * 8, t: id1, a: 7, b: 2, tr: 'Habit', trs: ['Habit'], m: 4 },
+    { ts: now - 11 * 864e5 + 36e5 * 14, t: id1, a: 9, b: 2, tr: 'Social', trs: ['Social'], m: 6 },
+    { ts: now - 7 * 864e5 + 36e5 * 19, t: id1, a: 6, b: 1, tr: 'Boredom', trs: ['Boredom'], m: 5 },
+    { ts: now - 3 * 864e5 + 36e5 * 16, t: id1, a: 5, b: 1, tr: 'Stress', trs: ['Stress'], m: 3 },
+    { ts: now - 1 * 864e5 + 36e5 * 21, t: id1, a: 7, b: 2, tr: 'Stress', trs: ['Stress', 'Lonely'], m: 5 }
   ];
   S.j = [
     { d: now - 2 * 864e5, x: 'Walked past the usual corner shop after dinner. Felt a sudden craving wave, used Slow-Paced Breathing (0.1 Hz HRV) and the 4x4 Memory Grid, and within 3 minutes the urge fell from 7/10 to 2/10.', tag: 'Win', tid: id1 },
@@ -4445,6 +4454,10 @@ function initPWA() {
     showToast('Reclaim installed');
   });
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController) showToast('App updated to latest version');
+    });
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 }
@@ -4488,12 +4501,24 @@ function openInstallModal() {
 }
 
 function handleHashShortcut() {
+  if (S.pin && pinLocked) return;
   const h = (location.hash || '').replace('#', '').toLowerCase();
   if (h === 'sos') setTimeout(() => sos(), 60);
-  else if (['home', 'lab', 'prog', 'jour'].includes(h)) { v = h; render(); }
+  else if (h === 'lab') { v = 'prog'; render(); }
+  else if (['home', 'prog', 'jour'].includes(h)) { v = h; render(); }
 }
 
-document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    hiddenAt = Date.now();
+  } else {
+    if (S.pin && hiddenAt && Date.now() - hiddenAt > 60000) {
+      pinLocked = true;
+      syncLockOverlay();
+    }
+    tick();
+  }
+});
 window.addEventListener('hashchange', handleHashShortcut);
 window.onload = function () {
   initPWA();

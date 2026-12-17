@@ -1,5 +1,5 @@
-// Reclaim Offline-First Service Worker (v15)
-const CACHE_NAME = 'reclaim-pwa-v15';
+// Reclaim Offline-First Service Worker (v20)
+const CACHE_NAME = 'reclaim-pwa-v20';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,8 +7,9 @@ const CORE_ASSETS = [
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png',
-  'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
+  './icon-maskable-192.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -41,7 +42,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match('./index.html') || caches.match('./'))
+        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
     );
     return;
   }
