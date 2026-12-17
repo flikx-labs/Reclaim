@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   RECLAIM v24 — UNIFIED, RESPONSIVE, JITTER-FREE DESIGN SYSTEM
+   RECLAIM v25 — UNIFIED, RESPONSIVE, JITTER-FREE DESIGN SYSTEM
    Single stylesheet · Light mode default · Deep slate dark mode
    ========================================================================== */
 :root {
@@ -1003,7 +1003,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
-  max-width: 520px;
+  max-width: 440px;
   margin: 0 auto;
   padding: 12px 14px 0;
   text-align: center;
@@ -1011,11 +1011,10 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   font-weight: 700;
   color: var(--mute);
 }
-.heatmap { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 520px; margin: 0 auto; padding: 8px 14px 14px; }
+.heatmap { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 440px; margin: 0 auto; padding: 8px 14px 14px; }
 .hm-cell {
   position: relative;
-  aspect-ratio: 1;
-  min-height: 36px;
+  height: clamp(36px, 9.5vw, 46px);
   border-radius: 10px;
   border: 1.5px solid transparent;
   background: var(--surface-subtle);
@@ -1155,6 +1154,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-left: 8px;
 }
 .dots { display: flex; gap: 6px; margin-bottom: 14px; }
 .dots i { width: 24px; height: 4px; border-radius: 99px; background: var(--surface-subtle); }
@@ -1163,7 +1163,10 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
+}
+.opt > div { min-width: 0; flex: 1; }
+.opt > small, .opt > b { flex-shrink: 0; white-space: nowrap; }
   width: 100%;
   padding: 13px 14px;
   margin-bottom: 8px;
@@ -2902,13 +2905,17 @@ function render() {
             Swipe or scroll · <b>${unlockedCount}/${enriched.length}</b> stages reached (typical ranges)
           </small>
         </div>
-        <div class="pills">
-          ${[['all','All'], ['done','Reached'], ['upcoming','Upcoming']].map(([fk, fl]) => `
-            <button class="pill sm ${recFilter === fk ? 'on' : ''}" onclick="recFilter='${fk}';render()">${fl}</button>
-          `).join('')}
-          ${activeIdx > 0 && recFilter === 'all' ? `<button class="pill on sm" onclick="scrollToActiveRec(${activeIdx})">Current</button>` : ''}
-          <button class="rec-nav-btn" onclick="scrollRecCarousel(-1)" aria-label="Scroll left">‹</button>
-          <button class="rec-nav-btn" onclick="scrollRecCarousel(1)" aria-label="Scroll right">›</button>
+        <div style="display:flex;align-items:center;gap:6px;width:100%;max-width:100%;justify-content:space-between">
+          <div class="pills scroll-row" style="flex:1;min-width:0;padding-bottom:2px">
+            ${[['all','All'], ['done','Reached'], ['upcoming','Upcoming']].map(([fk, fl]) => `
+              <button class="pill sm ${recFilter === fk ? 'on' : ''}" onclick="recFilter='${fk}';render()">${fl}</button>
+            `).join('')}
+            ${activeIdx > 0 && recFilter === 'all' ? `<button class="pill on sm" onclick="scrollToActiveRec(${activeIdx})">Current</button>` : ''}
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0">
+            <button class="rec-nav-btn" onclick="scrollRecCarousel(-1)" aria-label="Scroll left">‹</button>
+            <button class="rec-nav-btn" onclick="scrollRecCarousel(1)" aria-label="Scroll right">›</button>
+          </div>
         </div>
       </div>
 
@@ -3026,7 +3033,7 @@ function render() {
               <small id="jWordCnt" class="tnum" style="font-size:12px;color:var(--mute)">${wordCount} ${pluralize(wordCount, 'word')}</small>
             </div>
 
-            <div class="pills" style="margin-bottom:10px">
+            <div class="pills scroll-row" style="margin-bottom:10px">
               ${prompts.map(([lbl], idx) => `<button class="pill sm" onclick="usePrompt(${idx})">${uiIco('pencil')} ${lbl}</button>`).join('')}
             </div>
 
@@ -3058,7 +3065,7 @@ function render() {
               </select>
             ` : ''}
           </div>
-          <div class="pills" style="margin-bottom:12px" id="jFilterPills">
+          <div class="pills scroll-row" style="margin-bottom:12px" id="jFilterPills">
             ${['all', ...tags].map(flt => `
               <button class="pill sm ${jFilter === flt ? 'on' : ''}" data-jflt="${flt}" onclick="setJFilter('${flt}')">
                 ${flt === 'all' ? 'All tags' : flt}
@@ -4355,7 +4362,7 @@ function openSettings() {
   ov(`
     <button class="x" onclick="ov()">×</button>
     <h1>Settings, Privacy &amp; Backup</h1>
-    <p>Reclaim v24 · All data stays 100% on your device.</p>
+    <p>Reclaim v25 · All data stays 100% on your device.</p>
     ${backupDue ? `
       <div class="med-warn" style="margin:8px 0 12px">
         <strong style="color:var(--warn)">${uiIco('alert')} Backup recommended</strong> — It’s been 14+ days since your last export. Download a JSON copy to protect against browser storage clearing.
