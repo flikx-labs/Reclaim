@@ -1,8 +1,14 @@
-# Reclaim v13 — Science-Based Habit Freedom & Urge Surfing
+# Reclaim v15 — Science-Based Habit Freedom & Urge Surfing
 
 **Reclaim** is a zero-cloud, offline-first Progressive Web App (PWA) for habit cessation, evidence-based urge surfing, and plain-language body and brain recovery tracking.
 
-## What's Improved in v13
+## What's Improved in v15
+- **Renamed & Streamlined Recovery Tab:** Renamed **Insights** to **Recovery** and stripped out 7 secondary blocks (peak window, time-of-day bars, VAS drop curve, cue extinction list, If–Then editor, temptation proofing checklist, savings goal, duplicate milestones, and recent logs), keeping the 4-stat KPI strip, 30-day heatmap, Body & Brain Recovery carousel, and tracker controls.
+
+## Previous Improvements (v14)
+- **Streamlined Brain Recovery Lab:** Removed the Daily Readiness Check and Calm-State Practice cards so the 365-day Illustrative Recovery Model expands cleanly across the tab.
+
+## Previous Improvements (v13)
 - **Responsive Across All Devices:** Rebuilt on a single unified stylesheet (replacing 7 stacked CSS override layers) with clean mobile, tablet, and desktop layouts and no portrait-only orientation lock.
 - **Smooth, Jitter-Free Experience:** Removed the continuous 60fps background particle canvas, SVG blur repaint filters, forced layout reflows, and full-page re-renders on interactive clicks.
 - **Strictly Evidence-Based:** Removed pseudoscientific audio presets (432 Hz, binaural theta/gamma) and overstated biological claims; replaced the fabricated Relapse Shield percentage with a transparent Daily Readiness Checklist; labeled the 365-day chart clearly as an illustrative recovery trend.
@@ -15,7 +21,7 @@
 ## Package Contents
 - `index.html` — Complete single-file application (zero external JS dependencies, backward-compatible with `reclaim:v1` local storage).
 - `manifest.json` — Web App Manifest for Android, iOS, and Desktop installation.
-- `sw.js` — Offline-first Service Worker (`reclaim-pwa-v13`).
+- `sw.js` — Offline-first Service Worker (`reclaim-pwa-v15`).
 - `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — Vector and raster app icons.
 
 ## Privacy Architecture

@@ -65,7 +65,7 @@
     {
       "name": "Brain Recovery Lab",
       "short_name": "Brain Lab",
-      "description": "Explore illustrative recovery trends and daily readiness",
+      "description": "Explore illustrative 365-day habit recovery trends",
       "url": "./#lab",
       "icons": [
         {
@@ -76,8 +76,8 @@
       ]
     },
     {
-      "name": "Recovery Insights",
-      "short_name": "Insights",
+      "name": "Recovery",
+      "short_name": "Recovery",
       "description": "View 30-day consistency heatmap and body & brain timelines",
       "url": "./#prog",
       "icons": [

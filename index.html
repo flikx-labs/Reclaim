@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   RECLAIM v13 — UNIFIED, RESPONSIVE, JITTER-FREE DESIGN SYSTEM
+   RECLAIM v15 — UNIFIED, RESPONSIVE, JITTER-FREE DESIGN SYSTEM
    Single stylesheet · Light mode default · Deep slate dark mode
    ========================================================================== */
 :root {
@@ -638,17 +638,6 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   text-overflow: ellipsis;
 }
 
-.row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 13px 16px;
-  border-bottom: 1px solid var(--ln);
-  font-size: 13.5px;
-}
-.row:last-child { border-bottom: 0; }
-
 .chk-row {
   display: flex;
   align-items: center;
@@ -980,23 +969,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 .phase-card.open .phase-chev { transform: rotate(180deg); }
 
 /* TAB 2: BRAIN RECOVERY LAB */
-.lab-bento { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.lab-left, .lab-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .lab-card { padding: 18px; }
-.readiness-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.readiness-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-.readiness-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 12px;
-  border-radius: 11px;
-  background: var(--surface-subtle);
-  font-size: 13px;
-}
-.readiness-item.ok { background: color-mix(in srgb, var(--ok) 11%, var(--surface)); }
-.readiness-item.warn { background: color-mix(in srgb, var(--warn) 12%, var(--surface)); }
 .lab-tm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .lab-metric-trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 12px; }
 .lab-metric-box { padding: 12px; border-radius: 13px; background: var(--surface-subtle); min-width: 0; }
@@ -1006,14 +979,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 .legend-line { display: inline-block; width: 14px; height: 3px; border-radius: 99px; vertical-align: middle; flex-shrink: 0; }
 .legend-line.dashed { height: 0; border-top: 2.5px dashed; background: transparent; }
 
-/* TAB 3: INSIGHTS */
-.bento-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 10px; }
-.bento-col { min-width: 0; }
-.bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: end; padding: 16px 14px 12px; min-height: 132px; }
-.bars > div { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
-.bars i { display: block; width: min(32px, 100%); min-height: 4px; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, var(--a), var(--b)); }
-.bars span { font-size: 11px; color: var(--mute); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-
+/* TAB 3: RECOVERY */
 .heatmap { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 14px; }
 .hm-cell {
   position: relative;
@@ -1039,26 +1005,6 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
 .hm-cell.sel { border-color: var(--ink); font-weight: 800; }
 .hm-glyph { font-style: normal; font-size: 9px; line-height: 1; margin-top: 1px; }
 .hm-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 0 14px 12px; font-size: 11.5px; color: var(--mute); }
-
-.ms { display: flex; flex-wrap: wrap; gap: 7px; }
-.ms span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 7px 12px;
-  border-radius: 99px;
-  border: 1px solid var(--ln);
-  background: var(--surface);
-  color: var(--mute);
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.ms span.d {
-  border-color: color-mix(in srgb, var(--ok) 45%, transparent);
-  background: color-mix(in srgb, var(--ok) 12%, var(--surface));
-  color: var(--ok);
-  cursor: pointer;
-}
 
 .rec-item { padding: 13px 16px; border-bottom: 1px solid var(--ln); }
 .rec-item:last-child { border-bottom: 0; }
@@ -1331,9 +1277,7 @@ input[type="range"] { padding: 4px 0; border: 0; background: transparent; accent
   .hero-bento { grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.9fr); }
   .pro-split { grid-template-columns: minmax(310px, 390px) minmax(0, 1fr); gap: 24px; }
   .pro-sticky { position: sticky; top: calc(var(--topbar-h) + 20px); }
-  .lab-bento { grid-template-columns: minmax(300px, 370px) minmax(0, 1fr); gap: 20px; }
   .sheet.kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .jour-split { grid-template-columns: minmax(320px, 410px) minmax(0, 1fr); gap: 22px; align-items: start; }
   .jour-composer { position: sticky; top: calc(var(--topbar-h) + 20px); }
 }
@@ -1741,14 +1685,6 @@ const BDNF_PROTOCOLS = [
   ['sleep', 'Steady Sleep (7–8h)', 'Restores your self-control center (dlPFC) and lowers next-day craving intensity', 'porn']
 ];
 
-const ENV_FRICTION_ITEMS = [
-  ['paraphernalia', 'Removed all stashes, supplies, lighters, glassware, or easy-access items'],
-  ['digital', 'Turned on blockers, unfollowed trigger accounts, or logged out of tempting apps'],
-  ['route', 'Changed high-risk routes, store stops, or late-night phone charging spots'],
-  ['social', 'Told one trusted person or prepared a simple boundary script'],
-  ['cue_sub', 'Placed my healthy swap (water, tea, book, walking shoes) in plain sight']
-];
-
 const PERMISSION_THOUGHTS = [
   {
     id: 'just_one',
@@ -1958,39 +1894,6 @@ function toggleBdnfItem(key) {
   render();
 }
 
-function toggleEnvItem(key) {
-  const t = cur();
-  if (!t) return;
-  if (!t.env) t.env = {};
-  const nextVal = !t.env[key];
-  t.env[key] = nextVal;
-  save();
-  if (nextVal) {
-    playTone([440, 659.25], 0.35, 'sine', 0.04);
-    vibrate(18);
-  }
-  const row = document.querySelector(`.chk-row[data-env="${key}"]`);
-  if (row) {
-    row.classList.toggle('done', nextVal);
-    row.setAttribute('aria-checked', String(nextVal));
-    const box = row.querySelector('.chk-box');
-    if (box) box.textContent = nextVal ? '✓' : '';
-    const scEl = $('#envScoreLbl');
-    if (scEl) {
-      const sc = getEnvScore(t);
-      scEl.textContent = `${sc.done}/${sc.total} (${sc.pct}%)`;
-    }
-    return;
-  }
-  render();
-}
-
-function getEnvScore(t) {
-  if (!t || !t.env) return { done: 0, total: ENV_FRICTION_ITEMS.length, pct: 0 };
-  const done = ENV_FRICTION_ITEMS.filter(([k]) => Boolean(t.env[k])).length;
-  return { done, total: ENV_FRICTION_ITEMS.length, pct: Math.round((done / ENV_FRICTION_ITEMS.length) * 100) };
-}
-
 const fn = exactN => exactN <= 0 ? '0' : exactN < 10 ? exactN.toFixed(1) : Math.floor(exactN).toLocaleString();
 const fh = h => {
   const totalSec = Math.round(h * 3600);
@@ -2018,30 +1921,6 @@ function getIfThen(t, tr) {
   if (t && t.ifThen && t.ifThen[tr]) return t.ifThen[tr];
   if (S.ifThen && S.ifThen[tr]) return S.ifThen[tr];
   return '';
-}
-
-function getDailyReadiness(t) {
-  const tkDay = todayKey();
-  const pledged = Boolean(S.pl && S.pl[tkDay] && S.pl[tkDay].pledged);
-  const mood = S.pl && S.pl[tkDay] ? S.pl[tkDay].mood : '';
-  const bdnf = (S.pl && S.pl[tkDay] && S.pl[tkDay].bdnf) ? S.pl[tkDay].bdnf : {};
-  const bdnfCount = BDNF_PROTOCOLS.filter(([k]) => Boolean(bdnf[k])).length;
-  const env = getEnvScore(t);
-
-  const C = t ? S.cr.filter(x => x.t == t.id) : [];
-  const bn = [0, 0, 0, 0, 0];
-  C.forEach(x => {
-    const h = new Date(x.ts).getHours();
-    bn[h < 6 ? 0 : h < 11 ? 1 : h < 15 ? 2 : h < 19 ? 3 : 4]++;
-  });
-  const nowH = new Date().getHours();
-  const curBucket = nowH < 6 ? 0 : nowH < 11 ? 1 : nowH < 15 ? 2 : nowH < 19 ? 3 : 4;
-  const isPeakDangerHour = C.length >= 2 && bn[curBucket] === Math.max(...bn) && bn[curBucket] > 0;
-  const hasPlan = Boolean(t && ((t.ifThen && Object.values(t.ifThen).some(Boolean)) || t.abcSub));
-
-  const checksDone = [pledged, bdnfCount >= 2, env.done >= 3, hasPlan].filter(Boolean).length;
-  const status = checksDone >= 3 ? 'Well Prepared' : checksDone >= 2 ? 'Steady' : 'Build Today’s Base';
-  return { checksDone, totalChecks: 4, status, pledged, bdnfCount, env, hasPlan, isPeakDangerHour, mood };
 }
 
 /* ==========================================
@@ -2345,7 +2224,7 @@ function syncNavBars() {
   const navItems = [
     ['home', 'Today'],
     ['lab', 'Brain Lab'],
-    ['prog', 'Insights'],
+    ['prog', 'Recovery'],
     ['jour', 'Journal']
   ];
   const activeIdx = Math.max(0, navItems.findIndex(x => x[0] === v));
@@ -2442,7 +2321,7 @@ function render() {
         </button>
         <button class="feature-tile" onclick="go('lab')">
           <span class="ui-ico badge-ico">${uiIco('flask')}</span>
-          <div><strong>Brain Recovery Lab</strong><span>Illustrative 365-day habit rewiring trends &amp; readiness check</span></div>
+          <div><strong>Brain Recovery Lab</strong><span>Illustrative 365-day habit rewiring trends</span></div>
         </button>
         <button class="feature-tile" onclick="go('prog')">
           <span class="ui-ico badge-ico">${uiIco('heart')}</span>
@@ -2504,7 +2383,6 @@ function render() {
     const cr30 = getCleanRate30(t);
     const neuroPhase = getNeuroPhase(s.d);
     const taperInfo = getTaperStatus(t);
-    const ready = getDailyReadiness(t);
     const slipsCount = Array.isArray(t.slips) ? t.slips.length : 0;
     const lockoutRemSec = Math.max(0, Math.ceil(((S.lockoutUntil || 0) - Date.now()) / 1000));
     const totalPortfolioMoney = S.t.reduce((acc, trk) => acc + st(trk).m, 0);
@@ -2589,9 +2467,6 @@ function render() {
           </p>
 
           <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-            <button class="pill sm" style="border-color:${ready.checksDone >= 3 ? 'var(--ok)' : 'var(--ln-strong)'}" onclick="go('lab')">
-              ${uiIco('shield')} Readiness: <b>${ready.checksDone}/${ready.totalChecks}</b>
-            </button>
             <button class="pill sm" onclick="quickLogVictory()">
               ${uiIco('zap')} Resisted Urge (+1)
             </button>
@@ -2739,7 +2614,6 @@ function render() {
 
   if (v === 'lab') {
     const s = st(t);
-    const ready = getDailyReadiness(t);
     const neuroScale = getNeuroScale(t);
     const scrubD = labScrubDay !== null ? labScrubDay : Math.max(1, Math.min(365, Math.round(s.d || 14)));
 
@@ -2771,41 +2645,10 @@ function render() {
     m.innerHTML = `<div class="${animCls}">` + pills + `
       <div class="page-head">
         <h1>Brain Recovery Lab (Neuro-Lab)</h1>
-        <p>Check your daily readiness and explore how self-control and reward pathways typically adjust over time.</p>
+        <p>Explore how self-control and reward pathways typically adjust over time.</p>
       </div>
 
-      <div class="lab-bento">
-        <div class="lab-left">
-          <div class="gl lab-card">
-            <div class="readiness-head">
-              <div>
-                <span style="font-size:12px;font-weight:700;color:var(--mute)">Daily Readiness Check</span>
-                <strong style="display:block;font-size:18px;margin-top:2px;color:${ready.checksDone >= 3 ? 'var(--ok)' : 'var(--ink)'}">${ready.checksDone} of ${ready.totalChecks} Active · ${ready.status}</strong>
-              </div>
-              <button class="pill on sm" onclick="sos()">${uiIco('zap')} Practice SOS</button>
-            </div>
-            <div class="readiness-list">
-              <div class="readiness-item ${ready.pledged ? 'ok' : ''}"><span>Daily 24-Hour Pledge</span><b>${ready.pledged ? 'Done ✓' : 'Not yet'}</b></div>
-              <div class="readiness-item ${ready.bdnfCount >= 2 ? 'ok' : ''}"><span>Brain &amp; Mood Habits (BDNF &amp; Clock)</span><b class="tnum">${ready.bdnfCount}/4</b></div>
-              <div class="readiness-item ${ready.env.done >= 3 ? 'ok' : ''}"><span>Temptation Proofing (Stimulus Control)</span><b class="tnum">${ready.env.done}/${ready.env.total}</b></div>
-              <div class="readiness-item ${ready.hasPlan ? 'ok' : ''}"><span>If–Then Backup Plan</span><b>${ready.hasPlan ? 'Ready ✓' : 'Add one'}</b></div>
-              ${ready.isPeakDangerHour ? `<div class="readiness-item warn"><span>${uiIco('alert')} Current hour matches your past peak craving window</span><b>Heads-up</b></div>` : ''}
-            </div>
-            ${!ready.pledged ? `<button class="btn ghost" onclick="completeDailyPledge()">Complete Today’s Pledge</button>` : ''}
-          </div>
-
-          <div class="note">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
-              <span class="ui-ico badge-ico">${uiIco('brain')}</span>
-              <strong style="font-size:14.5px;color:var(--ink)">Calm-State Practice (Cue Rehearsal)</strong>
-            </div>
-            <p style="font-size:13px;margin-bottom:10px">Practicing slow breathing and your If–Then plan while calm makes them far easier to recall when stress hits.</p>
-            <button class="btn" style="margin-top:0" onclick="sos()">Run a 1-Minute Practice Drill</button>
-          </div>
-        </div>
-
-        <div class="lab-right">
-          <div class="gl lab-card">
+      <div class="gl lab-card">
             <div class="lab-tm-head">
               <div>
                 <span style="font-size:12px;font-weight:700;color:var(--mute)">Illustrative Recovery Model (365-Day Scrubber)</span>
@@ -2876,45 +2719,22 @@ function render() {
               <div><span id="labSavLbl">Direct Savings (Day ${scrubD})</span><b id="labSavVal">${t.c ? fm(rawMoney) : scrubD + 'd clean'}</b></div>
               <div><span>5-Yr Estimate (8% / yr)</span><b>${t.c ? fm(fiveYrCompounded) : ((365 * 5 * (t.p || 1) * (t.k || 5)) / 1440).toFixed(0) + ' days'}</b></div>
             </div>
-          </div>
-        </div>
       </div>
     </div>`;
   }
 
   if (v === 'prog') {
     const C = realT ? S.cr.filter(x => x.t == t.id) : S.cr;
-    const bn = [0, 0, 0, 0, 0];
-    const BL = ['Night (12a–6a)', 'Morning (6a–11a)', 'Midday (11a–3p)', 'Afternoon (3p–7p)', 'Evening (7p–12a)'];
-    const BL_SHORT = ['Night', 'Morning', 'Midday', 'Afternoon', 'Evening'];
-    const tc = {};
-
-    C.forEach(x => {
-      const h = new Date(x.ts).getHours();
-      bn[h < 6 ? 0 : h < 11 ? 1 : h < 15 ? 2 : h < 19 ? 3 : 4]++;
-      const trList = Array.isArray(x.trs) && x.trs.length ? x.trs : (x.tr ? [x.tr] : []);
-      trList.forEach(tr => { if (tr) tc[tr] = (tc[tr] || 0) + 1; });
-    });
-
-    const mx = Math.max(1, ...bn);
-    const peakBucketIdx = bn.indexOf(Math.max(...bn));
-    const tp = Object.entries(tc).sort((a, b) => b[1] - a[1]);
-    const topTrigger = tp[0] ? tp[0][0] : 'Stress';
     const dr = C.filter(x => typeof x.a === 'number' && typeof x.b === 'number');
     const av = dr.length ? dr.reduce((acc, x) => acc + (x.a - x.b), 0) / dr.length : 0;
     const avgPctDrop = dr.length
       ? Math.round(dr.reduce((acc, x) => acc + (x.a > 0 ? ((x.a - x.b) / x.a) * 100 : 0), 0) / dr.length)
       : 0;
-    const peakLogs = C.filter(x => x.peakSec > 0);
-    const avgPeakMin = peakLogs.length
-      ? (peakLogs.reduce((acc, x) => acc + x.peakSec, 0) / peakLogs.length / 60).toFixed(1)
-      : (C.length ? (C.reduce((acc, x) => acc + (x.m || 4), 0) / C.length).toFixed(1) : '3.5');
 
     const s = st(t);
     const cr30 = getCleanRate30(t);
     const recList = REC[t.ty] || REC.oth;
     const neuroScale = getNeuroScale(t);
-    const envScore = getEnvScore(t);
     const slips = Array.isArray(t.slips) ? t.slips : [];
 
     const hmDays = [];
@@ -2947,17 +2767,10 @@ function render() {
     lastHmDays = hmDays;
     const selCell = hmDays.find(x => x.k === selectedHmDay) || hmDays[hmDays.length - 1];
 
-    const goalName = t.goalNm || t.gn || '';
-    const goalCost = +(t.goalCost || t.gc || 0);
-    const dailyMoney = (t.p || 0) * (t.c || 0);
-    const goalPct = goalCost > 0 ? Math.min(100, Math.round((s.m / goalCost) * 100)) : 0;
-    const daysLeftGoal = (goalCost > s.m && dailyMoney > 0) ? Math.ceil((goalCost - s.m) / dailyMoney) : 0;
-    const rules = Object.entries(Object.assign({}, S.ifThen || {}, t.ifThen || {})).filter(([, val]) => val);
-
     m.innerHTML = `<div class="${animCls}">` + pills + `
       <div class="page-head">
-        <h1>Recovery Insights</h1>
-        <p>Track urge drop rates, trigger patterns, temptation proofing, and body &amp; brain recovery milestones.</p>
+        <h1>Recovery</h1>
+        <p>Your consistency streak, 30-day calendar, and body &amp; brain recovery milestones.</p>
       </div>
 
       <div class="sheet kpi-strip">
@@ -2967,164 +2780,30 @@ function render() {
         <div><span>Best Streak · Attempts</span><b>${Math.max(Math.floor(t.rec || 0), Math.floor(s.d))}d · #${t.att || 1}</b></div>
       </div>
 
-      <div class="bento-grid">
-        <div class="bento-col">
-          <h2>Peak urge window &amp; average duration</h2>
-          <div class="note">
-            ${C.length > 0 ? `
-              <div>
-                <strong style="color:var(--ink)">${uiIco('alert')} Peak Window: ${BL[peakBucketIdx]}</strong><br>
-                <span>Urges cluster most in the <b>${BL_SHORT[peakBucketIdx]}</b> (${bn[peakBucketIdx]}×), most often triggered by <b>${esc(topTrigger)}</b>.</span>
-              </div>
-              <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--ln);font-size:13px">
-                <b>Your Craving Curve:</b> Urges typically crest around <b>~${avgPeakMin} min</b> and drop by an average of <b>${avgPctDrop}%</b> (−${av.toFixed(1)} points on the 0–10 VAS scale) when ridden out.
-              </div>
-              <div style="margin-top:10px">
-                <button class="pill on sm" onclick="openIfThenModal('${esc(topTrigger)}')">
-                  ${getIfThen(t, topTrigger) ? uiIco('pencil') + ' Edit If–Then plan for ' + esc(topTrigger) : '+ Set If–Then plan for ' + esc(topTrigger)}
-                </button>
-              </div>
-            ` : `<strong>No cravings logged yet.</strong> Use <b>SOS</b> when an urge hits to map your peak time-of-day window and track how quickly urges fade.`}
-          </div>
-
-          <h2>When urges hit</h2>
-          ${C.length ? `
-            <div class="gl bars" role="img" aria-label="Urges by time of day">
-              ${bn.map((x, i) => `<div><span class="tnum" style="font-weight:700;color:var(--ink)">${x || ''}</span><i style="height:${Math.max(4, (x / mx) * 74)}px"></i><span>${BL_SHORT[i]}</span></div>`).join('')}
-            </div>
-          ` : '<div class="note">Log urges with SOS to see when they happen most.</div>'}
-
-          ${dr.length >= 2 ? (() => {
-            const recent = dr.slice(-12);
-            const w = 330, h = 122;
-            const ptsPre = recent.map((c, idx) => `${30 + (idx / (recent.length - 1)) * (w - 44)},${h - 20 - (c.a / 10) * (h - 36)}`).join(' ');
-            const ptsPost = recent.map((c, idx) => `${30 + (idx / (recent.length - 1)) * (w - 44)},${h - 20 - (c.b / 10) * (h - 36)}`).join(' ');
-            const areaPost = `30,${h - 20} ${ptsPost} ${w - 14},${h - 20}`;
-            return `
-              <h2>Urge Strength Drop Curve (0–10 VAS)</h2>
-              <div class="gl" style="padding:14px 16px">
-                <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block" role="img" aria-label="Before versus after SOS urge strength chart">
-                  <defs>
-                    <linearGradient id="vasPostFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" style="stop-color:var(--ok);stop-opacity:0.20"/>
-                      <stop offset="100%" style="stop-color:var(--ok);stop-opacity:0.0"/>
-                    </linearGradient>
-                  </defs>
-                  <line x1="26" y1="16" x2="${w - 10}" y2="16" stroke="var(--ln)" stroke-dasharray="3 3"/>
-                  <line x1="26" y1="${h - 20}" x2="${w - 10}" y2="${h - 20}" stroke="var(--ln)"/>
-                  <text x="4" y="20" fill="var(--mute)" font-size="10">10</text>
-                  <text x="10" y="${h - 16}" fill="var(--mute)" font-size="10">0</text>
-                  <polygon fill="url(#vasPostFill)" points="${areaPost}"/>
-                  <polyline fill="none" stroke="var(--a)" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" points="${ptsPre}"/>
-                  <polyline fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" points="${ptsPost}"/>
-                </svg>
-                <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:6px;gap:8px;flex-wrap:wrap">
-                  <span><span class="legend-line dashed" style="border-color:var(--a)"></span> Starting Urge (0–10)</span>
-                  <span><span class="legend-line" style="background:var(--ok)"></span> After SOS (Avg −${av.toFixed(1)})</span>
-                </div>
-              </div>
-            `;
-          })() : ''}
-
-          ${tp.length ? `
-            <h2>Trigger resistance reps (Cue Extinction)</h2>
-            <div class="gl">
-              ${tp.slice(0, 6).map(([trName, cnt]) => {
-                const plan = getIfThen(t, trName);
-                const extPct = Math.min(100, cnt * 20);
-                return `<div class="rec-item" style="cursor:pointer" onclick="openIfThenModal('${esc(trName)}')">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                    <div style="font-weight:600">${esc(trName)} <small style="color:var(--mute);font-weight:500">· ${cnt} ${pluralize(cnt, 'rep')}</small></div>
-                    <small class="tnum" style="color:var(--ok);font-weight:700">${extPct}% practiced</small>
-                  </div>
-                  <div class="rec-bar" role="progressbar" aria-valuenow="${extPct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${extPct}%"></i></div>
-                  <small style="display:block;margin-top:5px;color:${plan ? 'var(--ink)' : 'var(--mute)'};font-size:12px">
-                    ${plan ? `If ${esc(trName)} → I will ${esc(plan)}` : 'Tap to set an If–Then swap plan'}
-                  </small>
-                </div>`;
-              }).join('')}
-            </div>
-          ` : ''}
+      <h2>30-day consistency heatmap <span>Tap any day</span></h2>
+      <div class="gl">
+        <div class="heatmap" id="hmGrid">
+          ${hmDays.map(cell => {
+            const glyph = cell.cls === 'lapsed' ? '△' : cell.cls === 'pledged' ? '✓' : cell.cls === 'surfed' ? '●' : '';
+            return `<button type="button" class="hm-cell ${cell.cls} ${cell.k === selCell.k ? 'sel' : ''}" data-dayk="${cell.k}" onclick="selectHmDay('${cell.k}')" aria-label="${esc(cell.dateLabel)}: ${esc(cell.statusLabel)}" aria-pressed="${cell.k === selCell.k}">
+              <span>${cell.dayNum}</span>
+              ${glyph ? `<i class="hm-glyph" aria-hidden="true">${glyph}</i>` : ''}
+            </button>`;
+          }).join('')}
         </div>
-
-        <div class="bento-col">
-          <h2>30-day consistency heatmap <span>Tap any day</span></h2>
-          <div class="gl">
-            <div class="heatmap" id="hmGrid">
-              ${hmDays.map(cell => {
-                const glyph = cell.cls === 'lapsed' ? '△' : cell.cls === 'pledged' ? '✓' : cell.cls === 'surfed' ? '●' : '';
-                return `<button type="button" class="hm-cell ${cell.cls} ${cell.k === selCell.k ? 'sel' : ''}" data-dayk="${cell.k}" onclick="selectHmDay('${cell.k}')" aria-label="${esc(cell.dateLabel)}: ${esc(cell.statusLabel)}" aria-pressed="${cell.k === selCell.k}">
-                  <span>${cell.dayNum}</span>
-                  ${glyph ? `<i class="hm-glyph" aria-hidden="true">${glyph}</i>` : ''}
-                </button>`;
-              }).join('')}
-            </div>
-            <div class="hm-legend">
-              <span><b style="color:var(--a)">✓</b> Pledged</span>
-              <span><b style="color:var(--ok)">●</b> Urge Resisted</span>
-              <span><b style="opacity:.65">■</b> Clean</span>
-              <span><b style="color:var(--warn)">△</b> Momentary Slip</span>
-            </div>
-            <div id="hmDetail" style="border-top:1px solid var(--ln);padding:12px 15px;font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-              <div>
-                <strong>${selCell.dateLabel}:</strong> ${esc(selCell.statusLabel)}
-                ${selCell.mood ? ` · Mood: <b>${esc(selCell.mood)}</b>` : ''}
-                ${selCell.bdnfCnt ? ` · Habits: <b>${selCell.bdnfCnt}/4</b>` : ''}
-              </div>
-              ${selCell.cravings.length ? `<small style="color:var(--ok);font-weight:700">${selCell.cravings.length} urge(s) ridden out</small>` : ''}
-            </div>
+        <div class="hm-legend">
+          <span><b style="color:var(--a)">✓</b> Pledged</span>
+          <span><b style="color:var(--ok)">●</b> Urge Resisted</span>
+          <span><b style="opacity:.65">■</b> Clean</span>
+          <span><b style="color:var(--warn)">△</b> Momentary Slip</span>
+        </div>
+        <div id="hmDetail" style="border-top:1px solid var(--ln);padding:12px 15px;font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <div>
+            <strong>${selCell.dateLabel}:</strong> ${esc(selCell.statusLabel)}
+            ${selCell.mood ? ` · Mood: <b>${esc(selCell.mood)}</b>` : ''}
+            ${selCell.bdnfCnt ? ` · Habits: <b>${selCell.bdnfCnt}/4</b>` : ''}
           </div>
-
-          <h2>“If–Then” Trigger Plans (Implementation Intentions) <button class="pill sm" onclick="openIfThenModal('${esc(topTrigger)}')">+ Add / Edit</button></h2>
-          <div class="gl">
-            ${rules.length ? rules.map(([trKey, actionTxt]) => `
-              <div class="row" style="cursor:pointer" onclick="openIfThenModal('${esc(trKey)}')">
-                <span><b>If ${esc(trKey)}</b> → then I will ${esc(actionTxt)}</span>
-                <small>${uiIco('pencil')}</small>
-              </div>
-            `).join('') : `
-              <div style="padding:14px 16px;font-size:13.5px;color:var(--mute)">
-                Pre-deciding <i>“If [Trigger] happens, then I will [Action]”</i> makes following through much easier under stress.
-              </div>
-            `}
-          </div>
-
-          <h2>Temptation Proofing (Stimulus Control) <span id="envScoreLbl" class="tnum">${envScore.done}/${envScore.total} (${envScore.pct}%)</span></h2>
-          <div class="gl">
-            ${ENV_FRICTION_ITEMS.map(([k, txt]) => {
-              const done = Boolean(t.env && t.env[k]);
-              return `<div class="chk-row ${done ? 'done' : ''}" data-env="${k}" onclick="toggleEnvItem('${k}')" role="checkbox" aria-checked="${done}" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleEnvItem('${k}')}">
-                <span>${txt}</span>
-                <span class="chk-box" aria-hidden="true">${done ? '✓' : ''}</span>
-              </div>`;
-            }).join('')}
-          </div>
-
-          <h2>Savings Reward Goal <button class="pill sm" onclick="openGoalModal()">${goalName ? 'Edit goal' : '+ Set reward'}</button></h2>
-          <div class="gl" style="padding:15px 16px">
-            ${goalName && goalCost > 0 ? `
-              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-                <strong style="font-size:15px">${esc(goalName)}</strong>
-                <span class="tnum" style="font-size:13px;color:var(--mute)">${fm(s.m)} / ${fm(goalCost)} (${goalPct}%)</span>
-              </div>
-              <div class="rec-bar" style="height:8px" role="progressbar" aria-valuenow="${goalPct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${goalPct}%"></i></div>
-              <small style="display:block;margin-top:8px;color:var(--mute);font-size:12.5px">
-                ${goalPct >= 100 ? uiIco('award') + ' Target funded by your quit!' : daysLeftGoal > 0 ? `Estimated ${daysLeftGoal} more ${pluralize(daysLeftGoal, 'day')} at ${fm(dailyMoney)}/day.` : 'Add a unit cost in Edit Tracker to estimate days left.'}
-              </small>
-            ` : `
-              <p style="margin:0;font-size:13.5px">Put your <b>${fm(s.m)}</b> saved toward a concrete reward (headphones, trip, gear).</p>
-            `}
-          </div>
-
-          <h2>Milestones <span>Tap unlocked to share</span></h2>
-          <div class="ms">
-            ${MS.map(x => {
-              const done = s.d >= x[0];
-              return `<span class="${done ? 'd' : ''}" role="${done ? 'button' : 'status'}" tabindex="${done ? '0' : '-1'}" onclick="${done ? `shareMilestone('${x[1]}','${x[2]}')` : ''}" onkeydown="${done ? `if(event.key==='Enter'||event.key===' '){event.preventDefault();shareMilestone('${x[1]}','${x[2]}')}` : ''}">
-                ${done ? uiIco('star') + ' ' : ''}${x[1]}
-              </span>`;
-            }).join('')}
-          </div>
+          ${selCell.cravings.length ? `<small style="color:var(--ok);font-weight:700">${selCell.cravings.length} urge(s) ridden out</small>` : ''}
         </div>
       </div>
 
@@ -3205,33 +2884,7 @@ function render() {
       })()}
 
       ${realT ? `
-        <h2>Recent Logs &amp; Summary <button class="pill sm" onclick="openClinicalReportModal()">${uiIco('clipboard')} Recovery Summary</button></h2>
-        <div class="gl" style="margin-bottom:14px">
-          ${(C.length === 0 && slips.length === 0) ? `
-            <div style="padding:14px 16px;font-size:13.5px;color:var(--mute)">No SOS sessions or slips logged for ${esc(t.nm)} yet.</div>
-          ` : `
-            ${C.slice(-5).reverse().map(cItem => `
-              <div class="row">
-                <div>
-                  <strong style="font-size:13.5px;color:var(--ok)">${uiIco('zap')} Urge Resisted (${cItem.a}/10 → ${cItem.b}/10 VAS)</strong>
-                  <div style="font-size:12px;color:var(--mute)">${formatEntryDate(cItem.ts)}${(cItem.trs && cItem.trs.length) ? ' · ' + esc(cItem.trs.join(', ')) : (cItem.tr ? ' · ' + esc(cItem.tr) : '')}</div>
-                </div>
-                <button class="pill sm" style="color:var(--danger)" onclick="deleteCravingLog(${cItem.ts})" aria-label="Delete SOS log">×</button>
-              </div>
-            `).join('')}
-            ${slips.slice(-4).reverse().map(slItem => `
-              <div class="row">
-                <div>
-                  <strong style="font-size:13.5px;color:var(--warn)">${slItem.reset ? uiIco('refresh') + ' Full Reset' : uiIco('alert') + ' Momentary Slip'}</strong>
-                  <div style="font-size:12px;color:var(--mute)">${formatEntryDate(slItem.ts)}${slItem.note ? ' · ' + esc(slItem.note) : ''}</div>
-                </div>
-                <button class="pill sm" style="color:var(--danger)" onclick="deleteSlipLog(${slItem.ts})" aria-label="Delete slip record">×</button>
-              </div>
-            `).join('')}
-          `}
-        </div>
-
-        <div style="display:flex;gap:10px;max-width:440px;flex-wrap:wrap">
+        <div style="display:flex;gap:10px;max-width:440px;flex-wrap:wrap;margin-top:16px">
           <button class="btn ghost" style="flex:1;margin-top:0" onclick="openEditTracker()">${uiIco('pencil')} Edit tracker</button>
           <button class="btn ghost" style="flex:1;margin-top:0;color:var(--danger)" onclick="confirmDeleteTracker()">Remove tracker</button>
         </div>
@@ -3626,57 +3279,6 @@ function sealEveningVictory() {
   render();
 }
 
-function deleteCravingLog(ts) {
-  S.cr = S.cr.filter(c => c.ts !== ts);
-  save();
-  showToast('SOS log removed');
-  render();
-}
-function deleteSlipLog(ts) {
-  const t = cur();
-  if (!t || !Array.isArray(t.slips)) return;
-  t.slips = t.slips.filter(sl => sl.ts !== ts);
-  save();
-  showToast('Slip record removed');
-  render();
-}
-
-function openClinicalReportModal() {
-  const t = cur();
-  if (!t) return;
-  const s = st(t);
-  const cr30 = getCleanRate30(t);
-  const C = S.cr.filter(x => x.t == t.id);
-  const dr = C.filter(x => typeof x.a === 'number' && typeof x.b === 'number');
-  const avDrop = dr.length ? (dr.reduce((acc, x) => acc + (x.a - x.b), 0) / dr.length).toFixed(1) : '0.0';
-  const envScore = getEnvScore(t);
-  const neuroPhase = getNeuroPhase(s.d);
-
-  const reportTxt = [
-    `RECLAIM — RECOVERY SUMMARY (${new Date().toLocaleDateString()})`,
-    `================================================`,
-    `Habit: ${t.nm} (${getTyMeta(t.ty)[0]})`,
-    `Approach: ${t.mode === 'nrt' ? 'NRT / Medical Support' : t.mode === 'taper' ? 'Step-Down Taper' : 'Full Stop'}`,
-    `Current Streak: ${s.d.toFixed(1)} days (${fn(s.exactN)} ${getTyMeta(t.ty)[1]} avoided · ${fh(s.h)} reclaimed)`,
-    `30-Day Clean Rate: ${cr30.pct}% (${30 - cr30.slipDaysCount}/30 clean days)`,
-    `Recovery Phase: ${neuroPhase.phase} — ${neuroPhase.title}`,
-    `Urge Resistance Reps (SOS): ${C.length} completed (Avg drop: −${avDrop} VAS pts)`,
-    `Temptation Proofing (Stimulus Control): ${envScore.done}/${envScore.total} (${envScore.pct}%)`,
-    t.abcCue ? `Main Trigger (A): ${t.abcCue}` : '',
-    t.abcSub ? `Healthy Swap (C): ${t.abcSub}` : '',
-    t.why ? `Personal Reason: "${t.why}"` : ''
-  ].filter(Boolean).join('\n');
-
-  ov(`
-    <button class="x" onclick="ov()">×</button>
-    <h1>Recovery Summary</h1>
-    <p>A clean overview of your habits, urge drops, and environment setup for personal review or therapy sessions.</p>
-    <textarea id="clinRepTxt" readonly style="min-height:220px;font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.5">${esc(reportTxt)}</textarea>
-    <button class="btn" onclick="copyTextToClipboard($('#clinRepTxt').value, 'Summary copied!')">Copy Summary</button>
-    <button class="btn ghost" onclick="ov()">Close</button>
-  `);
-}
-
 let pledgeTimer = null, pledgeProgress = 0, pledgeDownTs = 0;
 function startPledgeHold(e) {
   if (e && e.button && e.button !== 0) return;
@@ -3955,69 +3557,6 @@ function saveEditTracker() {
   save();
   ov();
   showToast('Tracker updated');
-  render();
-}
-
-function openIfThenModal(defaultTr = 'Stress') {
-  const t = cur();
-  const triggers = getAllTriggers();
-  const activeTr = triggers.includes(defaultTr) ? defaultTr : triggers[0];
-  const currentRule = getIfThen(t, activeTr);
-  const preset = IF_THEN_PRESETS[activeTr] || IF_THEN_PRESETS.Default;
-  ov(`
-    <button class="x" onclick="ov()">×</button>
-    <h1>“If–Then” Trigger Plan</h1>
-    <p>Decide ahead of time what you will do when a trigger hits. Your plan shows up automatically in SOS.</p>
-    <label>When this trigger hits (If…)</label>
-    <div class="chips">${triggers.map(k => `<button class="pill sm ${k === activeTr ? 'on' : ''}" onclick="openIfThenModal('${esc(k)}')">${esc(k)}</button>`).join('')}</div>
-    <label>Then I will immediately…</label>
-    <textarea id="itActionIn" placeholder="e.g. ${esc(preset)}">${esc(currentRule)}</textarea>
-    <button class="pill sm" style="margin-top:8px;white-space:normal;text-align:left" onclick="$('#itActionIn').value='${esc(preset)}'">✦ Use suggestion: “${esc(preset)}”</button>
-    <button class="btn" onclick="saveIfThenRule('${esc(activeTr)}')">Save If–Then Rule</button>
-  `);
-}
-
-function saveIfThenRule(tr) {
-  const t = cur();
-  const val = ($('#itActionIn')?.value || '').trim();
-  if (t) { if (!t.ifThen) t.ifThen = {}; t.ifThen[tr] = val; }
-  if (!S.ifThen) S.ifThen = {};
-  S.ifThen[tr] = val;
-  save();
-  ov();
-  showToast(`Saved If–Then rule for ${tr}`);
-  render();
-}
-
-function openGoalModal() {
-  const t = cur();
-  if (!t) return;
-  ov(`
-    <button class="x" onclick="ov()">×</button>
-    <h1>Savings Reward Goal</h1>
-    <p>Assign your savings from quitting <b>${esc(t.nm)}</b> to a real reward.</p>
-    <label>Reward item or experience</label>
-    <input id="gnIn" value="${esc(t.goalNm || t.gn || '')}" placeholder="e.g. Noise-cancelling headphones, Weekend trip">
-    <div class="grid-2">
-      <div><label>Target price (${esc(S.cur)})</label><input id="gcIn" type="number" min="1" step="any" value="${t.goalCost || t.gc || ''}" placeholder="5000"></div>
-      <div><label>Cost per unit (${esc(S.cur)})</label><input id="ucIn" type="number" min="0" step="any" value="${t.c || ''}" placeholder="15"></div>
-    </div>
-    <button class="btn" onclick="saveGoal()">Save goal</button>
-  `);
-}
-function saveGoal() {
-  const t = cur();
-  if (t) {
-    t.goalNm = ($('#gnIn')?.value || '').trim();
-    t.gn = t.goalNm;
-    t.goalCost = Math.max(0, +($('#gcIn')?.value || 0));
-    t.gc = t.goalCost;
-    const uc = +($('#ucIn')?.value || 0);
-    if (uc > 0) t.c = uc;
-    save();
-  }
-  ov();
-  showToast('Savings goal updated');
   render();
 }
 
